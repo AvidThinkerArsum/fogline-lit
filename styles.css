@@ -1833,3 +1833,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .pfly-ticket .tm-row.new { animation: none; }
 /* opening day is bright: the small label over the sky needs the same dark halo as the headline */
 .on-head .eyebrow { color: #ffe2b0; text-shadow: 0 1px 10px rgba(10, 8, 6, .85), 0 0 2px rgba(10, 8, 6, .6); }
+
+/* ---------- Phones, checked scene by scene ----------
+   An iPhone's screen grows by about 80px when Safari's address bar slides away. 100svh is the screen with the bar
+   showing, 100lvh with it gone: a pinned scene has to be the tall one, or a strip of bare page shows under it. */
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  :root { --bar: calc(100lvh - 100svh); } /* the part of a pinned scene the address bar can cover */
+  .pass { height: calc(var(--len, 4) * 100lvh); }
+  .pass-pin, .cab-pin, .bench-pin, .cur-pin { height: 100lvh; }
+  .pass.street, .cabinet { margin-top: -100lvh; }
+  .film-still .cabinet, .film-still .pass.street { margin-top: 0; }
+  .film-still .cab-pin { height: auto; }
+  .pass-lens { --len: 10 !important; } /* a thumb covers less ground than a wheel */
+}
