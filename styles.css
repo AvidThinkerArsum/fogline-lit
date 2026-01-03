@@ -1845,4 +1845,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .film-still .cabinet, .film-still .pass.street { margin-top: 0; }
   .film-still .cab-pin { height: auto; }
   .pass-lens { --len: 10 !important; } /* a thumb covers less ground than a wheel */
+
+  /* the lighthouse, and the headline whole, on the first screen */
+  .scene { height: 50svh; min-height: 300px; }
+  .hero-foot { padding-bottom: 1.2rem; }
+  /* the close-up rises out of the dark instead of starting at a hard edge */
+  .pass-lens::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 34svh; background: linear-gradient(180deg, var(--ink), transparent); pointer-events: none; }
 }
