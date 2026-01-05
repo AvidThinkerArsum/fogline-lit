@@ -185,7 +185,7 @@
 
   /* ---------- the plan ---------- */
   const paintDial = () => {
-    section.classList.toggle('flagship', plan === 'flagship');
+    section.dataset.plan = plan;
     document.getElementById('dialL').classList.toggle('on', plan === 'landing');
     document.getElementById('dialR').classList.toggle('on', plan === 'flagship');
     document.getElementById('dialPrice').textContent = PLANS[plan].price;

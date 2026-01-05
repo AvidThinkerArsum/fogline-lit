@@ -615,9 +615,9 @@ html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
 .tm-cmp-row i { font-style: normal; color: #9a8466; transition: color .3s; }
 .tm-cmp-top { border-top: 0; padding-top: 0; }
 .tm-cmp-top b { font: 400 .95rem/1.1 var(--serif); color: #9a8466; cursor: pointer; transition: color .3s; }
-.tm:not(.flagship) .tm-cmp-row i:nth-of-type(1), .tm:not(.flagship) .tm-cmp-top b[data-plan="landing"],
-.tm.flagship .tm-cmp-row i:nth-of-type(2), .tm.flagship .tm-cmp-top b[data-plan="flagship"] { color: #2b2116; }
-.tm:not(.flagship) .tm-cmp-row i:nth-of-type(1), .tm.flagship .tm-cmp-row i:nth-of-type(2) { font-weight: 600; }
+.tm[data-plan="landing"] :is(.tm-cmp-row i:nth-of-type(1), .tm-cmp-top b:nth-of-type(1)),
+.tm[data-plan="flagship"] :is(.tm-cmp-row i:nth-of-type(2), .tm-cmp-top b:nth-of-type(2)) { color: #2b2116; }
+.tm[data-plan="landing"] .tm-cmp-row i:nth-of-type(1), .tm[data-plan="flagship"] .tm-cmp-row i:nth-of-type(2) { font-weight: 600; }
 .tm-cmp-both { margin: .45rem 0 0; padding-top: .45rem; border-top: 1px dashed rgba(43, 33, 22, .22); color: #7c6447; font-size: .6rem; }
 @media (min-width: 761px) and (min-aspect-ratio: 6/5) {
   .tm[data-step="1"] .tm-ticket, .tm:not([data-step="1"]) .tm-compare { display: none; }
@@ -701,7 +701,7 @@ html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
 .dial-marks text.on { fill: #3a2410; }
 .dial-marks .dial-price { font: 400 21px var(--serif); letter-spacing: 0; fill: #3a2410; }
 .needle { transform-origin: 972px 578px; transform: rotate(-48deg); transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); }
-.tm.flagship .needle { transform: rotate(48deg); }
+.tm[data-plan="flagship"] .needle { transform: rotate(48deg); }
 .bulb-glow { mix-blend-mode: screen; opacity: 0; transition: opacity .25s; }
 .tm.printing .bulb-glow { opacity: 1; }
 .tm-strip { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; filter: saturate(.82) hue-rotate(-10deg) brightness(.94); transition: opacity .25s; }
