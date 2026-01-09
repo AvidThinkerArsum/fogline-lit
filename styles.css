@@ -1851,4 +1851,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .hero-foot { padding-bottom: 1.2rem; }
   /* the close-up rises out of the dark instead of starting at a hard edge */
   .pass-lens::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 34svh; background: linear-gradient(180deg, var(--ink), transparent); pointer-events: none; }
+
+  /* the cabinet: all eight domes on the screen, and each one plainly lights up as you scroll to it */
+  .cabinet-copy { padding: 4.7rem 0 .7rem; }
+  .cabinet-copy .display { font-size: clamp(1.7rem, 7.4vw, 2.6rem); margin-top: .6rem; }
+  .cabinet-copy .cabinet-how:not(.mono) { font-size: .95rem; margin-top: .55rem; }
+  .cabinet-copy #cabNow { margin-top: .5rem; min-height: 2.6em; line-height: 1.35; font-size: .68rem; }
+  .cabinet:not(.film-still *) .dome-wrap:not(.lit) .plaque { opacity: .5; }
+  .dome-wrap.lit .plaque { opacity: 1; }
 }
