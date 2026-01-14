@@ -700,7 +700,8 @@ html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
 .dial-marks .dial-name { font: 700 12px var(--mono); letter-spacing: .1em; fill: #3a2410; }
 .dial-marks .dial-price { font: 400 21px var(--serif); letter-spacing: 0; fill: #3a2410; }
 .needle { transform-origin: 972px 578px; transform: rotate(-48deg); transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); }
-.tm[data-plan="flagship"] .needle { transform: rotate(48deg); }
+.tm[data-plan="flagship"] .needle { transform: rotate(0deg); }
+.tm[data-plan="signature"] .needle { transform: rotate(48deg); }
 .bulb-glow { mix-blend-mode: screen; opacity: 0; transition: opacity .25s; }
 .tm.printing .bulb-glow { opacity: 1; }
 .tm-strip { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; filter: saturate(.82) hue-rotate(-10deg) brightness(.94); transition: opacity .25s; }
