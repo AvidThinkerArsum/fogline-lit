@@ -604,7 +604,7 @@ html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
 .tm-plans { display: flex; gap: .3rem; margin: 0 0 0 .5rem; position: relative; z-index: 1; transform: rotate(-1.2deg); transform-origin: 0 100%; }
 .tm-plans button { all: unset; cursor: pointer; font: 400 .64rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .5rem .7rem .5rem; border-radius: 6px 6px 0 0;
   color: rgba(233, 235, 230, .7); background: rgba(244, 231, 207, .1); transition: background .3s, color .3s; }
-.tm-plans button span { opacity: .7; margin-left: .25rem; }
+.tm-plans button span { display: block; opacity: .7; margin-top: .3rem; }
 .tm-plans button[aria-pressed="true"] { background: #f4e7cf; color: #2b2116; }
 .tm-plans button:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 2px; }
 /* step 1: the two plans side by side, on the ticket's paper; the one picked is the dark column */
