@@ -188,8 +188,7 @@
   /* ---------- the plan ---------- */
   const paintDial = () => {
     section.dataset.plan = plan;
-    document.getElementById('dialL').classList.toggle('on', plan === 'landing');
-    document.getElementById('dialR').classList.toggle('on', plan === 'flagship');
+    document.getElementById('dialName').textContent = PLANS[plan].title.toUpperCase();
     document.getElementById('dialPrice').textContent = PLANS[plan].price;
     tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.plan === plan)));
     // the order form asks for the plan on the ticket
