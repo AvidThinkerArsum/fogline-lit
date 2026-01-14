@@ -377,7 +377,8 @@
     return el;
   };
   add('', 'Dial · pick a plan', [878, 484, 188, 188], (e, cx, cy) => {
-    setPlan(plan === 'landing' ? 'flagship' : 'landing', e.clientX);
+    const all = Object.keys(PLANS);
+    setPlan(all[(all.indexOf(plan) + 1) % all.length], e.clientX);
     note(plan === 'flagship' ? 'Flagship: up to five pages and an interactive centerpiece, like the scenes on this site.' : 'Landing: one page that makes you the obvious choice.', cx, cy);
   });
 
