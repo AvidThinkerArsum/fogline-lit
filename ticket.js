@@ -32,7 +32,7 @@
   document.addEventListener('fogline-name', (e) => { name = (e.detail || '').trim(); render(); });
   new ResizeObserver(() => boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4))).observe(boxEl);
 
-  /* ---------- the two plans, line for line the same as the pricing section ---------- */
+  /* ---------- the three plans, each line with its own price ---------- */
   const PLANS = {
     landing: { title: 'Landing', no: '0001', sub: 'One page · built to convert', price: '$3,370',
       say: 'Landing: one page that makes you the obvious choice.', lines: [
@@ -42,6 +42,10 @@
       say: 'Flagship: up to five pages and an interactive centerpiece, like the scenes on this site.', lines: [
       ['Discovery & brand positioning', '$920'], ['Long-form copy, 5 pages', '$1,640'], ['Identity, art direction & imagery', '$2,380'],
       ['Interactive centerpiece & build', '$2,160'], ['Integrations & conversion setup', '$540'], ['Launch, search & analytics', '$500']] },
+    signature: { title: 'Signature', no: '0003', sub: 'Up to ten pages · the whole journey', price: '$15,400',
+      say: 'Signature: the whole journey, scene by scene. We take one at a time.', lines: [
+      ['Discovery & full brand story', '$1,760'], ['Long-form copy, 10 pages', '$2,840'], ['Full identity & brand guide', '$2,480'],
+      ['Illustrated world or short videos', '$3,620'], ['Scene-by-scene journey & build', '$3,340'], ['Bookings, events & launch', '$1,360']] },
   };
   let plan = 'landing', printed = 0, care = false, stamped = false;
   const rows = () => {
