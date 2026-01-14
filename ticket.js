@@ -34,10 +34,12 @@
 
   /* ---------- the two plans, line for line the same as the pricing section ---------- */
   const PLANS = {
-    landing: { title: 'Landing', no: '0001', sub: 'One page · built to convert', price: '$3,370', lines: [
+    landing: { title: 'Landing', no: '0001', sub: 'One page · built to convert', price: '$3,370',
+      say: 'Landing: one page that makes you the obvious choice.', lines: [
       ['Discovery & positioning', '$480'], ['Copywriting', '$860'], ['Art direction & imagery', '$1,140'],
       ['Build, motion & mobile', '$690'], ['Launch, search & analytics', '$200']] },
-    flagship: { title: 'Flagship', no: '0002', sub: 'Up to five pages · interactive centerpiece', price: '$8,140', lines: [
+    flagship: { title: 'Flagship', no: '0002', sub: 'Up to five pages · interactive centerpiece', price: '$8,140',
+      say: 'Flagship: up to five pages and an interactive centerpiece, like the scenes on this site.', lines: [
       ['Discovery & brand positioning', '$920'], ['Long-form copy, 5 pages', '$1,640'], ['Identity, art direction & imagery', '$2,380'],
       ['Interactive centerpiece & build', '$2,160'], ['Integrations & conversion setup', '$540'], ['Launch, search & analytics', '$500']] },
   };
@@ -379,7 +381,7 @@
   add('', 'Dial · pick a plan', [878, 484, 188, 188], (e, cx, cy) => {
     const all = Object.keys(PLANS);
     setPlan(all[(all.indexOf(plan) + 1) % all.length], e.clientX);
-    note(plan === 'flagship' ? 'Flagship: up to five pages and an interactive centerpiece, like the scenes on this site.' : 'Landing: one page that makes you the obvious choice.', cx, cy);
+    note(PLANS[plan].say, cx, cy);
   });
 
   // the crank: drag it round and the page scrolls with it (a turn for each line); a click moves on a step
