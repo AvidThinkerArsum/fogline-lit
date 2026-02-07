@@ -1859,4 +1859,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .cabinet-copy #cabNow { margin-top: .5rem; min-height: 2.6em; line-height: 1.35; font-size: .68rem; }
   .cabinet:not(.film-still *) .dome-wrap:not(.lit) .plaque { opacity: .5; }
   .dome-wrap.lit .plaque { opacity: 1; }
+
+  /* the workbench */
+  .bench-pin { padding-bottom: var(--bar); }
+  .bench-panel .fix-eyebrow { font-size: .68rem; line-height: 1.2; margin: 0 0 .55rem; color: var(--mist); }
+  .bench-panel .fix-now { margin-top: .6rem; }
+  .bench-panel .fix-now b { line-height: 1.25; }
 }
