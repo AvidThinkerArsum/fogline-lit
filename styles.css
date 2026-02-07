@@ -1865,4 +1865,13 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .bench-panel .fix-eyebrow { font-size: .68rem; line-height: 1.2; margin: 0 0 .55rem; color: var(--mist); }
   .bench-panel .fix-now { margin-top: .6rem; }
   .bench-panel .fix-now b { line-height: 1.25; }
+
+  /* the step you're on keeps its own number, though the others are hidden */
+  .cur-steps li:nth-child(1) button::before { content: "1"; }
+  .cur-steps li:nth-child(2) button::before { content: "2"; }
+  .cur-steps li:nth-child(3) button::before { content: "3"; }
+  .cur-steps li:nth-child(4) button::before { content: "4"; }
+  .set-tags { left: 2%; right: 2%; flex-direction: column; align-items: center; gap: 1.6cqw; }
+  .set-tags span { font-size: 6.4cqw; padding: 1.4cqw 3.4cqw; white-space: nowrap; }
+  .set-clock { font-size: 6cqw; }
 }
