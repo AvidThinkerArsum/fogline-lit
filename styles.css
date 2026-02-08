@@ -1874,4 +1874,18 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .set-tags { left: 2%; right: 2%; flex-direction: column; align-items: center; gap: 1.6cqw; }
   .set-tags span { font-size: 6.4cqw; padding: 1.4cqw 3.4cqw; white-space: nowrap; }
   .set-clock { font-size: 6cqw; }
+
+  /* the box office doesn't pin here, so it has no steps to count */
+  .tm-steps { display: none; }
+  .tm-compare { font-size: .74rem; }
+  .tm-cmp-row span { font-size: .62rem; }
+  .tm-cmp-both { font-size: .68rem; }
+  .tm-order-sub { font-size: .9rem; }
+  .tm-form .field > span, .tm-form .choices legend { font-size: .84rem; }
+  .tm-order .tm-form .choices { gap: .5rem; }
+  .tm-order .tm-form .choices span { font-size: .92rem; padding: .62rem .95rem; }
+  /* under 16px, an iPhone zooms the page in when you tap a field, and leaves it there */
+  .namebox input, .cur-field input, .tm-order .tm-form .field input, .tm-order .tm-form .field textarea, .log-read textarea { font-size: 16px; }
+  .tm-order .tm-form .field input { min-height: 2.9rem; }
+  #start, .log-list { scroll-margin-top: 5rem; }
 }
