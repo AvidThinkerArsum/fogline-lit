@@ -41,7 +41,7 @@
     { tab: 'AI?', q: '“Made with AI.” Won’t it look generic?', a: 'The opposite. Generic comes from templates. AI lets us draw, write and build custom things that used to cost too much to do by hand. People with taste make every decision; AI does the heavy lifting.' },
     { tab: 'Time', q: 'How long does it take?', a: 'Your first screen takes 72 hours. Say yes, and the finished page is ready within 10 days, on any plan, counted from when we have your 25% and your photos. If we’re late, Care is free for a year.' },
     { tab: 'You', q: 'What do I need to give you?', a: 'A 30-minute call, a short questionnaire, and any photos or logos you already have. No logo? No photos? That’s fine. We make them.' },
-    { tab: 'Unsure', q: 'What if I don’t like it?', a: 'Then we keep going. Revisions before launch are unlimited, and you don’t pay the balance until you’ve seen the page live and said yes.' },
+    { tab: 'Unsure', q: 'What if I don’t like it?', a: 'Not the first screen? You owe nothing. After that, changes are unlimited until you love it. If the finished page still isn’t right, you can walk away: we keep the 25%, and you never owe the rest.' },
     { tab: 'Own', q: 'Do I own it?', a: 'Yes. Your words, your images, your domain, your site. If you ever leave Care, we hand you everything.' },
     { tab: 'Care', q: 'What does “any update” in Care cover?', a: 'Anything a business needs month to month: text, prices, photos, hours, a new offer, a new section. A full redesign or a brand-new page is quoted on its own.' },
   ];
