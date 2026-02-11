@@ -54,7 +54,7 @@
       ['h', 'Fogline Studio'], ['h', 'Seattle · Bellevue · Redmond'], ['rule'],
       ['h big', `${p.title} No. ${p.no}`], ['h', p.sub], ['rule'],
       ...p.lines.map(([a, b]) => ['', a, b]),
-      ['rule'], ['total', 'Total', p.price], ['note', 'Every line is real work. Thank you for checking.'],
+      ['rule'], ['total', 'Total', p.price], ['note', '25% once you love your first screen. The rest when it’s finished.'], ['note', 'Every line is real work. Thank you for checking.'],
     ];
   };
   const total = () => rows().length;
