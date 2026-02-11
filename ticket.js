@@ -64,7 +64,7 @@
     else {
       ticket.innerHTML = r.map(([c, a, b], i) => { const n = i === fresh ? ' new' : ''; return c === 'rule' ? `<div class="tm-row rule${n}"></div>`
         : `<p class="tm-row ${c}${n}">${b ? `<span>${esc(a)}</span><span>${esc(b)}</span>` : esc(a)}</p>`; }).join('')
-        + (care && printed >= total() ? '<p class="tm-row tm-care"><span>Care, monthly · optional</span><span>$54/mo</span></p>' : '')
+        + (care && printed >= total() ? '<p class="tm-row tm-care"><span>Care, monthly · optional</span><span>$95/mo</span></p>' : '')
         + (stamped && printed >= total() ? `<p class="tm-stamp">Reserved<br>${esc(name || 'for you')}</p>` : '');
     }
     section.classList.toggle('inked', printed > 0);
@@ -416,7 +416,7 @@
   add('', 'Coin slot · add Care', [1116, 382, 74, 62], (e, cx, cy) => {
     setCare(!care, true);
     if (!care) sound.play('tick', { x: e.clientX });
-    note(care ? 'Care: $54 a month after launch. Hosting, upkeep, and any update you text us, usually done within a business day.' : 'Care taken off. You can add it any time.', cx, cy);
+    note(care ? 'Care: $95 a month after launch. Hosting, upkeep, and any update you text us, usually done within a business day.' : 'Care taken off. You can add it any time.', cx, cy);
   });
   add('', 'Stamp · reserve it', [1118, 262, 80, 124], (e, cx, cy) => {
     if (printed < total()) { note('Print the whole ticket first. Turn the crank.', cx, cy); sound.play('tick', { x: e.clientX }); return; }
