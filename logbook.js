@@ -39,7 +39,7 @@
 
   const Q = [
     { tab: 'AI?', q: '“Made with AI.” Won’t it look generic?', a: 'The opposite. Generic comes from templates. AI lets us draw, write and build custom things that used to cost too much to do by hand. People with taste make every decision; AI does the heavy lifting.' },
-    { tab: 'Time', q: 'How long does it take?', a: 'You’ll often see a working first draft the same day we talk. A Landing page can be live in a day or two; a Flagship takes a little longer. The real limit is how fast we trade notes.' },
+    { tab: 'Time', q: 'How long does it take?', a: 'Your first screen takes 72 hours. Say yes, and the finished page is ready within 10 days, on any plan, counted from when we have your 25% and your photos. If we’re late, Care is free for a year.' },
     { tab: 'You', q: 'What do I need to give you?', a: 'A 30-minute call, a short questionnaire, and any photos or logos you already have. No logo? No photos? That’s fine. We make them.' },
     { tab: 'Unsure', q: 'What if I don’t like it?', a: 'Then we keep going. Revisions before launch are unlimited, and you don’t pay the balance until you’ve seen the page live and said yes.' },
     { tab: 'Own', q: 'Do I own it?', a: 'Yes. Your words, your images, your domain, your site. If you ever leave Care, we hand you everything.' },
