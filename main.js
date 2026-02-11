@@ -87,7 +87,7 @@
   /* ---------- Contact form ---------- */
   const form = document.getElementById('form');
   const status = document.getElementById('formStatus');
-  const presets = { free: 'Free first screen', landing: 'Landing — $3,370', flagship: 'Flagship — $8,140', budget: 'Different budget' };
+  const presets = { free: 'Free first screen', landing: 'Landing — $3,370', flagship: 'Flagship — $8,140', signature: 'Signature — $15,400', budget: 'Different budget' };
   document.querySelectorAll('[data-preset]').forEach((a) => a.addEventListener('click', () => {
     const val = presets[a.dataset.preset];
     const input = form.querySelector(`input[name=interest][value="${val}"]`);
