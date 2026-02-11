@@ -420,7 +420,7 @@
   });
   add('', 'Stamp · reserve it', [1118, 262, 80, 124], (e, cx, cy) => {
     if (printed < total()) { note('Print the whole ticket first. Turn the crank.', cx, cy); sound.play('tick', { x: e.clientX }); return; }
-    if (sent) { note(`Already stamped${name ? ` for <b>${esc(name)}</b>` : ''}. We’ll be in touch within a business day.`, cx, cy); return; }
+    if (sent) { note(`Already stamped${name ? ` for <b>${esc(name)}</b>` : ''}. We’ll be in touch the same day.`, cx, cy); return; }
     sound.play('tick', { x: e.clientX });
     toOrder();
   });
