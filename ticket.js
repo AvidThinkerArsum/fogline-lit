@@ -34,15 +34,15 @@
 
   /* ---------- the three plans, each line with its own price ---------- */
   const PLANS = {
-    landing: { title: 'Landing', no: '0001', sub: 'One page · built to convert', price: '$3,370',
+    landing: { title: 'Landing', no: '0001', sub: 'One page · built to convert', price: '$3,370', care: ['Care, monthly · optional', '$95/mo'],
       say: 'Landing: one page that makes you the obvious choice.', lines: [
       ['Discovery & positioning', '$480'], ['Copywriting', '$860'], ['Art direction & imagery', '$1,140'],
       ['Build, motion & mobile', '$690'], ['Launch, search & analytics', '$200']] },
-    flagship: { title: 'Flagship', no: '0002', sub: 'Up to five pages · interactive centerpiece', price: '$8,140',
+    flagship: { title: 'Flagship', no: '0002', sub: 'Up to five pages · interactive centerpiece', price: '$8,140', care: ['Care, first 3 months', 'Included'],
       say: 'Flagship: up to five pages and an interactive centerpiece, like the scenes on this site.', lines: [
       ['Discovery & brand positioning', '$920'], ['Long-form copy, 5 pages', '$1,640'], ['Identity, art direction & imagery', '$2,380'],
       ['Interactive centerpiece & build', '$2,160'], ['Integrations & conversion setup', '$540'], ['Launch, search & analytics', '$500']] },
-    signature: { title: 'Signature', no: '0003', sub: 'Up to ten pages · the whole journey', price: '$15,400',
+    signature: { title: 'Signature', no: '0003', sub: 'Up to ten pages · the whole journey', price: '$15,400', care: ['Care, first year', 'Included'],
       say: 'Signature: the whole journey, scene by scene. We take one at a time.', lines: [
       ['Discovery & full brand story', '$1,760'], ['Long-form copy, 10 pages', '$2,840'], ['Full identity & brand guide', '$2,480'],
       ['Illustrated world or short videos', '$3,620'], ['Scene-by-scene journey & build', '$3,340'], ['Bookings, events & launch', '$1,360']] },
@@ -64,7 +64,7 @@
     else {
       ticket.innerHTML = r.map(([c, a, b], i) => { const n = i === fresh ? ' new' : ''; return c === 'rule' ? `<div class="tm-row rule${n}"></div>`
         : `<p class="tm-row ${c}${n}">${b ? `<span>${esc(a)}</span><span>${esc(b)}</span>` : esc(a)}</p>`; }).join('')
-        + (care && printed >= total() ? '<p class="tm-row tm-care"><span>Care, monthly · optional</span><span>$95/mo</span></p>' : '')
+        + (care && printed >= total() ? `<p class="tm-row tm-care"><span>${PLANS[plan].care[0]}</span><span>${PLANS[plan].care[1]}</span></p>` : '')
         + (stamped && printed >= total() ? `<p class="tm-stamp">Reserved<br>${esc(name || 'for you')}</p>` : '');
     }
     section.classList.toggle('inked', printed > 0);
