@@ -620,6 +620,7 @@ html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
 .tm[data-plan="signature"] :is(.tm-cmp-row i:nth-of-type(3), .tm-cmp-top b:nth-of-type(3)) { color: #2b2116; }
 .tm[data-plan="landing"] .tm-cmp-row i:nth-of-type(1), .tm[data-plan="flagship"] .tm-cmp-row i:nth-of-type(2), .tm[data-plan="signature"] .tm-cmp-row i:nth-of-type(3) { font-weight: 600; }
 .tm-cmp-both { margin: .45rem 0 0; padding-top: .45rem; border-top: 1px dashed rgba(43, 33, 22, .22); color: #7c6447; font-size: .6rem; }
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) { .tm-cmp-both span { display: none; } } /* step 3 says it there */
 @media (min-width: 761px) and (min-aspect-ratio: 6/5) {
   .tm[data-step="1"] .tm-ticket, .tm:not([data-step="1"]) .tm-compare { display: none; }
   .tm-compare { animation: tm-in .4s var(--ease); }
