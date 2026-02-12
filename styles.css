@@ -1836,6 +1836,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 /* opening day is bright: the small label over the sky needs the same dark halo as the headline */
 .on-head .eyebrow { color: #ffe2b0; text-shadow: 0 1px 10px rgba(10, 8, 6, .85), 0 0 2px rgba(10, 8, 6, .6); }
 
+.footer-serving { max-width: 30rem; }
+
 /* ---------- Phones, checked scene by scene ----------
    An iPhone's screen grows by about 80px when Safari's address bar slides away. 100svh is the screen with the bar
    showing, 100lvh with it gone: a pinned scene has to be the tall one, or a strip of bare page shows under it. */
