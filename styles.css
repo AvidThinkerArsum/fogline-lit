@@ -1882,6 +1882,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   /* the box office doesn't pin here, so it has no steps to count */
   .tm-steps { display: none; }
   .tm-compare { font-size: .74rem; }
+  .tm-cmp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .15rem .6rem; }
+  .tm-cmp-row span { grid-column: 1 / -1; }
+  .tm-cmp-top span { display: none; }
   .tm-cmp-row span { font-size: .62rem; }
   .tm-cmp-both { font-size: .68rem; }
   .tm-order-sub { font-size: .9rem; }
