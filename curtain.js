@@ -26,7 +26,7 @@
 
   /* ---------- notes ---------- */
   let timer = 0;
-  const note = (html, ix, iy, ms = 5200) => {
+  const note = (html, ix, iy, ms = 3000) => {
     bubble.querySelector('p').innerHTML = html; bubble.hidden = false;
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
     const br = boxEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(), s = br.width / IW;
@@ -73,7 +73,7 @@
   const finish = () => {
     sound.play('bell', { gain: .45 });
     document.getElementById('curDone').hidden = false;
-    note('Opening night. That’s every page we make: five lanterns, all lit. <a href="#start">Yours next →</a>', 1074, 820, 8000);
+    note('Opening night. That’s every page we make: five lanterns, all lit. <a href="#start">Yours next →</a>', 1074, 820);
   };
   [742, 826, 909, 992, 1074].forEach((cx, i) => {
     const b = document.createElement('button');

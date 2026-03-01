@@ -35,7 +35,7 @@
 
   /* ---------- notes ---------- */
   let timer = 0;
-  const note = (html, ix, iy, ms = 5200) => {
+  const note = (html, ix, iy, ms = 3000) => {
     bubble.querySelector('p').innerHTML = html; bubble.hidden = false;
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
     const br = boxEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(), s = br.width / IW;
@@ -89,7 +89,7 @@
   /* ---------- the rest of the desk ---------- */
   add('The Keeper', [1252, 322, 214, 352], (e, cx, cy) => {
     sound.play('hoot', { x: e.clientX });
-    note('Do we only work around Seattle? We’re based here and love meeting in person in Seattle, Bellevue, Redmond and Woodinville. But we work with businesses anywhere.', cx, cy, 7000);
+    note('Do we only work around Seattle? We’re based here and love meeting in person in Seattle, Bellevue, Redmond and Woodinville. But we work with businesses anywhere.', cx, cy);
   });
   add('Lamp', [96, 20, 470, 340], (e, cx, cy) => {
     const off = section.classList.toggle('lamp-off');
@@ -97,5 +97,5 @@
     note(off ? 'Lamp off. Some questions are easier to ask in the dark. The quill still works.' : 'Lamp on.', cx, cy);
   });
   add('Window', [1100, 0, 436, 200], (e, cx, cy) => { sound.play('whoosh', { x: e.clientX, gain: .35 }); note('Dark already. We answer questions until late.', cx, cy); });
-  add('Old logbooks', [0, 96, 200, 226], (e, cx, cy) => { sound.play('page', { x: e.clientX }); note('Every question we’ve ever been asked. Most of them were some version of “will people actually remember us?” Yes.', cx, cy, 6500); });
+  add('Old logbooks', [0, 96, 200, 226], (e, cx, cy) => { sound.play('page', { x: e.clientX }); note('Every question we’ve ever been asked. Most of them were some version of “will people actually remember us?” Yes.', cx, cy); });
 })();

@@ -58,7 +58,7 @@
 
   /* ---------- notes ---------- */
   let timer = 0;
-  const note = (html, ix, iy, ms = 5200) => {
+  const note = (html, ix, iy, ms = 3000) => {
     bubble.querySelector('p').innerHTML = html; bubble.hidden = false;
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
     const br = boxEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(), s = br.width / IW;
@@ -81,7 +81,7 @@
     render(printed - 1);
     if (printed === total) {
       sound.play('chime', { x, delay: .2, gain: .45 });
-      note(`${PLANS[plan].title}: ${PLANS[plan].price}, all of it on the ticket. Drop a coin in for Care, or stamp it.`, 1155, 330, 6000);
+      note(`${PLANS[plan].title}: ${PLANS[plan].price}, all of it on the ticket. Drop a coin in for Care, or stamp it.`, 1155, 330);
     }
     return true;
   };
@@ -151,11 +151,11 @@
     ink.textContent = 'RESERVED'; ink.classList.add('on');
     cta.hidden = false;
     render();
-    note(`Stamped${name ? ` for <b>${esc(name)}</b>` : ''}. Nothing is charged until you’ve seen your page and love it.`, cx, cy, 6500);
+    note(`Stamped${name ? ` for <b>${esc(name)}</b>` : ''}. Nothing is charged until you’ve seen your page and love it.`, cx, cy);
   });
   add('', 'Card slot', [926, 398, 162, 34], (e, cx, cy) => {
     sound.play('page', { x: e.clientX });
-    note('Different budget? Slip us your number. We’d rather scope something smart together than lose a good business over a figure. <a href="#start">Tell us →</a>', cx, cy, 7000);
+    note('Different budget? Slip us your number. We’d rather scope something smart together than lose a good business over a figure. <a href="#start">Tell us →</a>', cx, cy);
   });
   add('', 'Bulb', [820, 280, 92, 136], (e, cx, cy) => { sound.play('hum', { x: e.clientX, gain: .5 }); note('It lights up while it prints. No hidden lines, no surprise fees.', cx, cy); });
   add('', 'The Keeper', [955, 80, 165, 300], (e, cx, cy) => { sound.play('hoot', { x: e.clientX }); note('A traditional agency would charge well into five figures for this and take months. We show our sums.', cx, cy); });

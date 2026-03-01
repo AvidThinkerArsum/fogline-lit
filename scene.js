@@ -34,7 +34,7 @@
 
   /* ---------- the Keeper's notes ---------- */
   let bubbleTimer = 0;
-  const note = (html, at, ms = 5200) => {
+  const note = (html, at, ms = 3000) => {
     const p = bubble.querySelector('p');
     p.innerHTML = html;
     bubble.hidden = false;
@@ -91,7 +91,7 @@
       showName('');
       paintBtn();
       sound.play('pop', { x: r.left });
-      note('Name cleared. Type a new one whenever you like.', [1120, 150], 3200);
+      note('Name cleared. Type a new one whenever you like.', [1120, 150]);
       return;
     }
     if (!name) {
@@ -105,7 +105,7 @@
     showName(name);
     if (!lit) setLamp(true, r.right); else sound.play('chime', { x: r.right });
     discover('lever', false);
-    note(`<b>${esc(name)}</b> is lit. Now you're the one light on the shore that everyone in the fog can see.`, [1120, 150], 6500);
+    note(`<b>${esc(name)}</b> is lit. Now you're the one light on the shore that everyone in the fog can see.`, [1120, 150]);
   });
 
   /* ---------- the thirteen parts ---------- */

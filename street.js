@@ -50,7 +50,7 @@
 
   /* ---------- notes ---------- */
   let timer = 0;
-  const note = (html, ix, iy, ms = 4800) => {
+  const note = (html, ix, iy, ms = 3000) => {
     bubble.querySelector('p').innerHTML = html;
     bubble.hidden = false;
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
@@ -112,7 +112,7 @@
     const c = fog.at(770, 600);
     fog.wipe(c.x, c.y, 260 * (boxEl.clientWidth / IW), .9);
     const who = name ? `<b>${esc(name)}</b>` : 'Yours';
-    setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.`, 770, 520, 6000), 500);
+    setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.`, 770, 520), 500);
     memoryBtn.hidden = false;
     shutterHit.setAttribute('aria-label', 'Your shop');
   };

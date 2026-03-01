@@ -119,7 +119,7 @@
     const sw = stage.clientWidth, bw = Math.min(bubble.offsetWidth, sw - 24), left = px > sw * .6;
     bubble.style.left = Math.max(12, Math.min(sw - bw - 12, left ? px - bw - 16 : px + 16)) + 'px';
     bubble.style.top = Math.max(12, Math.min(stage.clientHeight - bubble.offsetHeight - 12, py - bubble.offsetHeight / 2)) + 'px';
-    clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, 5000);
+    clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, 3000);
   };
   const extras = [
     { label: 'Round window', b: [905, 20, 440, 440], act: (x) => { sound.play('foghorn', { x, gain: .35 }); return 'That’s the lighthouse from the top of the page. We work where we can see it.'; } },

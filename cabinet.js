@@ -21,7 +21,7 @@
 
   /* ---------- notes ---------- */
   let timer = 0;
-  const note = (html, ix, iy, ms = 5000) => {
+  const note = (html, ix, iy, ms = 3000) => {
     bubble.querySelector('p').innerHTML = html;
     bubble.hidden = false;
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
@@ -80,7 +80,7 @@
       if (!d.name) {
         sound.play('bell', { x: e.clientX, gain: .5 });
         const who = name ? `This dome has <b>${esc(name)}</b> on the card already.` : 'Empty, for now. Type your business name at the top and it goes on the card.';
-        note(`${who} Our first five clients get a year of Care free. <a href="#start">Claim this dome →</a>`, x + w / 2, y + h / 2, 7500);
+        note(`${who} Our first five clients get a year of Care free. <a href="#start">Claim this dome →</a>`, x + w / 2, y + h / 2);
         return;
       }
       b.classList.add('seen');
