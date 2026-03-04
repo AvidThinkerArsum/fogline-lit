@@ -43,7 +43,12 @@
       <svg class="scene-fx" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <radialGradient id="gWarm"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".95"/><stop offset=".35" stop-color="#f2a85f" stop-opacity=".45"/><stop offset="1" stop-color="#d0703f" stop-opacity="0"/></radialGradient>
-          <radialGradient id="gIris" cx=".45" cy=".4"><stop offset="0" stop-color="#f0b458"/><stop offset=".7" stop-color="#c17723"/><stop offset="1" stop-color="#7a4612"/></radialGradient>
+          <!-- iris and lid colours sampled from the owl in the picture -->
+          <radialGradient id="gIris" cx=".5" cy=".6" r=".55"><stop offset="0" stop-color="#b4682a"/><stop offset=".5" stop-color="#cf7f34"/><stop offset=".78" stop-color="#94511c"/><stop offset=".93" stop-color="#4a2209"/><stop offset="1" stop-color="#2a1205"/></radialGradient>
+          <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6d57"/><stop offset=".7" stop-color="#a8836a"/><stop offset="1" stop-color="#6e4f3b"/></linearGradient>
+          <!-- the same tone as the picture's CSS filter, so the cut-out head matches it exactly -->
+          <filter id="fTone" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".82"/><feColorMatrix type="hueRotate" values="-10"/><feComponentTransfer><feFuncR type="linear" slope=".94"/><feFuncG type="linear" slope=".94"/><feFuncB type="linear" slope=".94"/></feComponentTransfer></filter>
+          <filter id="fSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".45"/></filter>
         </defs>
         <ellipse class="fx-lens" cx="1197" cy="262" rx="150" ry="120" fill="url(#gWarm)"/>
         <ellipse class="fx-wall" cx="1097" cy="452" rx="70" ry="55" fill="url(#gWarm)"/>
@@ -51,9 +56,16 @@
         <g class="fx-town" fill="url(#gWarm)">
           <circle cx="557" cy="573" r="14"/><circle cx="584" cy="571" r="12"/><circle cx="624" cy="572" r="13"/><circle cx="683" cy="597" r="12"/><circle cx="755" cy="599" r="14"/><circle cx="714" cy="536" r="10"/><circle cx="799" cy="540" r="10"/><circle cx="642" cy="604" r="9"/><circle cx="461" cy="583" r="8"/>
         </g>
-        <g class="fx-eyes">
-          <g class="eye" data-cx="1009" data-cy="249"><circle cx="1009" cy="249" r="5.2" fill="url(#gIris)"/><circle class="pupil" cx="1009" cy="249" r="2.7" fill="#120a05"/><circle class="glint" cx="1007.6" cy="247.4" r=".9" fill="#fff6e0"/><ellipse class="lid" cx="1009" cy="249" rx="6.6" ry="6.6" fill="#b49a84"/></g>
-          <g class="eye" data-cx="1038" data-cy="250"><circle cx="1038" cy="250" r="5.2" fill="url(#gIris)"/><circle class="pupil" cx="1038" cy="250" r="2.7" fill="#120a05"/><circle class="glint" cx="1036.6" cy="248.4" r=".9" fill="#fff6e0"/><ellipse class="lid" cx="1038" cy="250" rx="6.6" ry="6.6" fill="#b49a84"/></g>
+        <!-- the Keeper's head: cut from the picture, over a patch of sky, so it can turn toward the cursor -->
+        <g class="owl" filter="url(#fTone)">
+          <image href="art/owl-sky.png" x="972" y="208" width="94" height="82"/>
+          <g class="owl-head">
+            <image href="art/owl-head.png" x="972" y="208" width="94" height="82"/>
+            <g class="fx-eyes" filter="url(#fSoft)">
+              <g class="eye" data-cx="1010.1" data-cy="249.4"><circle cx="1010.1" cy="249.4" r="6.3" fill="url(#gIris)"/><circle class="pupil" cx="1010.1" cy="249.4" r="4.1" fill="#110803"/><circle class="glint" cx="1007.7" cy="246.8" r=".85" fill="#f1dcc0" opacity=".75"/><ellipse class="lid" cx="1010.1" cy="249.4" rx="7.4" ry="7.2" fill="url(#gLid)"/></g>
+              <g class="eye" data-cx="1038.1" data-cy="249.6"><circle cx="1038.1" cy="249.6" r="6.6" fill="url(#gIris)"/><circle class="pupil" cx="1038.1" cy="249.6" r="4.3" fill="#110803"/><circle class="glint" cx="1035.6" cy="246.9" r=".85" fill="#f1dcc0" opacity=".75"/><ellipse class="lid" cx="1038.1" cy="249.6" rx="7.7" ry="7.4" fill="url(#gLid)"/></g>
+            </g>
+          </g>
         </g>
         <g class="fx-ripples"></g>
       </svg>
