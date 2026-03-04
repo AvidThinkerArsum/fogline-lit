@@ -140,7 +140,7 @@ a { color: inherit; }
 .fx-town.on circle:nth-child(2n) { animation-delay: -.8s; animation-duration: 3.1s; }
 .fx-town.on circle:nth-child(3n) { animation-delay: -1.6s; animation-duration: 1.9s; }
 @keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
-.eye .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
+.eye .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); mix-blend-mode: normal; }
 .eye.blink .lid { animation: blink .22s ease-in-out; }
 .asleep .eye .lid { transform: scaleY(1); }
 @keyframes blink { 50% { transform: scaleY(1); } }
