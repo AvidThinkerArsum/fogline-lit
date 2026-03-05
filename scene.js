@@ -132,7 +132,7 @@
     { id: 'window', label: 'Window', b: [966, 462, 62, 92], act: (x) => { const w = fx.querySelector('.fx-window'); const on = !w.classList.contains('on'); w.classList.toggle('on', on); sound.play('pop', { x }); return on ? "Someone's home. Warm light reads as “we're open” from a long way off." : 'Lights low again.'; } },
     { id: 'walllamp', label: 'Porch lamp', b: [1058, 398, 76, 74], act: (x) => { const w = fx.querySelector('.fx-wall'); const on = !w.classList.contains('on'); w.classList.toggle('on', on); sound.play('pop', { x }); return 'Little things, done well. People notice, even when they couldn’t tell you why.'; } },
     { id: 'boat', label: 'Rowboat', b: [598, 786, 320, 122], act: (x, ix, iy) => { sound.play('water', { x }); ripple(ix, iy, 70); return 'Every visitor arrives like this: a small boat in the fog, deciding where to land.'; } },
-    { id: 'town', label: 'The town', b: [436, 470, 418, 172], act: (x) => { fx.querySelector('.fx-town').classList.add('on'); sound.play('chime', { x, gain: .4 }); return 'Every shop over there has a website. Can you name one? Neither can their customers.'; } },
+    { id: 'town', label: 'The town', side: 'right', b: [436, 470, 418, 172], act: (x) => { fx.querySelector('.fx-town').classList.add('on'); sound.play('chime', { x, gain: .4 }); return 'Every shop over there has a website. Can you name one? Neither can their customers.'; } },
   ];
   const found = new Set();
   const total = P.length;
@@ -151,7 +151,7 @@
   P.forEach((p, i) => {
     const [x, y, w, h] = p.b;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'hit'; b.dataset.id = p.id;
+    b.type = 'button'; b.className = p.side === 'right' ? 'hit hit-r' : 'hit'; b.dataset.id = p.id;
     b.setAttribute('aria-label', p.label);
     b.style.cssText = `left:${x / IW * 100}%;top:${y / IH * 100}%;width:${w / IW * 100}%;height:${h / IH * 100}%;--d:${(i * .37 % 5).toFixed(2)}s`;
     b.addEventListener('click', (e) => {
@@ -340,4 +340,38 @@
   if (reduced) { draw(0, 0); scene.querySelector('.scene-img').addEventListener('load', () => { size(); draw(0, 0); }); }
   else start();
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !reduced) start(); });
+
+  /* ---------- the dive: on wide screens the live scene itself flies into the lamp ----------
+     The words lift away, the fog rushes past faster than the rock (it is nearer the camera),
+     the edges darken, and the lamp is drawn to the middle as the camera closes in on it. */
+  const lens = document.querySelector('.pass-lens');
+  const inner = hero.querySelector('.hero-inner'), foot = hero.querySelector('.hero-foot'), fogEl = document.getElementById('fog');
+  const vig = document.createElement('div'); vig.className = 'dive-vig'; vig.setAttribute('aria-hidden', 'true'); hero.append(vig);
+  const wideQ = matchMedia('(min-width: 761px) and (min-aspect-ratio: 6/5)');
+  const LX = 1197, LY = 262; // the lamp, in picture pixels
+  if (lens && !reduced) lens.addEventListener('pass', (e) => {
+    const q = wideQ.matches ? Math.min(1, e.detail / .2) : 0;
+    const on = q > .002;
+    hero.classList.toggle('diving', on);
+    if (!on) {
+      scene.style.transform = fogEl.style.transform = inner.style.opacity = inner.style.transform = inner.style.filter = foot.style.opacity = '';
+      scene.style.visibility = ''; vig.style.opacity = 0;
+      return;
+    }
+    bubble.hidden = true;
+    const ox = box.x + LX * box.s, oy = box.y + LY * box.s;
+    const vw = hero.clientWidth, vh = hero.clientHeight;
+    const f = q * q * (3 - 2 * q);
+    const z = Math.exp(Math.log(18) * Math.pow(q, 1.8));
+    scene.style.transformOrigin = fogEl.style.transformOrigin = `${ox}px ${oy}px`;
+    scene.style.transform = `translate3d(${((vw / 2 - ox) * f).toFixed(1)}px,${((vh * .46 - oy) * f).toFixed(1)}px,0) scale(${z.toFixed(4)})`;
+    fogEl.style.transform = `scale(${(1 + 1.4 * q * q).toFixed(4)})`;
+    scene.style.visibility = q >= 1 && e.detail > .24 ? 'hidden' : '';
+    const t = Math.min(1, q / .35);
+    inner.style.opacity = foot.style.opacity = (1 - t).toFixed(3);
+    inner.style.transform = `translateY(${(-70 * t).toFixed(1)}px) scale(${(1 + .06 * t).toFixed(4)})`;
+    inner.style.filter = `blur(${(10 * t).toFixed(1)}px)`;
+    vig.style.opacity = Math.min(1, q * 1.4).toFixed(3);
+    hero.style.setProperty('--q', q.toFixed(3));
+  });
 })();
