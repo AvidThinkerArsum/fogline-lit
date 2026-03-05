@@ -165,18 +165,28 @@
   }), { rootMargin: '150% 0px' });
   passes.forEach((P) => io.observe(P.sec));
 
-  let raf = 0;
-  const tick = () => {
+  // the camera has weight: it follows the scroll with a little drag instead of jumping with every flick
+  let raf = 0, lastT = 0;
+  const DRAG = .17; // seconds for the camera to cover most of the way to where the scroll is
+  const tick = (now = performance.now()) => {
     raf = 0;
+    const dt = Math.min(.1, (now - (lastT || now)) / 1000); lastT = now;
+    const a = dt ? 1 - Math.exp(-dt / DRAG) : 1;
     const vh = innerHeight;
+    let moving = false;
     passes.forEach((P) => {
       const r = P.sec.getBoundingClientRect();
-      if (r.bottom < -vh || r.top > vh * 2) return;
-      if (!P.box) { load(P); layout(P); }
       const run = r.height - P.pin.clientHeight;
-      paint(P, Math.min(1, Math.max(0, -r.top / (run || 1))));
+      const target = Math.min(1, Math.max(0, -r.top / (run || 1)));
+      if (r.bottom < -vh || r.top > vh * 2) { P.cur = target; return; }
+      if (!P.box) { load(P); layout(P); }
+      if (P.cur == null) P.cur = target;
+      P.cur += (target - P.cur) * a;
+      if (Math.abs(target - P.cur) < .0004) P.cur = target; else moving = true;
+      paint(P, P.cur);
     });
     arrive();
+    if (moving) ask(); else lastT = 0;
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
