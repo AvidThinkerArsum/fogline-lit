@@ -178,6 +178,7 @@
   /* ---------- the Keeper's eyes follow you ---------- */
   const eyes = [...fx.querySelectorAll('.eye')].map((g) => ({ g, cx: +g.dataset.cx, cy: +g.dataset.cy, pupil: g.querySelector('.pupil'), glint: g.querySelector('.glint') }));
   let look = { x: 700, y: 500 }, lookNow = { x: 700, y: 500 };
+  const head = fx.querySelector('.owl-head');
   const blink = () => eyes.forEach(({ g }) => { g.classList.remove('blink'); void g.getBBox(); g.classList.add('blink'); });
   if (!reduced) (function blinker() { setTimeout(() => { blink(); blinker(); }, 2600 + Math.random() * 4200); })();
 
@@ -300,8 +301,13 @@
     // eyes: ease toward where you are
     lookNow.x += (look.x - lookNow.x) * Math.min(1, dt * 6); lookNow.y += (look.y - lookNow.y) * Math.min(1, dt * 6);
     for (const e of eyes) {
-      const dx = lookNow.x - e.cx, dy = lookNow.y - e.cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300) * 1.9;
+      const dx = lookNow.x - e.cx, dy = lookNow.y - e.cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300) * 1.3;
       e.pupil.setAttribute('cx', (e.cx + dx / d * k).toFixed(2)); e.pupil.setAttribute('cy', (e.cy + dy / d * k * .8).toFixed(2));
+    }
+    // and the whole head turns a little toward you, pivoting at the neck
+    if (head) {
+      const hx = Math.max(-1, Math.min(1, (lookNow.x - 1024) / 520)), hy = Math.max(-1, Math.min(1, (lookNow.y - 250) / 520));
+      head.setAttribute('transform', `translate(${(hx * 1.6).toFixed(2)} ${(hy * .9).toFixed(2)}) rotate(${(hx * 6 + hy * hx * -1.5).toFixed(2)} 1019 286)`);
     }
   };
 
