@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261220b">
+<link rel="stylesheet" href="styles.css?v=20261221a">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -101,23 +101,30 @@
   </div>
   <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><p></p></div>
 </section>
-  <section class="pass pass-lens" style="--len:7" aria-label="The beam">
+  <section class="pass pass-lens" style="--len:13" aria-label="The beam">
     <div class="pass-pin">
-      <div class="pf pf-night" data-k="0 1 0, .05 1 1, .97 1 1, 1 1 0"></div>
-      <div class="pl" data-img="art/lighthouse.webp" data-small="art/lighthouse-1024.webp" data-fx="1175" data-fy="270" data-ax=".9" data-ay=".15"
-           data-k="0 1 0 0, .03 1 0 0, .06 1 0 1, .24 6.5 1 1, .29 8 1 0" data-kn="0 1.15 .3 1, .24 6.5 1 1, .29 8 1 0"></div>
-      <div class="pf pf-bloom" data-k=".14 .7 0, .23 1 1, .3 1.15 1, .38 1.3 0"></div>
-      <div class="pbeam" data-k=".3 1 0 0 0 -7, .36 1 1 0 0 -5, .68 1 1 0 0 5, .74 1 0 0 0 7"></div>
-      <div class="pt pt-words" data-k=".3 1 0, .33 1 1, .7 1 1, .76 1.03 0">
-        <p class="pw" data-w=".34 .42">Tonight, someone near you needs exactly what you do.</p>
-        <p class="pw" data-w=".45 .53">They'll judge your website in fifty milliseconds.</p>
-        <p class="pw pw-ask" data-w=".57 .64">Will they call you, or the next one?</p>
-        <p class="pt-src mono" data-k=".5 1 0, .54 1 1">Lindgaard et al., Behaviour &amp; Information Technology, 2006</p>
+      <div class="pf pf-night" data-k=".19 1 0, .21 1 1, .97 1 1, 1 1 0" data-kn="0 1 0, .03 1 1, .97 1 1, 1 1 0"></div>
+      <div class="pl pl-narrow" data-img="art/lighthouse.webp" data-small="art/lighthouse-1024.webp" data-fx="1175" data-fy="270" data-ax=".9" data-ay=".15"
+           data-k="0 1.15 .3 1, .19 6.5 1 1, .23 8 1 0" data-kn="0 1.15 .3 1, .19 6.5 1 1, .23 8 1 0"></div>
+      <div class="pf pf-bloom" data-k=".1 .7 0, .19 1 1, .25 1.15 1, .31 1.3 0"></div>
+      <div class="pbeam" data-k=".25 1 0 0 0 -7, .3 1 1 0 0 -5, .84 1 1 0 0 5, .89 1 0 0 0 7"></div>
+      <div class="pt pt-words" data-k=".27 1 0, .28 1 1, .41 1 1, .44 1.03 0">
+        <p class="pw" data-w=".3 .37">Tonight, someone near you needs exactly what you do.</p>
+      </div>
+      <div class="pt pt-words" data-k=".44 1 0, .45 1 1, .57 1 1, .6 1.03 0">
+        <p class="pw" data-w=".46 .52">They'll judge your website in fifty milliseconds.</p>
+        <p class="pt-src mono" data-k=".52 1 0, .54 1 1">Lindgaard et al., Behaviour &amp; Information Technology, 2006</p>
+      </div>
+      <div class="pt pt-words" data-k=".6 1 0, .61 1 1, .72 1 1, .75 1.03 0">
+        <p class="pw pw-ask" data-w=".62 .67">Will they call you, or the next one?</p>
+      </div>
+      <div class="pt pt-words" data-k=".75 1 0, .76 1 1, .86 1 1, .89 1.03 0">
+        <p class="pw pw-answer" data-w=".77 .82">Fogline makes sure they call you.</p>
       </div>
       <div class="pl" data-img="art/street.webp" data-small="art/street-1024.webp" data-ay=".62" data-nay=".72"
-           data-k=".74 1 0 0, .82 1 0 1, .97 1 0 1, 1 1 0 0"></div>
-      <div class="pf pf-mist" data-k=".74 1 0, .8 1 1, .95 1.1 0"></div>
-      <div class="pbeam2" data-k=".78 1 0 -70 0, .84 1 1 -35 0, .95 1 .7 0 0, 1 1 0 0 0"></div>
+           data-k=".88 1 0 0, .93 1 0 1, .98 1 0 1, 1 1 0 0"></div>
+      <div class="pf pf-mist" data-k=".88 1 0, .92 1 1, .99 1.1 0"></div>
+      <div class="pbeam2" data-k=".9 1 0 -70 0, .94 1 1 -35 0, .98 1 .7 0 0, 1 1 0 0 0"></div>
     </div>
   </section>
 </div>
@@ -582,18 +589,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261220b"></script>
-<script src="main.js?v=20261220b"></script>
-<script src="scene.js?v=20261220b"></script>
-<script src="fog.js?v=20261220b"></script>
-<script src="street.js?v=20261220b"></script>
-<script src="cabinet.js?v=20261220b"></script>
-<script src="bench.js?v=20261220b"></script>
-<script src="curtain.js?v=20261220b"></script>
-<script src="ticket.js?v=20261220b"></script>
-<script src="logbook.js?v=20261220b"></script>
-<script src="opening.js?v=20261220b"></script>
-<script src="goodnight.js?v=20261220b"></script>
-<script src="pass.js?v=20261220b"></script>
+<script src="sound.js?v=20261221a"></script>
+<script src="main.js?v=20261221a"></script>
+<script src="scene.js?v=20261221a"></script>
+<script src="fog.js?v=20261221a"></script>
+<script src="street.js?v=20261221a"></script>
+<script src="cabinet.js?v=20261221a"></script>
+<script src="bench.js?v=20261221a"></script>
+<script src="curtain.js?v=20261221a"></script>
+<script src="ticket.js?v=20261221a"></script>
+<script src="logbook.js?v=20261221a"></script>
+<script src="opening.js?v=20261221a"></script>
+<script src="goodnight.js?v=20261221a"></script>
+<script src="pass.js?v=20261221a"></script>
 </body>
 </html>
