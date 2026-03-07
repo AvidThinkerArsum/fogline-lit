@@ -21,22 +21,7 @@
 
   /* ---------- where the picture sits on screen ---------- */
   let box = { x: 0, y: 0, s: 1 }, sw = 0, sh = 0;
-  // keep the header buttons in the open sky: if they'd sit over the weathervane (picture x 1133-1258,
-  // y 15-110), move the picture just enough that the vane sits left of them
-  const clearVane = () => {
-    const be = scene.querySelector('.scene-box'), end = document.querySelector('.nav-end'), nav = document.getElementById('nav');
-    be.style.setProperty('--hz', '1'); be.style.setProperty('--hx', '0px');
-    if (!end || innerWidth <= 760) return; // on phones the picture starts below the header instead
-    const b = be.getBoundingClientRect(), k = b.width / IW, e = end.getBoundingClientRect();
-    if (b.top + 15 * k > nav.getBoundingClientRect().bottom) return;
-    const vane = b.left + 1258 * k, over = vane - (e.left - 16);
-    if (over <= 0) return;
-    // where the picture runs past the screen's right edge, slide it; otherwise zoom from the right
-    if (b.right - innerWidth >= over) be.style.setProperty('--hx', -over + 'px');
-    else be.style.setProperty('--hz', String(Math.min((b.right - (e.left - 16)) / (b.right - vane), 1.3)));
-  };
   const measure = () => {
-    clearVane();
     const sr = scene.getBoundingClientRect(), br = scene.querySelector('.scene-box').getBoundingClientRect();
     sw = sr.width; sh = sr.height;
     box = { x: br.left - sr.left, y: br.top - sr.top, s: br.width / IW };
