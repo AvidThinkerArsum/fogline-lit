@@ -162,7 +162,7 @@
       const ix = ((e.clientX || r.left + r.width / 2) - sr.left - box.x) / box.s;
       const iy = ((e.clientY || r.top + r.height / 2) - sr.top - box.y) / box.s;
       let text = p.act(cx, ix, iy);
-      if (!sound.on && !nudged) { nudged = true; text += ' <span style="opacity:.6">(Turn the sound on, bottom right.)</span>'; }
+      if (!sound.on && !nudged) { nudged = true; text += ' <span style="opacity:.6">(Turn the sound on, top right.)</span>'; }
       discover(p.id);
       note(text, [x + w / 2, y + h / 2], p.ms);
     });
