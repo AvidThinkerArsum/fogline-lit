@@ -124,7 +124,6 @@ a { color: inherit; }
   width: max(100cqw, 150cqh); height: max(100cqh, 66.667cqw);
   left: calc((100cqw - max(100cqw, 150cqh)) * var(--ax));
   top: calc((100cqh - max(100cqh, 66.667cqw)) * var(--ay));
-  translate: var(--hx, 0px) 0; scale: var(--hz, 1); transform-origin: 100% 0;
 }
 .scene-img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none;
   /* pull the picture's royal blue toward our ink-and-forest night */
