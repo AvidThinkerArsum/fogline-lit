@@ -47,3 +47,4 @@ What changed in Fogline Lit, oldest first.
 - 11-02: The goodnight picture.
 - 11-16: Goodnight: Z's, the lantern and a goodnight by name.
 - 11-16: Phone layouts for the last three scenes.
+- 03-10: Every note stays three seconds.
