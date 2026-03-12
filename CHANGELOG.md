@@ -49,3 +49,4 @@ What changed in Fogline Lit, oldest first.
 - 11-16: Phone layouts for the last three scenes.
 - 03-10: Every note stays three seconds.
 - 03-11: The Keeper's head turns toward the cursor.
+- 03-12: The Keeper's eyes sit exactly on the real ones, in the picture's colours.
