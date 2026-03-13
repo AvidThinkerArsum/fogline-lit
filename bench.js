@@ -80,6 +80,11 @@
   // scale for things drawn on the picture (1 = the picture at its own size)
   new ResizeObserver(() => boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4))).observe(boxEl);
 
+  /* ---------- step 4: the bulb on the bench glows when the shop's lights are on ---------- */
+  const bulb = document.createElement('div');
+  bulb.className = 'bench-bulb'; bulb.setAttribute('aria-hidden', 'true'); bulb.style.cssText = pct(838, 690, 240, 230);
+  boxEl.append(bulb);
+
   /* ---------- step 1: the call. A card of notes slides out beside the tea ---------- */
   const notes = document.createElement('div');
   notes.className = 'bench-notes'; notes.setAttribute('aria-hidden', 'true'); notes.style.cssText = pct(196, 700, 196, 92);
