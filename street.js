@@ -1,4 +1,4 @@
-/* Scene 2: Main Street.
+/* Scene 3: Main Street.
    Six identical grey shops that all say "Welcome to our website". In the middle, Wren Coffee, an example
    café, starts just as grey. Scrolling fixes it in five steps, each one of the five things we change on a
    page; scrolling back undoes them. Then the camera walks in through its door. */
