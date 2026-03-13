@@ -186,6 +186,7 @@
     items.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n - 1 && !fin); });
     const [h, t] = fin ? doneLine() : SAY[n];
     now.innerHTML = `<b>${h}</b><span>${t}</span>`;
+    now.classList.remove('turn'); void now.offsetWidth; now.classList.add('turn'); // the new line eases in
     ours.textContent = OURS[fin ? 6 : n];
     oursBar.style.width = WIDTH[fin ? 6 : n] + '%';
     // the drawing, as far as the steps have got
