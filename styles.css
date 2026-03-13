@@ -1513,3 +1513,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .ba-lamp, .ba-steam i, .ba-window i, .bench.lit .bench-bulb, .bench-hit.tool.now { animation: none; }
   .ba-steam, .ba-window { display: none; }
 }
+/* once the building starts, the "scroll" hint has done its job */
+.bench-how.mono { transition: opacity .5s; }
+.bench[data-step]:not([data-step="0"]) .bench-how.mono { opacity: 0; }
