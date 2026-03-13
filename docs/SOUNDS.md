@@ -21,6 +21,14 @@ Under everything runs a bed of brown noise, lowpassed, swelling slowly at 0.11 H
 
 Each sound can be panned by where it was clicked (`x`), delayed and made quieter (`gain`).
 
+## Rain on Main Street
+
+A light hiss with scattered drops, baked into an eight-second stereo loop and filtered between 700 Hz and 5.2 kHz. It fades in the moment the fog over the street starts to lift and out once you walk through Wren's door. Kept very quiet on purpose (`rain(level)`).
+
+## The workshop
+
+At the workbench a small music box plays a slow tune in D (a two-phrase melody on a pentatonic scale, a low note every eight beats, a little turn at the end), and a clock ticks on the shelf. Notes are scheduled a fraction of a second ahead so they land on the beat. It plays only while you're at the bench, softer with the lamp off (`workshop(level)`).
+
 ## Which scene uses what
 
 The last three scenes reuse the same sounds:
