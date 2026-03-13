@@ -570,6 +570,16 @@ a { color: inherit; }
 .bt-row em { font: italic 400 .9rem/1 var(--serif); color: var(--fog); text-align: right; white-space: nowrap; }
 .bench[data-step]:not([data-step="0"]) .bt-you b { width: 9%; }
 
+/* step 1: notes from the call, on a little card beside the tea */
+.bench-notes { position: absolute; z-index: 2; pointer-events: none; padding: calc(var(--s, 1) * 9px) calc(var(--s, 1) * 12px); box-sizing: border-box;
+  background: #f3ead8; border-radius: 2px; box-shadow: 0 calc(var(--s, 1) * 6px) calc(var(--s, 1) * 14px) rgba(30, 15, 5, .45);
+  background-image: repeating-linear-gradient(transparent 0 calc(var(--s, 1) * 17px), rgba(80, 110, 160, .18) calc(var(--s, 1) * 17px) calc(var(--s, 1) * 18px));
+  transform: translate(-12%, 18%) rotate(-9deg); opacity: 0; transition: opacity .5s, transform .8s var(--ease); }
+.bench-notes b, .bench-notes i { display: block; font: italic 400 calc(var(--s, 1) * 15px)/calc(var(--s, 1) * 18px) var(--serif); color: #3b3229; white-space: nowrap; overflow: hidden; }
+.bench-notes b { font-weight: 600; font-style: normal; font-size: calc(var(--s, 1) * 13px); letter-spacing: .04em; text-transform: uppercase; color: #8a3f1c; }
+.bench-notes i::before { content: "– "; }
+.bench.listening .bench-notes { opacity: 1; transform: rotate(-4deg); }
+
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .bench-stage { aspect-ratio: auto; height: calc(100vw * .9); min-height: 0; max-height: 70svh; --ax: .52; --ay: .6; overflow: visible; }
   .bench-panel { position: absolute; top: 100%; left: 1rem; right: 1rem; width: auto; margin-top: 1rem; }
