@@ -99,3 +99,6 @@ Every bubble in every scene stays three seconds. Long enough to read, short enou
 Eyes alone looked painted on. The head is cut from the picture and turns a few degrees toward the cursor, which reads as alive.
 
 - The tag `snapshot-before-film` keeps the site exactly as it was before the film rebuild (scroll-driven chapters, transitions and clips).
+
+## Scroll runs the steps
+Scenes that teach a sequence (Main Street's five fixes, the cabinet's names, the workbench's five tools) hold still and let the scroll run it, one step at a time, with a numbered panel. Clicking still works and jumps to the step. Scrolling back undoes it, so the visitor is never lost.
