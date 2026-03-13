@@ -251,7 +251,7 @@
     clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, 3000);
   };
   const extras = [
-    { label: 'Round window', b: [905, 20, 440, 440], act: (x) => { sound.play('foghorn', { x, gain: .35 }); return 'That’s the lighthouse from the top of the page. We work where we can see it.'; } },
+    { label: 'Round window', b: [905, 20, 440, 440], act: (x) => { sound.play('foghorn', { x, gain: .35 }); return 'That’s the lighthouse from the top of the page. Its beam still comes round every few seconds. We work where we can see it.'; } },
     { label: 'Lamp', b: [694, 0, 284, 306], act: (x) => {
       const off = section.classList.toggle('lamp-off');
       sound.play('clunk', { x, gain: .6 });
