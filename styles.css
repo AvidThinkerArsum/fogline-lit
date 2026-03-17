@@ -1250,8 +1250,8 @@ html[data-motion="off"] .card::after { display: none; }
 
 /* ---------- Scene 1: the dive into the lamp ---------- */
 /* the town's label sits to the right of the houses, clear of the headline */
-.hit-r::before { left: calc(100% + 8px); bottom: auto; top: 50%; transform: translate(4px, -50%); }
-.hit-r:hover::before, .hit-r:focus-visible::before { transform: translate(0, -50%); }
+.hit-r::before { left: 79%; bottom: auto; top: 50%; transform: translate(-50%, -40%); }
+.hit-r:hover::before, .hit-r:focus-visible::before { transform: translate(-50%, -50%); }
 .dive-vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
   background: radial-gradient(ellipse 55% 50% at 50% 46%, rgba(4, 8, 12, 0) 40%, rgba(4, 8, 12, .85) 100%); }
 .scene, .fog { will-change: transform; }
