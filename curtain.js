@@ -1,4 +1,4 @@
-/* Scene 5: the curtain.
+/* Scene 6: the stage (the curtain).
    Pull the gold tassel (drag it down, or tap it) and the velvet parts to show an empty page on stage.
    Each of the five lanterns lights one part of that page: the headline (with the visitor's name),
    their own photo, prices, proof, and one clear button. Light all five and it's opening night. */
