@@ -255,6 +255,7 @@
     { label: 'Lamp', b: [694, 0, 284, 306], act: (x) => {
       const off = section.classList.toggle('lamp-off');
       sound.play('clunk', { x, gain: .6 });
+      if (shopOn) sound.workshop?.(off ? .45 : 1); // the music box plays softer in the dark
       return off ? 'Lamp off. Good thing the windows have their own light, if you’ve launched.' : 'Lamp on. Back to work.';
     } },
     { label: 'The Keeper', b: [1140, 340, 165, 280], act: (x) => { sound.play('hoot', { x }); return 'I sit on the thread. Every page is stitched by hand, even the parts AI helps with.'; } },
