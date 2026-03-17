@@ -102,3 +102,6 @@ Eyes alone looked painted on. The head is cut from the picture and turns a few d
 
 ## Scroll runs the steps
 Scenes that teach a sequence (Main Street's five fixes, the cabinet's names, the workbench's five tools) hold still and let the scroll run it, one step at a time, with a numbered panel. Clicking still works and jumps to the step. Scrolling back undoes it, so the visitor is never lost.
+
+## Live scenes in between
+A move from one scene to the next uses the scenes themselves, sliding or lifting, never a still picture of them. Pictures in the chain sections are kept only to tell the flying card where to start and land.
