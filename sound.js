@@ -105,6 +105,18 @@
         nsrc(filt('highpass', 3200 * r, 1, o), tt, end);
       }
     },
+    // light keys under a pen of light: soft clicks at a typist's uneven pace, for as long as the line takes
+    typing(t, r, g, dur = 1.6) {
+      let tt = t;
+      const end = t + dur;
+      while (tt < end) {
+        const o = out((.1 + Math.random() * .06) * g, S.pan); const e = env(o, tt, .001, .005, .035 + Math.random() * .02);
+        nsrc(filt('bandpass', (2400 + Math.random() * 1400) * r, 1.4, o), tt, e);
+        // a little thock under some of the keys
+        if (Math.random() < .4) { const o2 = out(.06 * g, S.pan); const e2 = env(o2, tt, .002, .004, .05); osc('sine', (180 + Math.random() * 60) * r, o2, tt, e2); }
+        tt += .045 + Math.random() * .05 + (Math.random() < .12 ? .08 : 0); // now and then a pause between words
+      }
+    },
     page(t, r, g) {
       const o = out(.4 * g, S.pan); const end = env(o, t, .02, .12, .2);
       const b = filt('bandpass', 1600 * r, .6, o); nsrc(b, t, end);
@@ -171,14 +183,14 @@
       if (!on || !amb) return;
       amb.g.gain.setTargetAtTime(.05 * level, ctx.currentTime, .6);
     },
-    play(name, { x = null, delay = 0, gain = 1 } = {}) {
+    play(name, { x = null, delay = 0, gain = 1, dur } = {}) {
       if (!on || !S[name]) return;
       boot(); if (!ctx) return;
       if (ctx.state !== 'running') ctx.resume();
       S.pan = x == null ? 0 : Math.max(-1, Math.min(1, (x / innerWidth) * 2 - 1)) * .5;
       const r = .97 + Math.random() * .06;
       const g = gain * (.88 + Math.random() * .24);
-      S[name](ctx.currentTime + .01 + delay, r, g);
+      S[name](ctx.currentTime + .01 + delay, r, g, dur);
     },
   };
   window.FogSound = api;
