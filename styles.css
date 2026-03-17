@@ -550,6 +550,11 @@ a { color: inherit; }
 .bench-panel.pop { animation: pop-in .45s var(--ease); }
 @keyframes pop-in { from { transform: translateY(6px); opacity: .4; } }
 
+/* the workbench holds still while scrolling builds the page, one tool at a time */
+.bench { height: 380svh; padding-top: 0; }
+.bench-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.bench-pin.held { position: fixed; top: 0; left: 0; width: 100%; } /* while it slides in under the flying card */
+
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .bench-stage { aspect-ratio: auto; height: calc(100vw * .9); min-height: 0; max-height: 70svh; --ax: .52; --ay: .6; overflow: visible; }
   .bench-panel { position: absolute; top: 100%; left: 1rem; right: 1rem; width: auto; margin-top: 1rem; }
