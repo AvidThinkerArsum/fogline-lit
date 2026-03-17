@@ -1262,3 +1262,10 @@ html[data-motion="off"] .card::after { display: none; }
 @media (min-width: 761px) and (min-aspect-ratio: 6/5) { .pass-lens .pl-narrow { display: none; } }
 /* the turning head is a cut-out over a patch of sky; up close the picture's own owl looks right */
 .hero.diving .owl { display: none; }
+/* no visible scrollbar: the page is the film, the scroll is the camera */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* the beam's lines fill the screen, one at a time */
+.pt-words .pw { font-size: clamp(2.5rem, 7.4vw, 7.4rem); line-height: 1.04; letter-spacing: -.015em; max-width: 15ch; margin: 0 0 .3em; }
+.pt-words .pt-src { font-size: clamp(.7rem, .9vw, .85rem); }
+@media (max-width: 760px) { .pt-words .pw { font-size: 12.5vw; max-width: 11ch; } }
