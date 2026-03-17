@@ -1516,3 +1516,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 /* once the building starts, the "scroll" hint has done its job */
 .bench-how.mono { transition: opacity .5s; }
 .bench[data-step]:not([data-step="0"]) .bench-how.mono { opacity: 0; }
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .bench-notes { margin-left: 4%; } /* phones crop the bench edges a little: keep the notes in frame */
+}
