@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221g">
+<link rel="stylesheet" href="styles.css?v=20261221h">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -121,12 +121,13 @@
       <div class="pt pt-words" data-k=".75 1 0, .76 1 1, .86 1 1, .89 1.03 0">
         <p class="pw pw-answer" data-w=".77 .81" data-sound="impact">Fogline makes sure they call you.</p>
       </div>
-      <!-- no picture of the street here: the mist thins straight onto the live street underneath -->
-      <div class="pf pf-mist" data-k=".88 1 0, .92 1 1, .985 1 1, 1 1.04 0"></div>
-      <div class="pbeam2" data-k=".9 1 0 -70 0, .94 1 1 -35 0, .98 1 .7 0 0, 1 1 0 0 0"></div>
     </div>
   </section>
 </div>
+
+<!-- The fog between the beam and Main Street. It is fixed to the screen, so the street settles into place
+     behind it unseen; once the street is there, the fog lifts slowly in the evening sun (street.js). -->
+<div class="arrival-veil" aria-hidden="true"></div>
 
 <!-- SCENE 2: Main Street. Six shops with the same forgettable website, and yours.
      One pinned scene: play with it, then scroll and the camera walks in through your door. -->
@@ -582,18 +583,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261221g"></script>
-<script src="main.js?v=20261221g"></script>
-<script src="scene.js?v=20261221g"></script>
-<script src="fog.js?v=20261221g"></script>
-<script src="street.js?v=20261221g"></script>
-<script src="cabinet.js?v=20261221g"></script>
-<script src="bench.js?v=20261221g"></script>
-<script src="curtain.js?v=20261221g"></script>
-<script src="ticket.js?v=20261221g"></script>
-<script src="logbook.js?v=20261221g"></script>
-<script src="opening.js?v=20261221g"></script>
-<script src="goodnight.js?v=20261221g"></script>
-<script src="pass.js?v=20261221g"></script>
+<script src="sound.js?v=20261221h"></script>
+<script src="main.js?v=20261221h"></script>
+<script src="scene.js?v=20261221h"></script>
+<script src="fog.js?v=20261221h"></script>
+<script src="street.js?v=20261221h"></script>
+<script src="cabinet.js?v=20261221h"></script>
+<script src="bench.js?v=20261221h"></script>
+<script src="curtain.js?v=20261221h"></script>
+<script src="ticket.js?v=20261221h"></script>
+<script src="logbook.js?v=20261221h"></script>
+<script src="opening.js?v=20261221h"></script>
+<script src="goodnight.js?v=20261221h"></script>
+<script src="pass.js?v=20261221h"></script>
 </body>
 </html>
