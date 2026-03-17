@@ -9,8 +9,9 @@
    A flying layer (.pfly) can start and end on a point of a picture: data-a / data-b = "layer x y width"
    (the picture layer's number in the pass, and a spot and width in picture pixels). In its keyframes the
    letters A and B stand for that spot's scale and position, so it lands exactly on any screen shape.
-   Text in a .pw line is written by light: its letters light up one by one between the two
-   progress points in data-w.
+   Text in a .pw line is written by light: once the scroll reaches the first progress point in data-w,
+   the whole line writes itself out at its own pace (with the typing sound), however far you scroll.
+   Scroll back above that point and the line is unwritten, ready to write again.
    Each pass also says where it is: a "pass" event on the section with the progress as detail.
    Scrolling back up plays the same move in reverse. With reduced motion a pass is one still card. */
 (() => {
@@ -45,7 +46,7 @@
       el.append(w);
       if (wi < all.length - 1) el.append(' ');
     });
-    return { el, a, b, chars, lit: 0 };
+    return { el, a, b, chars, lit: 0, timer: 0 };
   };
 
   const passes = [...document.querySelectorAll('.pass')].map((sec) => {
@@ -101,6 +102,25 @@
   };
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  // a line writes itself once started: a letter every ~42 ms (2.4 s at most), the typing sound for the same time
+  const write = (Wr) => {
+    const n = Wr.chars.length;
+    if (Wr.timer || Wr.lit >= n) return;
+    const step = Math.min(42, 2400 / n);
+    const snd = window.FogSound;
+    if (Wr.el.dataset.sound) snd?.play(Wr.el.dataset.sound, { gain: .9 });
+    snd?.play('typing', { gain: .8, dur: (n - Wr.lit) * step / 1000 });
+    Wr.el.classList.add('writing');
+    Wr.timer = setInterval(() => {
+      Wr.chars[Wr.lit++].classList.add('on');
+      if (Wr.lit >= n) { clearInterval(Wr.timer); Wr.timer = 0; Wr.el.classList.remove('writing'); }
+    }, step);
+  };
+  const unwrite = (Wr) => {
+    clearInterval(Wr.timer); Wr.timer = 0;
+    Wr.chars.forEach((c) => c.classList.remove('on'));
+    Wr.lit = 0; Wr.el.classList.remove('writing');
+  };
   const paint = (P, p) => {
     if (Math.abs(p - P.last) < .0003) return; P.last = p;
     const { vw, vh, W, H } = P.box;
@@ -125,16 +145,8 @@
       L.el.style.visibility = o > .001 ? 'visible' : 'hidden';
     });
     P.writes.forEach((Wr) => {
-      const n = Wr.chars.length, lit = Math.round(clamp((p - Wr.a) / (Wr.b - Wr.a), 0, 1) * n);
-      if (lit === Wr.lit) return;
-      const lo = Math.min(lit, Wr.lit), hi = Math.max(lit, Wr.lit);
-      for (let i = lo; i < hi; i++) Wr.chars[i].classList.toggle('on', i < lit);
-      Wr.el.classList.toggle('writing', lit > 0 && lit < n);
-      if (Wr.lit === 0 && lit > 0) {
-        if (Wr.el.dataset.sound) window.FogSound?.play(Wr.el.dataset.sound, { gain: .9 });
-        else window.FogSound?.play('tick', { gain: .25 });
-      }
-      Wr.lit = lit;
+      if (p > Wr.a) write(Wr);
+      else if (p < Wr.a - .004 && (Wr.lit || Wr.timer)) unwrite(Wr);
     });
     P.sec.style.setProperty('--p', p.toFixed(4));
     P.sec.dispatchEvent(new CustomEvent('pass', { detail: p }));
