@@ -1462,3 +1462,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 /* step 3: the colour goes on in one sweep of the brush, left to right */
 .bench-fx .paint { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease); }
 .bench.painted .bench-fx .paint { clip-path: inset(0 0 0 0); }
+/* the bulb itself lights up on the bench, and warms the wood around it */
+.bench-bulb { position: absolute; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(closest-side at 50% 47%, rgba(255, 246, 214, .95) 0 9%, rgba(255, 206, 120, .55) 20%, rgba(255, 170, 80, .18) 50%, rgba(255, 150, 60, 0) 100%); }
+.bench.lit .bench-bulb { opacity: 1; animation: bulb 3.2s ease-in-out infinite; }
+@keyframes bulb { 0%, 100% { opacity: 1; } 47% { opacity: .86; } 50% { opacity: .95; } 53% { opacity: .82; } }
