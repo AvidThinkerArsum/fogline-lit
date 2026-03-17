@@ -555,6 +555,11 @@ a { color: inherit; }
 .bench-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #120f0c; } /* the colour lives on the pin, so the tall section never covers the cabinet as it leaves */
 .bench-pin.held { position: fixed; top: 0; left: 0; width: 100%; } /* while it slides in under the flying card */
 
+/* the step panel matches Main Street's: numbered steps, the one you're on written out underneath */
+.bench-panel { padding: .85rem 1rem .95rem; width: min(22rem, 28vw); }
+.bench-panel .fix-now { min-height: 3.9em; }
+.bench-panel .fix-now a { color: var(--cedar-soft); }
+
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .bench-stage { aspect-ratio: auto; height: calc(100vw * .9); min-height: 0; max-height: 70svh; --ax: .52; --ay: .6; overflow: visible; }
   .bench-panel { position: absolute; top: 100%; left: 1rem; right: 1rem; width: auto; margin-top: 1rem; }
