@@ -51,16 +51,15 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 
 ## Scene 4 · The workbench
 
-- **Tea**: Step 1, we listen: the call and the questionnaire.
-- **Pencil**: Step 2, we draft: writes the visitor's name on the shop's sign.
-- **Rust paint**: Step 3, we refine: paints the shop rust.
-- **Blue paint**: Step 3 again: paints the shop blue.
-- **Green paint**: Step 3 again: paints the shop green. Unlimited rounds.
-- **Bulb**: Step 4, we launch: lights the shop windows.
+Scrolling runs the five steps (the panel shows which, and a tally keeps your time at 30 minutes while ours grows). Clicking a tool jumps to its step.
+- **Tea**: Step 1, yours: the 30-minute call. Notes from it appear on a card beside the cup.
+- **Pencil**: Step 2, we write it: the pencil goes over the drawing and writes the visitor's name on the sign.
+- **Rust, blue, green paint**: Step 3, we design it: the colour sweeps on; any pot changes it, as often as you like.
+- **Bulb**: Step 4, we launch it: lights the shop windows. Click it any time to switch the lights on and off.
 - **Scissors**: Step 5, we keep it sharp: each snip swaps the sign hanging in the window.
-- **Lamp**: Turns the bench lamp off and on.
+- **Lamp**: Turns the bench lamp off and on (the music box plays softer in the dark).
 - **The Keeper**: Sits on the thread spool: every page is stitched by hand.
-- **Round window**: The lighthouse from the top of the page, seen from the bench.
+- **Round window**: The lighthouse from the top of the page; its beam passes now and then.
 - **Set square**: A note about the grid under every page.
 - **Brushes**: Points back at the paint pots that work.
 - **Ruler**: Measured twice: under two seconds to load on a phone.
