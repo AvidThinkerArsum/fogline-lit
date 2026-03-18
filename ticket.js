@@ -308,36 +308,35 @@
     note(plan === 'flagship' ? 'Flagship: up to five pages and an interactive centerpiece, like the scenes on this site.' : 'Landing: one page that makes you the obvious choice.', cx, cy);
   });
 
-  /* ---------- the crank: drag it round, or click ---------- */
+  // the crank: drag it round and the page scrolls with it (a turn for each line); a click moves on a step
   const crank = add('crank', 'Crank · turn to print', [1192, 500, 290, 240]);
-  const AX = 1222, AY = 596;
-  let last = null, acc = 0, dragged = false;
-  const angle = (e) => {
+  const lineRun = () => (section.offsetHeight - innerHeight) * (P1 - P0) / total();
+  let last = null, dragged = false, spun = 0;
+  const pointAngle = (e) => {
     const r = boxEl.getBoundingClientRect(), s = r.width / IW;
-    return Math.atan2(e.clientY - (r.top + AY * s), e.clientX - (r.left + AX * s));
+    return Math.atan2(e.clientY - (r.top + A[1] * s), e.clientX - (r.left + A[0] * s));
   };
-  crank.addEventListener('pointerdown', (e) => { last = angle(e); acc = 0; dragged = false; try { crank.setPointerCapture(e.pointerId); } catch (err) {} });
+  crank.addEventListener('pointerdown', (e) => { last = pointAngle(e); dragged = false; spun = 0; try { crank.setPointerCapture(e.pointerId); } catch (err) {} });
   crank.addEventListener('pointermove', (e) => {
     if (last === null) return;
-    const a = angle(e); let d = a - last; last = a;
-    if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
-    acc += Math.abs(d);
-    if (acc > .2) dragged = true;
-    while (acc > Math.PI / 3) { acc -= Math.PI / 3; if (printed % 3 === 0) sound.play('creak', { x: e.clientX, gain: .15 }); printLine(e.clientX); }
+    const a = pointAngle(e); let d = a - last; last = a;
+    if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
+    spun += Math.abs(d);
+    if (spun > .25) dragged = true;
+    if (!dragged) return;
+    section.classList.add('cranked');
+    if (pinned()) scrollBy(0, d / TAU * lineRun());
+    else if (Math.floor((spun - Math.abs(d)) / TAU) !== Math.floor(spun / TAU)) { setPrinted(printed + 1, e.clientX); }
+    if (!pinned()) drawCrank(spun);
   });
-  const up = (e) => {
-    if (last !== null && !dragged) { printLine(e.clientX); printLine(e.clientX); printLine(e.clientX); }
-    last = null;
-  };
-  crank.addEventListener('pointerup', up);
+  const nudge = () => { section.classList.add('cranked'); if (pinned()) goStep(clamp(step + 1, 2, 4)); else play(); };
+  crank.addEventListener('pointerup', () => { if (last !== null && !dragged) nudge(); if (!pinned()) drawCrank(0); last = null; });
   crank.addEventListener('pointercancel', () => { last = null; });
-  crank.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); printLine(); printLine(); printLine(); } });
+  crank.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nudge(); } });
 
-  /* ---------- coin, stamp, and the rest ---------- */
   add('', 'Coin slot · add Care', [1116, 382, 74, 62], (e, cx, cy) => {
-    care = !care;
-    sound.play(care ? 'pop' : 'tick', { x: e.clientX }); if (care) sound.play('bell', { x: e.clientX, delay: .18, gain: .25 });
-    render();
+    setCare(!care, true);
+    if (!care) sound.play('tick', { x: e.clientX });
     note(care ? 'Care: $54 a month after launch. Hosting, upkeep, and any update you text us, usually done within a business day.' : 'Care taken off. You can add it any time.', cx, cy);
   });
   add('', 'Stamp · reserve it', [1118, 262, 80, 124], (e, cx, cy) => {
