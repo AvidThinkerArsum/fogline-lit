@@ -182,6 +182,26 @@
       const o = out(.16 * g, S.pan); const end = env(o, t, .002, .006, .07);
       const s = osc('sine', 900 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(1500 * r, end);
     },
+    // a paper ticket torn off along its perforation: a quick dry crackle that runs left to right
+    tear(t, r, g) {
+      for (let i = 0; i < 14; i++) {
+        const tt = t + i * .018 + Math.random() * .01;
+        const o = out((.1 + Math.random() * .1) * g, S.pan); const e = env(o, tt, .001, .004, .02 + Math.random() * .02);
+        nsrc(filt('bandpass', (1800 + i * 160 + Math.random() * 900) * r, 1.1, o), tt, e);
+      }
+      const o = out(.12 * g, S.pan); const e = env(o, t, .01, .2, .08);
+      nsrc(filt('highpass', 2600 * r, .7, o), t, e);
+    },
+    // quiet typing for the logbook: soft, low keys at an unhurried pace, no clatter
+    softtype(t, r, g, dur = 2) {
+      let tt = t;
+      while (tt < t + dur) {
+        const o = out((.045 + Math.random() * .025) * g, S.pan); const e = env(o, tt, .002, .006, .045 + Math.random() * .02);
+        nsrc(filt('bandpass', (1100 + Math.random() * 600) * r, 1.2, o), tt, e);
+        const o2 = out(.035 * g, S.pan); const e2 = env(o2, tt, .003, .006, .06); osc('sine', (150 + Math.random() * 40) * r, o2, tt, e2);
+        tt += .09 + Math.random() * .08 + (Math.random() < .15 ? .14 : 0);
+      }
+    },
     pop(t, r, g) {
       const o = out(.3 * g, S.pan); const end = env(o, t, .002, .01, .09);
       const s = osc('sine', 520 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(180 * r, end);
