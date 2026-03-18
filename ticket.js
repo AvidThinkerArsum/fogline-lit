@@ -9,6 +9,7 @@
 (() => {
   const section = document.getElementById('ticket');
   if (!section) return;
+  const pin = section.querySelector('.tm-pin');
   const stage = document.getElementById('tmStage');
   const boxEl = document.getElementById('tmBox');
   const bubble = document.getElementById('tmBubble');
