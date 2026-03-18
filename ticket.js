@@ -119,6 +119,7 @@
     document.getElementById('dialL').classList.toggle('on', plan === 'landing');
     document.getElementById('dialR').classList.toggle('on', plan === 'flagship');
     document.getElementById('dialPrice').textContent = PLANS[plan].price;
+    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.plan === plan)));
     cta.dataset.preset = plan;
     cta.textContent = `Start with ${PLANS[plan].title} →`;
   };
