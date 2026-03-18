@@ -346,6 +346,7 @@
         if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
         if (rainBed) rainBed.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
         if (shop) { shop.g.gain.setTargetAtTime(0, ctx.currentTime, .15); clearInterval(shop.timer); shop.timer = 0; }
+        if (booth) { booth.g.gain.setTargetAtTime(0, ctx.currentTime, .15); clearInterval(booth.timer); booth.timer = 0; }
         // then stop the audio engine altogether, so nothing at all can play
         setTimeout(() => { if (!on) ctx.suspend(); }, 700);
       }
