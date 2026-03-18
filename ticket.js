@@ -59,10 +59,10 @@
     else {
       ticket.innerHTML = r.map(([c, a, b], i) => { const n = i === fresh ? ' new' : ''; return c === 'rule' ? `<div class="tm-row rule${n}"></div>`
         : `<p class="tm-row ${c}${n}">${b ? `<span>${esc(a)}</span><span>${esc(b)}</span>` : esc(a)}</p>`; }).join('')
-        + (care && printed >= rows().length ? '<p class="tm-row tm-care"><span>Care, monthly</span><span>$54/mo</span></p>' : '')
-        + (stamped ? `<p class="tm-stamp">Reserved<br>${esc(name || 'for you')}</p>` : '');
+        + (care && printed >= total() ? '<p class="tm-row tm-care"><span>Care, monthly · optional</span><span>$54/mo</span></p>' : '')
+        + (stamped && printed >= total() ? `<p class="tm-stamp">Reserved<br>${esc(name || 'for you')}</p>` : '');
     }
-    const k = printed / rows().length;
+    const k = printed / total();
     paper.style.height = (12.7 + k * 13.5) + '%';
     section.classList.toggle('inked', printed > 0);
     ink.style.top = `calc(72% + ${(12.7 + k * 13.5) * .55}%)`;
