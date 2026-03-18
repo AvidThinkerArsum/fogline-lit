@@ -1303,7 +1303,7 @@ html[data-motion="off"] .card::after { display: none; }
 .pfly-paint { background: url(art/street-lit-shop.webp) 50% 40% / cover; opacity: clamp(0, (var(--p, 0) - .1) * 4, 1); }
 /* the curtain coming down between the stage and the box office: heavy velvet in uneven folds,
    a sheen along each ridge, the nap of the cloth, a swagged pelmet on top and a gold fringe at the hem */
-.pvelvet { inset: 0; overflow: visible; --hem: 1.5rem; background:
+.pvelvet { inset: 0; overflow: visible; --hem: 1.5rem; box-shadow: 1.2rem 0 2.6rem rgba(0, 0, 0, .5); background:
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .02' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.45 .24'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 300px calc(100% - var(--hem) - 2.8%) repeat-x,
   radial-gradient(130% 95% at 50% 58%, rgba(255, 140, 120, .08), rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .45)) 0 0 / 100% calc(100% - var(--hem) - 2.8%) no-repeat,
   linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, .35)) 0 0 / 100% calc(100% - var(--hem) - 2.8%) no-repeat,
