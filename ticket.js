@@ -350,6 +350,10 @@
   });
   add('', 'Bulb', [820, 280, 92, 136], (e, cx, cy) => { sound.play('hum', { x: e.clientX, gain: .5 }); note('It lights up while it prints. No hidden lines, no surprise fees.', cx, cy); });
   add('', 'The Keeper', [955, 80, 165, 300], (e, cx, cy) => { sound.play('hoot', { x: e.clientX }); note('A traditional agency would charge well into five figures for this and take months. We show our sums.', cx, cy); });
+  add('', 'Bell', [495, 700, 118, 130], (e, cx, cy) => {
+    sound.play('bell', { x: e.clientX, gain: .5, });
+    note('Ding. A question about a line? The logbook is next door, and every question we get is in it.', cx, cy);
+  });
   add('', 'Lamp', [1215, 0, 321, 190], (e, cx, cy) => {
     const off = section.classList.toggle('lamp-off');
     sound.play('clunk', { x: e.clientX, gain: .5 });
