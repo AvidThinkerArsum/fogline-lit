@@ -20,3 +20,5 @@ The pictures are toned down slightly in CSS (`saturate(.82) hue-rotate(-10deg) b
 The logbook's writing sits on the pages through a CSS `matrix()` skew per page, measured from the page corners in the picture, so the ink follows the paper's perspective.
 - `owl-head.png`: the Keeper's head cut from `lighthouse.webp` (972, 208, 94 × 82), fading out at the neck.
 - `owl-sky.png`: the sky painted in behind the head, so the head can turn without showing the original underneath.
+
+The head was cut by colour: anything not sky blue, joined to the face, inside the box. The sky behind it is blended row by row from the sky on either side, then softened.
