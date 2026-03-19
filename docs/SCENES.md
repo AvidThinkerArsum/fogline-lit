@@ -76,13 +76,18 @@ The scroll runs the show, in three steps; the numbered steps on the left jump to
 
 ## Scene 6 · The ticket machine
 
+Scrolling runs it in four steps: pick a plan, watch it print (the crank turns once for every line), add Care (a coin drops in the slot), stamp it. The two tabs on the ticket switch plans at any time.
+
 - **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
-- **Crank**: drag it round to print, one line for every sixth of a turn. A click prints three lines.
+- **Crank**: drag it round to move through the printing (one turn, one line). A click goes to the next step.
+- **Bell**: a note linking to the logbook, for questions before buying.
 - **Paper strip**: grows out of the slot as the ticket prints, with faint lines of type on it. It is cut from the picture itself so the colour matches.
 - **Ticket**: the readable copy beside the machine, line for line the same as the pricing section.
 - **Bulb**: glows while the machine prints.
-- **Coin slot**: adds or removes Care, $54 a month.
-- **Stamp**: once the ticket is printed, stamps it Reserved with the visitor's name and shows the Start button for that plan.
+- **Coin slot**: adds or removes Care, $54 a month; the coin drops in.
+- **Stamp**: once the ticket is printed, stamps it Reserved and shows the Start button for that plan.
+
+On phones and with reduced motion the scene isn't pinned: it prints by itself once it's in view (with reduced motion it simply shows the finished ticket).
 - **Card slot**: a note for a different budget, linking to the form.
 - **The Keeper**: a note about agency prices.
 - **Lamp**: turns the lamp off: the prices are still there in the dark.
