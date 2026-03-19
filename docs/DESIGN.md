@@ -40,3 +40,5 @@ The walkers are drawn, not photographed: a body, a head and a lantern glow, smal
 The goodnight words sit under the picture, centred, as the last lines before the footer.
 
 The Keeper's eyes are drawn at the size of the real eyes in the picture, about 13 pixels across, with the iris colours sampled from it. They pass through the same tone filter as the picture, so they never look brighter than the face.
+
+The grey shops' signs use Cinzel, after Roman inscriptions: carved, a little ancient, and still easy to read.
