@@ -117,3 +117,9 @@ The stage used to build a made-up page with prices and reviews. It now shows the
 
 ## What you type is never lost
 The web address typed on the stage is written on the envelope, remembered on this device, and put in the form's website field. The button below it goes to the form with "Free first screen" already picked. Nobody types the same thing twice.
+
+## Pricing sits just before the form
+The box office now prints both tickets in full, so the pricing cards right after it said the same thing twice. They moved down to just above the sign-up form, where someone deciding wants the comparison. The box office's "What each ticket includes" link goes there.
+
+## The box office is a scene you scroll, not a panel you click
+Every other scene runs on scroll; the box office was the one place you had to find the crank. Now scrolling picks the plan, prints, adds Care and stamps, and the crank turns with it. You can still click and drag everything.
