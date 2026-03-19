@@ -407,9 +407,74 @@
     </div>
     <div class="bubble" id="tmBubble" role="status" aria-live="polite" hidden><p></p></div>
   </div>
-  <div class="tm-receipt" id="tmReceipt" aria-live="polite">
-    <div class="tm-ticket" id="tmTicket"><p class="tm-empty">Your ticket prints here. Turn the crank.</p></div>
-    <a class="btn tm-cta" id="tmCta" href="#start" data-preset="landing" hidden>Start with Landing →</a>
+  <div class="tm-col">
+    <div class="tm-head arrive">
+      <p class="eyebrow">The box office</p>
+      <h2 class="display" id="tm-title">Two prices. <em>Every line itemized.</em></h2>
+      <p class="tm-how">Great used to be expensive. That math just changed.</p>
+      <ol class="cur-steps tm-steps" id="tmSteps">
+        <li><button type="button"><b>Pick a plan.</b><span>One page, or up to five. Turn the dial.</span></button></li>
+        <li><button type="button"><b>Watch it print.</b><span>Every line is real work, with its own price.</span></button></li>
+        <li><button type="button"><b>Add Care, if you like.</b><span>$54 a month after launch. Cancel any time.</span></button></li>
+        <li><button type="button"><b>Stamp it.</b><span>Reserved for you. Nothing is charged until you’ve seen it.</span></button></li>
+      </ol>
+    </div>
+    <div class="tm-receipt" id="tmReceipt">
+      <div class="tm-plans" role="group" aria-label="Pick a plan">
+        <button type="button" data-plan="landing" aria-pressed="true">Landing <span>$3,370</span></button>
+        <button type="button" data-plan="flagship" aria-pressed="false">Flagship <span>$8,140</span></button>
+      </div>
+      <div class="tm-ticket" id="tmTicket" aria-live="polite"><p class="tm-empty">Your ticket prints here. Turn the crank.</p></div>
+      <p class="tm-after"><a class="btn tm-cta" id="tmCta" href="#start" data-preset="landing" hidden>Start with Landing →</a>
+        <a class="tm-more" href="#pricing">What each ticket includes</a></p>
+    </div>
+  </div>
+  <p class="tm-hint" aria-hidden="true">Scroll, or turn the crank yourself.</p>
+ </div>
+</section>
+
+<!-- 7 → 8: the ticket tears off and is carried to the logbook, while the live box office slides away and the live logbook slides in
+     (the pictures here are hidden: they only tell the ticket where to start and land) -->
+<section class="pass pass-chain" id="tmExit" style="--len:2.6" aria-hidden="true">
+  <div class="pass-pin">
+    <div class="pl" data-img="art/ticket-machine.webp" data-small="art/ticket-machine-1024.webp" data-ax=".62"
+         data-k="0 1 0 0, .3 1 0 0 0 0, .78 1 0 0 -1 0, .8 1 0 0 -1 0"></div>
+    <div class="pl" data-img="art/logbook.webp" data-small="art/logbook-1024.webp" data-ay=".6"
+         data-k=".3 1 0 0 1.1 0, .33 1 0 0 1 0, .78 1 0 0 0 0, 1 1 0 0 0 0"></div>
+    <div class="pfly pfly-ticket" data-a="0 935 790 198" data-b="1 388 738 150" data-k=".03 A 0 A A 0, .06 A 1 A A 0, .3 .92 1 2 -7 -6, .56 .96 1 6 -8 4, .78 B 1 B B -4, .88 B 0 B B -4"></div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<!-- SCENE 8: the logbook. Six tabs, six questions, written in by quill. -->
+<section class="logbook film-next" id="logbook" aria-labelledby="log-title">
+ <div class="log-pin">
+  <div class="log-head arrive">
+    <p class="eyebrow">The logbook</p>
+    <h2 class="display" id="log-title">Fair questions. <em>Written down.</em></h2>
+    <p class="log-how">Every question we get goes in the Keeper's log. Pick a tab, or take the quill and write your own. We're on the Eastside, and we work with businesses anywhere.</p>
+  </div>
+  <div class="stage log-stage" id="logStage">
+    <div class="stage-box" id="logBox">
+      <img class="stage-img" src="art/logbook.webp" srcset="art/logbook-1024.webp 1024w, art/logbook.webp 1536w" sizes="(max-width: 760px) 150vw, 100vw" width="1536" height="1024" loading="lazy" alt="An open leather logbook with six paper tabs on a wooden desk under a brass lamp. A quill stands in an ink bottle beside it, next to the owl with its lantern.">
+      <div class="log-dim" aria-hidden="true"></div>
+      <div class="log-page log-left"><div class="log-ink" id="logLeft"></div></div>
+      <div class="log-page log-right"><div class="log-ink" id="logRight"></div></div>
+    </div>
+    <div class="bubble" id="logBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 → 9: up through the logbook's window, out into a spring evening on Main Street (logbook.js holds the live logbook still while its picture fades in over it) -->
+<section class="pass pass-chain" id="logExit" style="--len:2.6" aria-hidden="true">
+  <div class="pass-pin">
+    <div class="pl" data-img="art/logbook.webp" data-small="art/logbook-1024.webp" data-ay=".6" data-fx="1420" data-fy="90"
+         data-k="0 1 0 0, .05 1 0 1, .5 3.4 1 1, .6 4.4 1 0"></div>
+    <div class="pf pf-spring" data-k=".42 .9 0, .56 1 1, .7 1.1 0"></div>
+    <div class="pl" data-img="art/opening-night.webp" data-small="art/opening-night-1024.webp" data-ay=".35"
+         data-k=".55 1 0 0, .66 1 0 1, .97 1 0 1, 1 1 0 0"></div>
   </div>
 </section>
 
