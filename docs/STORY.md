@@ -1,0 +1,40 @@
+# The story, scene by scene
+
+The rule for every scene (the Trotta standard): **one plain claim as the headline, then the picture proves it.**
+A visitor should be able to say, after each scene, the one thing it told them, and what they saw that showed it.
+
+The argument, in order:
+you need to be found → they judge you in a second → **here is what we change** → here is proof → here is how we work → see it free before you pay → here is the price → your questions → here is what it gets you → goodnight.
+
+| # | Scene | Claim (the headline) | Demonstration (what you see or do) | Status |
+|---|---|---|---|---|
+| 1 | Lighthouse | Most websites are lost in the fog. Yours won't be. | Type your name; the lamp lights; everything on the lighthouse is clickable. | Keep (approved) |
+| 2 | The beam | Tonight someone needs you; they'll judge you in 50 ms; will they call you or the next one? Fogline makes sure they call you. | Four lines written in light. | Keep (approved) |
+| 3 | Main Street | **Six shops say "Welcome to our website." Watch us fix one.** | An **example** shop (Wren Coffee, a made-up business) starts as grey as the rest. Scrolling fixes it in five labelled steps: **1** the sign says the name and what it does · **2** the shutter goes up on the real place inside (not stock) · **3** prices out on a chalkboard · **4** a customer's words on the same board (proof) · **5** the door lights up with one clear action. Closing line: *Same street. Same building. Now everyone knows what it is.* Knocking on the grey shops still gives the clichés, for contrast. No visitor name here: it's a demonstration. | **Rebuild**: today it only asserts the answer |
+| 4 | Cabinet | Seven pages we built. Step inside any of them. | Click a dome, the live page opens. The empty dome is yours. | Keep |
+| 5 | Workbench | You give us 30 minutes. We do the rest. | Five tools on the bench are the five steps; use them on the drawing of your shop. | Keep (check copy) |
+| 6 | Stage | **See your page before you pay.** | Pull the tassel; the curtain opens on the offer itself: you send your web address, and 72 hours later your new first screen comes back, free. Shown with the envelope or ticket going out and coming back, not a made-up page with coffee prices. The Founding Five offer stays. | **Change**: the five lanterns move to Main Street; no fake "your page" |
+| 7 | Box office | Two prices. Every line itemized. | Pick a plan on the dial, crank it, read the receipt; the coin adds Care. | Keep |
+| 8 | Logbook | Fair questions. Written down. | Tabs write the question and the answer, quill for your own. | Keep |
+| 9 | Opening night | Seven shops on the street. Everyone walks into yours. | Townspeople walk past the grey shops into yours; the guestbook is the contact form. The payoff of scene 3. | Keep |
+| 10 | Goodnight | Sleep on it. The light stays on. | The Keeper asleep; the last button. | Keep |
+
+## The visitor's name
+
+The page can't know a visitor's photos, prices or reviews, only the name they type. So the name only goes where it is honestly theirs: the empty dome in the cabinet, the ticket stamp, the opening-night sign and goodnight. Main Street uses a clearly named example business instead.
+
+## Why scene 3 changes most
+
+Today the middle shop is simply prettier than the others, so it reads as "a nicer building", not "they fixed what's wrong".
+The five things a page needs were already in the site, but in the stage scene, where they explain nothing about the offer.
+Moving them to Main Street makes scene 3 the "one guard at the gate" scene: it tells you exactly what we do and shows it happening.
+The stage then has one job: show that you see your own page first, free.
+
+## What's left to finish, in order
+
+1. **Lock this story.** Nothing else is built until it's agreed.
+2. **Scene 3 rebuild.** The grey "before" is the shop's own picture with its colour drained (code), so nothing shifts between steps. New art: one blank chalkboard (a few cents). Sign, prices, review and the lit door are code.
+3. **Scene 6 change.** The curtain opens on the offer (address out, first screen back in 72 hours), not a fake page.
+4. **One quick pass on scenes 4–10** against the claim/demonstration rule (mostly copy).
+5. **Movements**: the deferred cut-outs, one batch (see docs/DECISIONS.md, "Cut-outs come last").
+6. **Videos**: decided last, once every scene is fixed. Known so far: the door opening on Main Street and the camera going through. Paid (fal), only with explicit OK, budget $10–15.
