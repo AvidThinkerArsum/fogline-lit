@@ -89,3 +89,7 @@ Moving parts cut from the pictures are saved for one batch at the end, so the sc
 ## The page ends quietly
 
 The last scene is the Keeper asleep. No last push to buy.
+
+## Notes stay three seconds
+
+Every bubble in every scene stays three seconds. Long enough to read, short enough to keep clicking.
