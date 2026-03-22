@@ -93,3 +93,7 @@ The last scene is the Keeper asleep. No last push to buy.
 ## Notes stay three seconds
 
 Every bubble in every scene stays three seconds. Long enough to read, short enough to keep clicking.
+
+## The head turns, not just the eyes
+
+Eyes alone looked painted on. The head is cut from the picture and turns a few degrees toward the cursor, which reads as alive.
