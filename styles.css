@@ -1546,3 +1546,4 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .bench[data-moving~="tea"] .ba-steam { opacity: 0; }
 /* a tool in use stops glowing for a moment, so the glow doesn't sit where the tool has just left */
 .bench[data-moving~="tea"] .bench-hit[data-step="1"], .bench[data-moving~="pencil"] .bench-hit[data-step="2"] { animation: none; box-shadow: none; }
+.film-still .bench-move { display: none; } /* reduced motion: the tools stay where they are */
