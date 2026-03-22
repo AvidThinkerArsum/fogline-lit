@@ -148,6 +148,18 @@
         const s = osc('sine', 1300 * r, o, tt, end); s.frequency.exponentialRampToValueAtTime(900 * r, end);
       }
     },
+    // two light knuckle taps on a glass pane: a short bright ring over a soft knock
+    glass(t, r, g) {
+      [0, .17].forEach((d, i) => {
+        const tt = t + d, k = i ? .75 : 1;
+        [[2350, .11, .55], [3720, .06, .3], [5150, .03, .18]].forEach(([f, lvl, dec]) => {
+          const o = out(lvl * g * k, S.pan); const end = env(o, tt, .002, .004, dec);
+          osc('sine', f * r * (i ? 1.01 : 1), o, tt, end);
+        });
+        const n = out(.08 * g * k, S.pan); const ne = env(n, tt, .001, .003, .04);
+        nsrc(filt('bandpass', 900 * r, 1.2, n), tt, ne);
+      });
+    },
     pop(t, r, g) {
       const o = out(.3 * g, S.pan); const end = env(o, t, .002, .01, .09);
       const s = osc('sine', 520 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(180 * r, end);
