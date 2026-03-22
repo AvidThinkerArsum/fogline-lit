@@ -278,7 +278,7 @@
       patch(PATCH.blades);
       put(SP.bladeUp, { rot: a, px: 1184, py: 812 });
       put(SP.bladeDown, { rot: -a, px: 1184, py: 812 });
-    }],
+    }, (x) => [.55, 1.08].forEach((d) => sound.play('tick', { x, delay: d, gain: .8 }))],
   };
   // play a movement (starting it again if it's already going); the canvas is cleared when nothing moves
   const runs = new Map();
