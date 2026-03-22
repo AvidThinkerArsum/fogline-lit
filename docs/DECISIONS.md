@@ -105,3 +105,6 @@ Scenes that teach a sequence (Main Street's five fixes, the cabinet's names, the
 
 ## Live scenes in between
 A move from one scene to the next uses the scenes themselves, sliding or lifting, never a still picture of them. Pictures in the chain sections are kept only to tell the flying card where to start and land.
+
+## Tools cut from the picture, not drawn again
+The workbench tools move by lifting copies cut from the picture itself along their outlines, so they keep the painting's light and grain. The spot a tool leaves is covered with what lies beside it (wall, bench, the saucer's well), so nothing is ever in two places. A video would have fixed the timing to the scroll and doubled the download.
