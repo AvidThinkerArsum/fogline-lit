@@ -16,3 +16,4 @@ Words used across the code and docs.
 - **`--s`**: the scale of the stage box: its width divided by 1536.
 - **`--ax` / `--ay`**: which part of a picture stays in view when it is cropped.
 - **Blue hour**: the time just after sunset that every picture is set in.
+- **Sky patch**: the bit of painted sky behind the Keeper's head (`owl-sky.png`).
