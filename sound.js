@@ -160,6 +160,13 @@
         nsrc(filt('bandpass', 900 * r, 1.2, n), tt, ne);
       });
     },
+    // a china cup set down on its saucer: a quick high ring, damped
+    clink(t, r, g) {
+      [[3100, .07, .16], [4630, .04, .1], [1720, .05, .08]].forEach(([f, lvl, dec]) => {
+        const o = out(lvl * g, S.pan); const end = env(o, t, .001, .002, dec);
+        osc('sine', f * r, o, t, end);
+      });
+    },
     pop(t, r, g) {
       const o = out(.3 * g, S.pan); const end = env(o, t, .002, .01, .09);
       const s = osc('sine', 520 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(180 * r, end);
