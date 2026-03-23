@@ -17,3 +17,4 @@ Words used across the code and docs.
 - **`--ax` / `--ay`**: which part of a picture stays in view when it is cropped.
 - **Blue hour**: the time just after sunset that every picture is set in.
 - **Sky patch**: the bit of painted sky behind the Keeper's head (`owl-sky.png`).
+- **Cinzel**: the carved-capitals typeface on the grey shops' signs.
