@@ -35,3 +35,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 ## Close-ups
 
 - [ ] Zoomed in on the Keeper, the drawn eyes sit inside the real ones with no dark rim around them.
+- [ ] Each grey shop sign fits on two lines inside its board, at every size.
