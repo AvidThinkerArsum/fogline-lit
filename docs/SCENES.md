@@ -125,3 +125,5 @@ The last scene before the footer: the Keeper asleep in its armchair. Z's drift u
 - **Start your page**: the last link on the page, back up to the form.
 
 Plain-text versions of the logbook's questions are in [FAQ.md](FAQ.md).
+
+In the first scene the Keeper's whole head turns a little toward the cursor, as well as its eyes.
