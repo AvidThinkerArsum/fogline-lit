@@ -5,3 +5,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 ## Scene 1 · The lighthouse
 
 - **Lamp lever**: 1172, 262, 96 × 104
+- **The lens**: 1108, 160, 180 × 100
