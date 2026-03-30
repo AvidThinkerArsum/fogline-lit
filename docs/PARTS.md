@@ -6,3 +6,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 
 - **Lamp lever**: 1172, 262, 96 × 104
 - **The lens**: 1108, 160, 180 × 100
+- **Bell**: 1292, 160, 70 × 92
