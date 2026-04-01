@@ -56,11 +56,11 @@
     tag.classList.remove('swing'); void tag.getBoundingClientRect(); tag.classList.add('swing');
   };
   const tools = [
-    { i: 0, label: 'Tea · your 30 minutes', b: [322, 552, 230, 166], act: (x, at) => { if (at >= 1) { motion('tea'); sound.play('water', { x, gain: .4 }); } } },
+    { i: 0, label: 'Tea · your 30 minutes', b: [322, 552, 230, 166], act: (x, at) => { if (at >= 1) { motion('tea', null, x); sound.play('water', { x, gain: .4 }); } } },
     { i: 1, label: 'Pencil · we write it', b: [168, 768, 284, 96], act: (x, at) => { if (at >= 2) { motion('pencil', null, x); } } },
     ...Object.entries(paints).map(([k, c], j) => ({ i: 2, paint: k, label: `${k === 'rust' ? 'Rust' : k === 'blue' ? 'Blue' : 'Green'} paint · we design it`, b: [674 + j * 70, 760, 66, 76], act: (x, at) => {
       setPaint(c); paintKey = k;
-      if (at >= 3) motion('paint', paintMove(k));
+      if (at >= 3) motion('paint', paintMove(k), x);
       boxEl.querySelectorAll('.tool[data-paint]').forEach((o) => o.setAttribute('aria-pressed', o.dataset.paint === k));
       if (at >= 3) { sound.play('pop', { x }); sound.play('water', { x, delay: .05, gain: .35 }); }
     } })),
@@ -71,7 +71,7 @@
       syncBulb(); motion('bulb');
     } },
     { i: 4, label: 'Scissors · we keep it sharp', b: [1058, 766, 400, 96], act: (x, at) => {
-      if (at >= 5) { snip(); motion('snip'); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
+      if (at >= 5) { snip(); motion('snip', null, x); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
     } },
   ];
   tools.forEach((t) => {
