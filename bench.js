@@ -48,6 +48,7 @@
   let upd = 0;
   const paints = { rust: '#c4542a', blue: '#2f69b0', green: '#4f7d22' };
   const setPaint = (c) => section.style.setProperty('--paint', c);
+  let paintKey = 'rust';
   setPaint(paints.rust);
   const snip = () => {
     upd = (upd + 1) % updates.length;
@@ -55,10 +56,11 @@
     tag.classList.remove('swing'); void tag.getBoundingClientRect(); tag.classList.add('swing');
   };
   const tools = [
-    { i: 0, label: 'Tea · your 30 minutes', b: [322, 552, 230, 166], act: () => {} },
-    { i: 1, label: 'Pencil · we write it', b: [168, 768, 284, 96], act: () => {} },
+    { i: 0, label: 'Tea · your 30 minutes', b: [322, 552, 230, 166], act: (x, at) => { if (at >= 1) { motion('tea'); sound.play('water', { x, gain: .4 }); } } },
+    { i: 1, label: 'Pencil · we write it', b: [168, 768, 284, 96], act: (x, at) => { if (at >= 2) { motion('pencil'); sound.play('page', { x, delay: 1.3, gain: .7 }); } } },
     ...Object.entries(paints).map(([k, c], j) => ({ i: 2, paint: k, label: `${k === 'rust' ? 'Rust' : k === 'blue' ? 'Blue' : 'Green'} paint · we design it`, b: [674 + j * 70, 760, 66, 76], act: (x, at) => {
-      setPaint(c);
+      setPaint(c); paintKey = k;
+      if (at >= 3) motion('paint', paintMove(k));
       boxEl.querySelectorAll('.tool[data-paint]').forEach((o) => o.setAttribute('aria-pressed', o.dataset.paint === k));
       if (at >= 3) { sound.play('pop', { x }); sound.play('water', { x, delay: .05, gain: .35 }); }
     } })),
@@ -66,10 +68,10 @@
       // the bulb works whenever you like: lights on, lights off
       const on = section.classList.toggle('lit');
       sound.play(on ? 'hum' : 'clunk', { x, gain: .6 });
-      syncBulb();
+      syncBulb(); motion('bulb');
     } },
     { i: 4, label: 'Scissors · we keep it sharp', b: [1058, 766, 400, 96], act: (x, at) => {
-      if (at >= 5) { snip(); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
+      if (at >= 5) { snip(); motion('snip'); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
     } },
   ];
   tools.forEach((t) => {
@@ -346,8 +348,10 @@
     if (n < 4) section.classList.remove('lit');
     section.classList.toggle('sharp', n >= 5);
     boxEl.querySelectorAll('.tool').forEach((b) => b.classList.toggle('now', +b.dataset.step === n && !fin));
-    if (prev >= 0 && n > prev) stepSound(n);
+    if (prev >= 0 && n > prev) { stepSound(n); stepMove(n); }
   };
+  // the tool for the step you've just reached is picked up and used
+  const stepMove = (n) => motion(...[[], ['tea'], ['pencil'], ['paint', paintMove(paintKey)], ['bulb'], ['snip']][n]);
   const stepSound = (n) => {
     if (n === 1) sound.play('water', { gain: .5 });
     if (n === 2) { sound.play('page'); sound.play('page', { delay: .35, gain: .7 }); sound.play('page', { delay: .7, gain: .5 }); }
