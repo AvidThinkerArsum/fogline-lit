@@ -21,6 +21,8 @@ The tab labels are one word each, so they fit on a paper tab.
 
 ## The workbench
 
+The eyebrow names the place, like the cabinet's does: "The workbench". The headline already says how it works.
+
 Each step is a verb and what it gets you ("We write it." then one plain sentence). The first step says plainly that it's the visitor's part, and the only one. No day counts or durations we can't promise: the tally shows our time growing without numbers. The last line hands over to a call.
 
 ## The grey shops
