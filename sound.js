@@ -167,6 +167,16 @@
         osc('sine', f * r, o, t, end);
       });
     },
+    // a pencil writing: short strokes of filtered noise, each a little different
+    scratch(t, r, g, dur = 1) {
+      let tt = t;
+      while (tt < t + dur) {
+        const len = .07 + Math.random() * .09;
+        const o = out((.05 + Math.random() * .03) * g, S.pan); const end = env(o, tt, .015, len * .5, len * .5);
+        nsrc(filt('bandpass', (2600 + Math.random() * 1600) * r, 1.6, o), tt, end);
+        tt += len + .02 + Math.random() * .05;
+      }
+    },
     pop(t, r, g) {
       const o = out(.3 * g, S.pan); const end = env(o, t, .002, .01, .09);
       const s = osc('sine', 520 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(180 * r, end);
