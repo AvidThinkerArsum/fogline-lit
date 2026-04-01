@@ -8,3 +8,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **The lens**: 1108, 160, 180 × 100
 - **Bell**: 1292, 160, 70 × 92
 - **Foghorn**: 1322, 242, 112 × 146
+- **Weathervane**: 1118, 6, 146 × 96
