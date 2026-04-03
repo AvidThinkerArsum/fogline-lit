@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221j">
+<link rel="stylesheet" href="styles.css?v=20261221k">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -129,9 +129,9 @@
      behind it unseen; once the street is there, the fog lifts slowly in the evening sun (street.js). -->
 <div class="arrival-veil" aria-hidden="true"></div>
 
-<!-- SCENE 2: Main Street. Six shops with the same forgettable website, and yours.
-     One pinned scene: play with it, then scroll and the camera walks in through your door. -->
-<section class="pass street film-next" id="street" style="--len:4.6" aria-labelledby="street-title">
+<!-- SCENE 2: Main Street. Six shops with the same forgettable website, and an example café that we fix
+     in five steps as you scroll (street.js). Then the camera walks in through its door. -->
+<section class="pass street film-next" id="street" style="--len:6.6" aria-labelledby="street-title">
   <div class="pass-pin street-pin">
     <div class="stage street-stage" id="streetStage">
       <div class="stage-box" id="streetBox">
@@ -141,24 +141,36 @@
           <img src="art/street-window.webp" alt="" loading="lazy">
           <div class="shutter"></div>
         </div>
-        <p class="board" style="left:45.9%;top:54.69%;width:8.79%;height:5.08%"><span id="boardName">Your shop</span></p>
       </div>
       <div class="stage-box hits" id="streetHits"></div>
       <div class="bubble" id="streetBubble" role="status" aria-live="polite" hidden><p></p></div>
     </div>
     <div class="street-ray" aria-hidden="true"></div>
-    <div class="street-head" data-k="0 1 1, .4 1 1, .47 1 0">
+    <div class="street-head" data-k="0 1 1, .614 1 1, .659 1 0">
       <div class="arrive">
         <p class="eyebrow">Main Street, 6:40 pm</p>
-        <h2 class="display" id="street-title">Seven shops. <em>Six websites nobody remembers.</em></h2>
-        <p class="street-sub">Pull up the shutter in the middle. That one's yours.</p>
-        <p class="street-how mono">Wipe the fog. Knock on the grey shops.</p>
+        <h2 class="display" id="street-title">Six shops say <em>“Welcome to our website.”</em></h2>
+        <p class="street-sub">Watch us fix one. Wren Coffee, in the middle, is an example café.</p>
+        <p class="street-how mono">Scroll to fix it. Knock on the grey shops.</p>
+      </div>
+    </div>
+    <div class="fix" id="fix" data-k="0 1 1, .614 1 1, .659 1 0">
+      <div class="arrive">
+        <p class="fix-eyebrow mono">How we fix it <span class="fix-count" id="fixCount">0 / 5</span></p>
+        <ol class="fix-steps" id="fixSteps">
+          <li><button type="button"><b>Say what you are.</b><span>The name and what it does, in one look. Not “Welcome to our website.”</span></button></li>
+          <li><button type="button"><b>Show the real place.</b><span>The shop and its people, lit from inside. Not a stock handshake.</span></button></li>
+          <li><button type="button"><b>Put the prices out.</b><span>People leave when they have to ask.</span></button></li>
+          <li><button type="button"><b>Let a customer say it.</b><span>One real line from a real customer beats ten adjectives.</span></button></li>
+          <li><button type="button"><b>One clear next step.</b><span>One button that says what happens: order, book or call.</span></button></li>
+        </ol>
+        <p class="fix-done">Same street. Same building. <em>Now everyone knows what it is.</em></p>
       </div>
     </div>
     <div class="pl" data-img="art/doorway.webp" data-fx="950" data-fy="650"
-         data-k=".64 1 0 0, .72 1 0 1, .9 3 1 1, .95 3.6 1 0"></div>
+         data-k=".769 1 0 0, .82 1 0 1, .936 3 1 1, .968 3.6 1 0"></div>
     <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-ay=".2" data-nax=".93" data-nay=".5"
-         data-k=".88 1 0 0, .95 1 0 1, .975 1 0 1, 1 1 0 0" data-kn=".88 1 0 0, .93 1 0 1, .99 1 0 0"></div>
+         data-k=".923 1 0 0, .968 1 0 1, .984 1 0 1, 1 1 0 0" data-kn=".923 1 0 0, .955 1 0 1, .994 1 0 0"></div>
   </div>
 </section>
 
@@ -583,18 +595,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261221j"></script>
-<script src="main.js?v=20261221j"></script>
-<script src="scene.js?v=20261221j"></script>
-<script src="fog.js?v=20261221j"></script>
-<script src="street.js?v=20261221j"></script>
-<script src="cabinet.js?v=20261221j"></script>
-<script src="bench.js?v=20261221j"></script>
-<script src="curtain.js?v=20261221j"></script>
-<script src="ticket.js?v=20261221j"></script>
-<script src="logbook.js?v=20261221j"></script>
-<script src="opening.js?v=20261221j"></script>
-<script src="goodnight.js?v=20261221j"></script>
-<script src="pass.js?v=20261221j"></script>
+<script src="sound.js?v=20261221k"></script>
+<script src="main.js?v=20261221k"></script>
+<script src="scene.js?v=20261221k"></script>
+<script src="fog.js?v=20261221k"></script>
+<script src="street.js?v=20261221k"></script>
+<script src="cabinet.js?v=20261221k"></script>
+<script src="bench.js?v=20261221k"></script>
+<script src="curtain.js?v=20261221k"></script>
+<script src="ticket.js?v=20261221k"></script>
+<script src="logbook.js?v=20261221k"></script>
+<script src="opening.js?v=20261221k"></script>
+<script src="goodnight.js?v=20261221k"></script>
+<script src="pass.js?v=20261221k"></script>
 </body>
 </html>
