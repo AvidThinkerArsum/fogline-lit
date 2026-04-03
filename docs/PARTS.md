@@ -11,3 +11,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Weathervane**: 1118, 6, 146 × 96
 - **The Keeper**: 962, 206, 106 × 186
 - **Clock**: 1198, 406, 100 × 112
+- **Logbook**: 1186, 532, 116 × 82
