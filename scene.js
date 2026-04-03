@@ -108,14 +108,6 @@
     note(`<b>${esc(name)}</b> is lit. Now you're the one light on the shore that everyone in the fog can see.`, [1120, 150]);
   });
 
-  // the name can also be written further down (the sign on Main Street): keep it and pass it on from here
-  document.addEventListener('fogline-name-set', (e) => {
-    const name = tidy(e.detail || '');
-    if (name) store.set('fogline-name', name); else { try { localStorage.removeItem('fogline-name'); } catch (err) {} }
-    current = name; input.value = name; paintBtn();
-    showName(name);
-  });
-
   /* ---------- the thirteen parts ---------- */
   const owlLines = [
     "Hoo. I'm the Keeper. I mind the light, and I'll show you around.",
