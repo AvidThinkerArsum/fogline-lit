@@ -143,8 +143,65 @@
     }
     setPhase(lit >= 8 ? 2 : lit >= 1 ? 1 : 0);
   };
+  /* ---------- the room is alive: late sun through the leaves outside, moving on the wall, dust turning in it ---------- */
+  const sun = document.createElement('div');
+  sun.className = 'cab-sun'; sun.setAttribute('aria-hidden', 'true');
+  sun.innerHTML = '<i class="cs-shafts"></i><i class="cs-leaves"></i><canvas class="cs-dust"></canvas>';
+  stage.prepend(sun);
+  if (!reduced) {
+    const cv = sun.querySelector('canvas'), cx = cv.getContext('2d');
+    let W = 0, H = 0, motes = [], running = false, last = 0;
+    const size = () => {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      motes = Array.from({ length: Math.round(W * H / 14000) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.6,
+        vx: 4 + Math.random() * 8, vy: -2 + Math.random() * 5, ph: Math.random() * 6.28, sp: .4 + Math.random() * .8,
+      }));
+    };
+    const frame = (t) => {
+      if (!running) return;
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      cx.clearRect(0, 0, W, H);
+      for (const m of motes) {
+        m.x += (m.vx + Math.sin(t / 1900 + m.ph) * 6) * dt; m.y += (m.vy + Math.cos(t / 2300 + m.ph) * 4) * dt;
+        if (m.x > W + 4) m.x = -4; if (m.y > H + 4) m.y = -4; if (m.y < -4) m.y = H + 4;
+        // brightest where the beam is: a band running down and to the right from the top left
+        const band = Math.exp(-Math.pow((m.y - m.x * .62 - H * .05) / (H * .28), 2));
+        const a = band * (.25 + .55 * (.5 + .5 * Math.sin(t / 700 * m.sp + m.ph)));
+        if (a < .02) continue;
+        cx.fillStyle = `rgba(255, 228, 180, ${a.toFixed(3)})`;
+        cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.283); cx.fill();
+      }
+      requestAnimationFrame(frame);
+    };
+    new ResizeObserver(size).observe(cv);
+    new IntersectionObserver(([e]) => {
+      const was = running; running = e.isIntersecting;
+      if (running && !was) { last = 0; requestAnimationFrame(frame); }
+    }).observe(section);
+  }
+
+  /* ---------- leaving: the scene itself holds still and slides away while the card flies to the workbench ---------- */
+  const pin = section.querySelector('.cab-pin');
+  const exit = document.getElementById('cabExit');
+  const release = () => { pin.classList.remove('held'); section.style.zIndex = ''; pin.style.transform = pin.style.opacity = ''; };
+  exit?.addEventListener('pass', (e) => {
+    const er = exit.getBoundingClientRect();
+    const p = e.detail, on = p > 0 && p < 1 && er.top < 0 && er.bottom > innerHeight;
+    pin.classList.toggle('held', on);
+    section.style.zIndex = on ? 2 : ''; // above the workbench waiting underneath, below the flying card
+    if (!on) { release(); return; }
+    const u = Math.min(1, Math.max(0, (p - .3) / .48));
+    pin.style.transform = u > 0 ? `translateX(${(-u * 100).toFixed(2)}vw)` : '';
+    pin.style.opacity = p > .78 ? Math.max(0, 1 - (p - .78) / .02).toFixed(3) : '';
+  });
+
   let rq = 0;
-  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; tour(); }); }, { passive: true });
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(() => {
+    rq = 0; tour();
+    if (pin.classList.contains('held') && exit) { const er = exit.getBoundingClientRect(); if (er.top >= 0 || er.bottom <= innerHeight) release(); }
+  }); }, { passive: true });
   addEventListener('resize', tour);
   tour();
 
