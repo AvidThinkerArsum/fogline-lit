@@ -1604,3 +1604,18 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .curtain-scene.sent:not(.back) .letter { transform: translateX(-135cqw) rotate(-9deg); transition-delay: .5s; }
 .curtain-scene.back .letter { animation: letter-in .9s cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes letter-in { from { transform: translateX(135cqw) rotate(9deg); } }
+
+/* your new first screen: it comes out of the envelope, then the envelope drops away and the page takes the stage */
+.letter-page { left: 5%; right: 5%; top: 5%; height: 88%; z-index: 2; overflow: hidden; border-radius: .8cqw; background: #faf6ee; box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, .35);
+  opacity: 0; transition: transform .9s cubic-bezier(.3, .8, .3, 1), opacity .3s; }
+.curtain-scene.back .letter-page { opacity: 1; }
+.curtain-scene.opened .letter-page { transform: translateY(-62%); }
+.curtain-scene.shown .letter-page { transform: translateY(-12%) scale(1.36); }
+.letter-back, .letter-front { transition: transform .8s cubic-bezier(.5, 0, .3, 1), opacity .6s; }
+.curtain-scene.shown .letter-back, .curtain-scene.shown .letter-front { transform: translateY(95cqh); opacity: 0; }
+.curtain-scene.shown .letter-flap { transform: translateY(95cqh) scaleY(-1); opacity: 0; transition: transform .8s cubic-bezier(.5, 0, .3, 1), opacity .6s; }
+.pg-bar { position: absolute; left: 0; right: 0; top: 0; height: 11%; margin: 0; display: flex; align-items: center; gap: .9cqw; padding: 0 2cqw; box-sizing: border-box;
+  background: #e9e1d2; font: 400 2.2cqw/1 var(--mono); color: #5d4f3e; }
+.pg-bar i { width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: #cdbfa8; flex: none; }
+.pg-bar span { margin-left: 1.5cqw; flex: 1; min-width: 0; background: #fff; border-radius: 99px; padding: .5cqw 1.6cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-shot { position: absolute; left: 0; right: 0; top: 11%; bottom: 0; background: url(art/street-lit-shop.webp) 50% 40% / cover; }
