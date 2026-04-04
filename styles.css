@@ -1548,8 +1548,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .set-sky::before { content: ""; position: absolute; inset: 0; opacity: var(--day); background: linear-gradient(#7fb0d8, #b9d4e4 55%, #f1dcb2 85%, #f4c98e); }
 .set-sky::after { /* painted hills along the bottom of the backdrop */
   content: ""; position: absolute; left: -5%; right: -5%; bottom: 0; height: 26%;
-  background: radial-gradient(60% 100% at 22% 100%, #2c2a22 98%, transparent 100%), radial-gradient(55% 90% at 78% 100%, #35302a 98%, transparent 100%);
-  filter: brightness(calc(.75 + var(--day) * .9)); }
+  background: radial-gradient(60% 100% at 22% 100%, #34392a 98%, transparent 100%), radial-gradient(55% 90% at 78% 100%, #3d3e2e 98%, transparent 100%);
+  filter: brightness(calc(.7 + var(--day) * 1.6)) saturate(calc(1 + var(--day) * .6)); }
 .set-stars { position: absolute; inset: 0 0 30%; opacity: calc(1 - var(--day) * 1.8);
   background: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 34%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 12%, #fff, transparent),
     radial-gradient(1px 1px at 63% 28%, #fff, transparent), radial-gradient(1.3px 1.3px at 81% 16%, #fff, transparent), radial-gradient(1px 1px at 90% 40%, #fff, transparent),
