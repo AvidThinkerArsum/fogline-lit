@@ -188,4 +188,57 @@
   addEventListener('resize', update);
   document.addEventListener('fogline-sound', () => { shopOn = false; music(); });
   update();
+
+  /* ---------- arriving and leaving: the live stage, never a picture of it ----------
+     Arriving, it slides in from the right on the same eased path as the workbench leaving (bench.js), so they
+     move as one strip, and the curtain twitches open as the drawing slips in behind it.
+     Leaving, it holds still under the falling velvet until the velvet has covered it. */
+  const entry = document.getElementById('benchExit'), exit = document.getElementById('curExit');
+  const smooth = (u) => u * u * (3 - 2 * u);
+  const PATH = [[.3, 1.1], [.33, 1], [.78, 0]];
+  const slideX = (p) => {
+    if (p <= PATH[0][0]) return PATH[0][1];
+    for (let i = 1; i < PATH.length; i++) if (p <= PATH[i][0]) {
+      const [t0, a] = PATH[i - 1], [t1, b] = PATH[i];
+      return a + (b - a) * smooth((p - t0) / (t1 - t0));
+    }
+    return 0;
+  };
+  let holder = null;
+  const hold = (who, x) => {
+    holder = who; pin.classList.add('held'); section.style.zIndex = 2;
+    pin.style.transform = x ? `translateX(${(x * 100).toFixed(2)}vw)` : '';
+  };
+  const letGo = (who) => {
+    if (holder !== who) return;
+    holder = null; pin.classList.remove('held'); section.style.zIndex = ''; pin.style.transform = '';
+  };
+  const inside = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 && r.bottom > innerHeight; };
+  let slipped = false;
+  entry?.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (!(p > .3 && p < 1 && inside(entry))) { letGo('in'); section.classList.remove('peek'); return; }
+    hold('in', slideX(p));
+    const slip = p > .76 && p < .88; // the drawing slips in through a gap in the velvet
+    section.classList.toggle('peek', slip && !flags.open);
+    if (slip && !slipped) sound.play('whoosh', { gain: .35 });
+    slipped = p > .76;
+  });
+  exit?.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (p > 0 && p < .5 && inside(exit)) hold('out', 0); else letGo('out');
+  });
+  addEventListener('scroll', () => {
+    if (holder === 'in' && entry && !inside(entry)) letGo('in');
+    if (holder === 'out' && exit && !inside(exit)) letGo('out');
+  }, { passive: true });
+
+  // on a phone the address and the button come after the stage, not squeezed into the screen with it
+  const place = () => {
+    const n = narrow() && !still();
+    if (n && offer.parentElement !== section) section.append(offer);
+    if (!n && offer.parentElement !== copy) copy.append(offer);
+  };
+  addEventListener('resize', place);
+  place();
 })();
