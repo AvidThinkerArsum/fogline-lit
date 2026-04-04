@@ -1584,3 +1584,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .letter-flap { left: 0; right: 0; top: 0; height: 58%; z-index: 4; transform-origin: 50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%);
   background: linear-gradient(#e8d9bc, #dccaa8); transition: transform .45s ease, z-index 0s .2s; }
 .curtain-scene:not(.sent) .letter-flap, .curtain-scene.opened .letter-flap { transform: scaleY(-1); z-index: 0; }
+/* what's written on it: your address (grey until you type it), who it's for, a stamp */
+.letter-to { position: absolute; left: 8%; right: 8%; top: 57%; margin: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: italic 400 6.2cqw/1.15 var(--serif); color: #2b2118; transition: color .3s; }
+.curtain-scene:not(.typed) .letter-to { color: rgba(43, 33, 24, .42); }
+.letter-sub { position: absolute; left: 0; right: 0; top: 78%; margin: 0; text-align: center; font-size: 2.3cqw; letter-spacing: .12em; text-transform: uppercase; color: #7d6a50; }
+.letter-stamp { position: absolute; right: 5%; top: 24%; width: 13%; height: 23%; background: #b4552b; outline: .5cqw dotted #f3e6cf; outline-offset: -.9cqw; box-shadow: 0 0 0 .4cqw #f3e6cf; }
+.letter-stamp::after { content: "F"; position: absolute; inset: 0; display: grid; place-items: center; font: italic 400 6cqw/1 var(--serif); color: #f6e7cc; }
