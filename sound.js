@@ -262,6 +262,7 @@
     }
   };
 
+  const shopWant = {};
   const api = {
     get on() { return on; },
     get state() { return ctx ? ctx.state : 'not started'; },
@@ -289,8 +290,11 @@
       if (!on || !rainBed) return;
       rainBed.g.gain.setTargetAtTime(.0175 * level, ctx.currentTime, .8);
     },
-    // level 0..1 for the workshop's music box and clock (the workbench scene)
-    workshop(level) {
+    // level 0..1 for the workshop's music box and clock. The workbench and the stage are in the same room,
+    // so each scene asks for its own level and the music plays at the highest one asked for.
+    workshop(level, who = 'bench') {
+      shopWant[who] = level;
+      level = Math.max(0, ...Object.values(shopWant));
       api._shop = level;
       if (!on || !ctx) return;
       const w = workshop();
