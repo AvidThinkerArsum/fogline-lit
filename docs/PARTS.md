@@ -14,3 +14,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Logbook**: 1186, 532, 116 × 82
 - **Mooring rope**: 1298, 482, 80 × 142
 - **Door**: 1038, 482, 104 × 210
+- **Window**: 966, 462, 62 × 92
