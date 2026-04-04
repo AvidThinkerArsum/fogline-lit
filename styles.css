@@ -1473,3 +1473,17 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .curtain-copy .eyebrow { color: var(--cedar-soft); }
 .curtain-copy .display { font-size: clamp(2.1rem, 3.7vw, 3.6rem); color: var(--fog); }
 .curtain-how { color: #d6c9b8; line-height: 1.55; margin: .9rem 0 0; }
+
+/* the three steps of the offer: the one you're on glows, the ones behind you stay lit */
+.cur-steps { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .3rem; counter-reset: c; }
+.cur-steps li { counter-increment: c; }
+.cur-steps button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1.9rem 1fr; column-gap: .75rem; align-items: center; width: 100%; padding: .28rem 0;
+  color: rgba(233, 235, 230, .5); transition: color .4s; }
+.cur-steps button::before { content: counter(c); grid-row: 1 / 3; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(233, 235, 230, .25);
+  font: 400 .72rem/1 var(--mono); transition: background .4s, border-color .4s, color .4s, box-shadow .4s; }
+.cur-steps b { font-weight: 500; font-size: 1rem; line-height: 1.3; }
+.cur-steps span { font-size: .84rem; line-height: 1.35; opacity: .8; }
+.cur-steps li.done button, .cur-steps li.now button { color: var(--fog); }
+.cur-steps li.done button::before { background: rgba(224, 164, 60, .16); border-color: #e0a43c; color: #f0c97a; }
+.cur-steps li.now button::before { background: #e0a43c; border-color: #e0a43c; color: #2a1a08; box-shadow: 0 0 16px rgba(240, 170, 60, .6); }
+.cur-steps button:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 3px; border-radius: 8px; }
