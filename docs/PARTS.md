@@ -65,15 +65,13 @@ The moving tools are cut along outlines kept in `bench.js` (`TOOL`), in the same
 - **Bulb**: 922, 766, 122 × 86
 - **Scissors**: 1058, 766, 400 × 96
 
-## Scene 5 · The curtain
+## Scene 6 · The stage
 
 - **Tassel**: 1128, 262, 80 × 380
-- **Lantern 1**: 701, 736, 82 × 150
-- **Lantern 2**: 785, 736, 82 × 150
-- **Lantern 3**: 868, 736, 82 × 150
-- **Lantern 4**: 951, 736, 82 × 150
-- **Lantern 5**: 1033, 736, 82 × 150
+- **The envelope**: 770, 330, 280 × 300
+- **The lanterns**: 700, 736, 420 × 150 (one note for all five; they light themselves)
 - **The Keeper**: 1205, 495, 245 × 420
+- **The set** (not clickable): 700, 258, 421 × 442, the theatre's opening, behind the drapes
 
 ## Scene 6 · The ticket machine
 
