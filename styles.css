@@ -1512,3 +1512,11 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 @keyframes drape-breathe { 50% { transform: scaleX(.985); } }
 .curtain-scene.open .drape { transform: scaleX(.12); filter: brightness(.8); }
 .curtain-scene.peek:not(.open) .drape { transform: scaleX(.9); }
+
+/* the five lanterns along the base: the clock for the 72 hours */
+.lanterns { inset: 0; pointer-events: none; z-index: 3; }
+.lantern-glow { position: absolute; top: 76.5%; width: 7%; height: 10.5%; left: calc(48.31% + var(--i) * 5.404% - 3.5%);
+  border-radius: 50%; mix-blend-mode: screen; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(closest-side, rgba(255, 226, 150, .95), rgba(255, 180, 80, .45) 45%, transparent); }
+.lantern-glow.on { opacity: 1; animation: lantern 3s ease-in-out infinite; animation-delay: calc(var(--i) * -.7s); }
+@keyframes lantern { 50% { opacity: .8; } }
