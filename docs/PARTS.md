@@ -15,3 +15,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Mooring rope**: 1298, 482, 80 × 142
 - **Door**: 1038, 482, 104 × 210
 - **Window**: 966, 462, 62 × 92
+- **Porch lamp**: 1058, 398, 76 × 74
