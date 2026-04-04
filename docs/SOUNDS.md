@@ -39,6 +39,7 @@ Each tool's movement brings its own sounds, timed to it: the cup clinks as it le
 
 The last three scenes reuse the same sounds:
 - **Logbook**: `page` three times as the ink goes on, `chime` when a question is sent, `hoot`, `clunk` for the lamp.
+- **The stage**: `whoosh` and `creak` as the curtain opens; a soft `scratch` as you type your address; `pop` for the SENT postmark and a `whoosh` as the envelope leaves; a `tick` every twelve hours and a `chime` as each lantern lights; a `whoosh` as it comes back, `page` as it opens, a `bell` when your first screen is up.
 - **Opening night**: `tick` on the grey shops, `chime` on the sign, `hum` upstairs, `foghorn` from the lighthouse, `creak` and `bell` on the door.
 - **Goodnight**: a quiet `hum` for the Keeper, `page` for the blanket, `clunk` when the lantern goes down.
 
