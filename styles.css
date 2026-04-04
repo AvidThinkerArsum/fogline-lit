@@ -1540,3 +1540,22 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .cur-hint { position: absolute; z-index: 3; left: 50%; bottom: 1.6rem; transform: translateX(-50%); margin: 0; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
   color: rgba(233, 220, 200, .7); transition: opacity .5s; pointer-events: none; }
 .curtain-scene.open .cur-hint { opacity: 0; }
+
+/* the set behind the velvet: a painted sky that turns from dusk to day and back, three times over 72 hours */
+.cur-set { overflow: hidden; container-type: size; z-index: 1; --day: 0; background: #1b1626; }
+.set-sky { position: absolute; inset: 0;
+  background: linear-gradient(#141d38, #2c2a4a 55%, #6b3d3f 82%, #a1583a); }
+.set-sky::before { content: ""; position: absolute; inset: 0; opacity: var(--day); background: linear-gradient(#7fb0d8, #b9d4e4 55%, #f1dcb2 85%, #f4c98e); }
+.set-sky::after { /* painted hills along the bottom of the backdrop */
+  content: ""; position: absolute; left: -5%; right: -5%; bottom: 0; height: 26%;
+  background: radial-gradient(60% 100% at 22% 100%, #2c2a22 98%, transparent 100%), radial-gradient(55% 90% at 78% 100%, #35302a 98%, transparent 100%);
+  filter: brightness(calc(.75 + var(--day) * .9)); }
+.set-stars { position: absolute; inset: 0 0 30%; opacity: calc(1 - var(--day) * 1.8);
+  background: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 34%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 63% 28%, #fff, transparent), radial-gradient(1.3px 1.3px at 81% 16%, #fff, transparent), radial-gradient(1px 1px at 90% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 35% 52%, #fff, transparent), radial-gradient(1.2px 1.2px at 71% 50%, #fff, transparent);
+  animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle { 50% { filter: brightness(.6); } }
+.set-sun, .set-moon { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; transition: opacity .3s; }
+.set-sun { width: 13cqw; height: 13cqw; background: radial-gradient(circle, #fff3c8 35%, #ffc861 62%, rgba(255, 180, 70, 0) 72%); }
+.set-moon { width: 8cqw; height: 8cqw; background: #f1ead6; box-shadow: inset -2.2cqw -.6cqw 0 0 #cfc5ad, 0 0 4cqw rgba(240, 230, 200, .35); }
