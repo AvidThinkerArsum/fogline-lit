@@ -50,6 +50,8 @@
     const now = performance.now();
     if (now - lastScratch > 260) { lastScratch = now; sound.play('scratch', { gain: .5, dur: .25 }); }
   });
+  // Enter in the field sends it: the show moves on to the envelope going out
+  site.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goStep(2); } });
   // the button takes the address with it to the form
   offer.querySelector('[data-preset]').addEventListener('click', () => {
     const f = formSite(); if (f && site.value.trim()) f.value = site.value.trim();
