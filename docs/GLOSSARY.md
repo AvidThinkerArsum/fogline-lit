@@ -12,6 +12,7 @@ Words used across the code and docs.
 - **Your shop**: the lit shop in the middle, which carries the visitor's name.
 - **Cut-out**: a tool copied out of a scene's picture along its outline so it can move (`.bench-move`).
 - **Patch**: what's drawn over the spot a cut-out leaves, cloned from just beside it.
+- **Hold**: a scene's pinned screen fixed in place while a pass moves it (`.held`), so it can slide in or out live.
 - **The set**: the painted backdrop inside the theatre's opening, behind the velvet (`.cur-set`): sky, sun, moon, hills, and the envelope.
 - **Landing**: the one-page plan.
 - **Flagship**: the bigger plan with more sections and a custom illustration.
