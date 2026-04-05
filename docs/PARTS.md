@@ -16,3 +16,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Door**: 1038, 482, 104 × 210
 - **Window**: 966, 462, 62 × 92
 - **Porch lamp**: 1058, 398, 76 × 74
+- **Rowboat**: 598, 786, 320 × 122
