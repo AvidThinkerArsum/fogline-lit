@@ -111,3 +111,6 @@ The workbench tools move by lifting copies cut from the picture itself along the
 
 ## The stage shows the offer, not a page
 The stage used to build a made-up page with prices and reviews. It now shows the offer itself, the one thing this scene claims: your address goes out, 72 hours pass, your first screen comes back, free. The five things every page needs live on Main Street, where they're shown being done.
+
+## The lanterns are the clock
+"72 hours" is easy to read past. On the stage you scroll through them: the hours count, the painted sky turns three times, and the five lanterns the theatre already had light one by one. The picture didn't change; its lanterns got a job.
