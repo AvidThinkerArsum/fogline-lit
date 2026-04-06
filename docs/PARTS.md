@@ -18,3 +18,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Porch lamp**: 1058, 398, 76 × 74
 - **Rowboat**: 598, 786, 320 × 122
 - **The town**: 436, 470, 418 × 172
+
+## Scene 2 · Main Street
+
+- **Grey shop 1**: 20, 330, 195 × 480
