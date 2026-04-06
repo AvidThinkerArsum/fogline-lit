@@ -1592,7 +1592,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .letter-stamp { position: absolute; right: 5%; top: 24%; width: 13%; height: 23%; background: #b4552b; outline: .5cqw dotted #f3e6cf; outline-offset: -.9cqw; box-shadow: 0 0 0 .4cqw #f3e6cf; }
 .letter-stamp::after { content: "F"; position: absolute; inset: 0; display: grid; place-items: center; font: italic 400 6cqw/1 var(--serif); color: #f6e7cc; }
 /* postmarks: SENT as it goes out, FREE as it comes back */
-.letter-mark { position: absolute; right: 21%; top: 20%; width: 17%; aspect-ratio: 1; border-radius: 50%; border: .5cqw solid; display: grid; place-items: center;
+.letter-mark { position: absolute; left: 6%; top: 29%; width: 16%; /* the left corner, clear of the flap and the pocket */ aspect-ratio: 1; border-radius: 50%; border: .5cqw solid; display: grid; place-items: center;
   font-size: 2.6cqw; letter-spacing: .1em; text-transform: uppercase; opacity: 0; transform: rotate(-14deg) scale(1.7);
   transition: opacity .2s, transform .28s cubic-bezier(.3, 1.6, .5, 1); }
 .mark-out { color: rgba(162, 62, 40, .85); }
