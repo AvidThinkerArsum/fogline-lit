@@ -1487,3 +1487,15 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .cur-steps li.done button::before { background: rgba(224, 164, 60, .16); border-color: #e0a43c; color: #f0c97a; }
 .cur-steps li.now button::before { background: #e0a43c; border-color: #e0a43c; color: #2a1a08; box-shadow: 0 0 16px rgba(240, 170, 60, .6); }
 .cur-steps button:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 3px; border-radius: 8px; }
+
+/* your web address, the button, and the Founding Five */
+.cur-offer { margin-top: 1.2rem; }
+.cur-field { display: grid; gap: .45rem; }
+.cur-field span { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cedar-soft); }
+.cur-field input { font: 400 1.05rem/1.2 var(--sans); color: var(--fog); background: rgba(255, 240, 220, .06); border: 1px solid rgba(233, 220, 200, .28); border-radius: 10px;
+  padding: .72rem .9rem; width: 100%; box-sizing: border-box; transition: border-color .3s, background .3s; }
+.cur-field input::placeholder { color: rgba(233, 220, 200, .4); }
+.cur-field input:focus { outline: none; border-color: var(--cedar-soft); background: rgba(255, 240, 220, .1); }
+.curtain-free { margin-top: .9rem; }
+.curtain-founding { margin: .9rem 0 0; color: #d6c9b8; font-size: .9rem; line-height: 1.5; }
+.curtain-founding .mono { display: inline-block; margin-left: .3rem; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cedar-soft); }
