@@ -31,7 +31,7 @@ A light hiss with scattered drops, baked into an eight-second stereo loop and fi
 
 ## The workshop
 
-At the workbench a small music box plays a slow tune in D (a two-phrase melody on a pentatonic scale, a low note every eight beats, a little turn at the end), and a clock ticks on the shelf. Notes are scheduled a fraction of a second ahead so they land on the beat. It plays only while you're at the bench, softer with the lamp off (`workshop(level)`).
+At the workbench a small music box plays a slow tune in D (a two-phrase melody on a pentatonic scale, a low note every eight beats, a little turn at the end), and a clock ticks on the shelf. Notes are scheduled a fraction of a second ahead so they land on the beat. It plays while you're at the bench, softer with the lamp off, and carries on at the stage a little quieter, since it's the same room. Each scene asks for its own level (`workshop(level, who)`) and the music plays at the highest one, so handing over between them never drops a note.
 
 Each tool's movement brings its own sounds, timed to it: the cup clinks as it leaves the saucer and again as it's set down; the pencil taps the bench, scratches while it writes, taps again; the jar chinks and each drop drips as it lands; the bulb ticks its glass on the wood; the scissors click shut on each snip.
 
