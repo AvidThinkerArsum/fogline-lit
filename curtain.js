@@ -67,4 +67,84 @@
     bubble.style.top = Math.max(12, Math.min(stage.clientHeight - bubble.offsetHeight - 12, py - bubble.offsetHeight / 2)) + 'px';
     clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, ms);
   };
+
+  /* ---------- the scroll runs the show ----------
+     Progress through the tall section, 0 → 1. The steps start at STEPS; inside step 2 the hours run with the scroll. */
+  const STEPS = [.08, .28, .66];
+  const SENT = .3, H0 = .36, H1 = .64, OPEN = .72, SHOWN = .8;
+  const GO = [.14, .5, .84]; // where each numbered step takes you
+  const progress = () => {
+    const r = section.getBoundingClientRect(), run = section.offsetHeight - innerHeight;
+    return run < 10 ? 1 : clamp(-r.top / run);
+  };
+  const goStep = (n) => {
+    if (still()) return;
+    const run = section.offsetHeight - innerHeight;
+    scrollTo({ top: section.getBoundingClientRect().top + scrollY + run * GO[n - 1], behavior: 'smooth' });
+  };
+  items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => goStep(i + 1)));
+
+  // the painted sky over 72 hours: hour 0 is six in the evening, so it's dusk when it starts and dusk when it's done
+  const sky = (h) => {
+    const t = (18 + h) % 24;
+    set.style.setProperty('--day', Math.max(0, Math.sin((t - 6) / 12 * Math.PI)).toFixed(3));
+    const arc = (el, u) => {
+      const on = u >= -.05 && u <= 1.05;
+      el.style.opacity = on ? 1 : 0;
+      if (on) { el.style.left = (8 + u * 84).toFixed(2) + '%'; el.style.top = (14 + Math.pow(u - .5, 2) * 4 * 46).toFixed(2) + '%'; }
+    };
+    arc(sun, (t - 6) / 12);
+    arc(moon, ((t - 18 + 24) % 24) / 12);
+  };
+
+  let step = -1, hoursShown = -1, litCount = 0, pulled = false;
+  const flags = { open: false, sent: false, back: false, opened: false, shown: false };
+  const flag = (name, on, onForward) => {
+    if (flags[name] === on) return;
+    flags[name] = on; section.classList.toggle(name, on);
+    if (on && onForward) onForward();
+  };
+  const render = (p) => {
+    const n = STEPS.filter((t) => p >= t).length;
+    if (n !== step) {
+      step = n; section.dataset.step = n;
+      items.forEach((li, i) => { li.classList.toggle('done', i < n - 1); li.classList.toggle('now', i === n - 1); });
+    }
+    if (n >= 1) pulled = false;
+    flag('open', n >= 1 || pulled, () => { sound.play('whoosh', { gain: .7 }); sound.play('creak', { delay: .15, gain: .4 }); });
+    flag('sent', p >= SENT, () => { sound.play('pop', { gain: .8 }); sound.play('whoosh', { delay: .35, gain: .5 }); });
+    flag('back', p >= H1, () => sound.play('whoosh', { gain: .55 }));
+    flag('opened', p >= OPEN, () => { sound.play('page'); sound.play('page', { delay: .3, gain: .6 }); });
+    flag('shown', p >= SHOWN, () => sound.play('bell', { gain: .4 }));
+    // the hours, and the lanterns that count them
+    const h = Math.round(clamp((p - H0) / (H1 - H0)) * 72);
+    if (h !== hoursShown) {
+      const before = hoursShown; hoursShown = h;
+      hoursEl.textContent = h;
+      sky(h);
+      section.classList.toggle('counting', h > 0);
+      section.classList.toggle('ready', h >= 72);
+      const lit = Math.min(5, Math.floor(h / 14.4 + 1e-6));
+      glows.forEach((g, i) => g.classList.toggle('on', i < lit));
+      if (before >= 0 && h > before) {
+        if (lit > litCount) sound.play('chime', { gain: .3 + lit * .04 });
+        else if (Math.floor(h / 12) > Math.floor(before / 12)) sound.play('tick', { gain: .5 });
+      }
+      litCount = lit;
+    }
+  };
+
+  // the workshop's music box carries on here, a little quieter: it's the same room
+  let shopOn = false;
+  const music = () => {
+    const r = section.getBoundingClientRect();
+    const v = (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) || pin.classList.contains('held');
+    if (v !== shopOn) { shopOn = v; sound.workshop?.(v ? .6 : 0, 'stage'); }
+  };
+  const update = () => { music(); render(still() ? 1 : progress()); };
+  let rq = 0;
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; update(); }); }, { passive: true });
+  addEventListener('resize', update);
+  document.addEventListener('fogline-sound', () => { shopOn = false; music(); });
+  update();
 })();
