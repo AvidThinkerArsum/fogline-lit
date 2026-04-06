@@ -459,18 +459,60 @@
     }
     return 0;
   };
-  const letGo = () => { pin.classList.remove('held'); section.style.zIndex = ''; pin.style.transform = ''; };
+  // two passes move this pin (coming in from the cabinet, leaving for the stage); whichever holds it lets it go
+  let holder = null;
+  const hold = (who, x) => {
+    holder = who; pin.classList.add('held'); section.style.zIndex = 2; // over what's underneath, under the flying card
+    pin.style.transform = x ? `translateX(${(x * 100).toFixed(2)}vw)` : '';
+  };
+  const letGo = (who) => {
+    if (holder !== who) return;
+    holder = null; pin.classList.remove('held'); section.style.zIndex = ''; pin.style.transform = '';
+  };
+  const inside = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 && r.bottom > innerHeight; };
   entry?.addEventListener('pass', (e) => {
-    const er = entry.getBoundingClientRect(), p = e.detail;
-    const on = p > .3 && p < 1 && er.top < 0 && er.bottom > innerHeight;
-    if (!on) { letGo(); return; }
-    pin.classList.add('held');
-    section.style.zIndex = 2; // over what's underneath, under the flying card
-    pin.style.transform = `translateX(${(slideX(p) * 100).toFixed(2)}vw)`;
+    const p = e.detail;
+    if (p > .3 && p < 1 && inside(entry)) hold('in', slideX(p)); else letGo('in');
+  });
+
+  /* ---------- leaving: the finished drawing lifts off the easel and the bench slides away under it ----------
+     A blank sheet takes the drawing's place on the easel, ready for the next one. The flying drawing (in the
+     5 → 6 pass) is a copy of this one, in the colours the visitor picked, with their name on the sign. */
+  const exitEl = document.getElementById('benchExit');
+  const fly = exitEl?.querySelector('.pfly-drawing');
+  const blank = document.createElement('div');
+  blank.className = 'bench-blank'; blank.setAttribute('aria-hidden', 'true');
+  blank.style.cssText = pct(629, 364, 418, 362);
+  const SHEET = [[651, 365], [1028, 365], [1046, 725], [1006, 725], [1006, 708], [657, 708], [657, 725], [630, 725]];
+  blank.style.clipPath = `polygon(${SHEET.map(([x, y]) => `${((x - 629) / 418 * 100).toFixed(2)}% ${((y - 364) / 362 * 100).toFixed(2)}%`).join(',')})`;
+  mover.after(blank);
+  const copyDrawing = () => {
+    if (!fly) return;
+    fly.querySelector('.pfly-copy')?.remove();
+    const wrap = document.createElement('div');
+    wrap.className = section.className;
+    ['film-next', 'here', 'lifted'].forEach((c) => wrap.classList.remove(c));
+    wrap.classList.add('pfly-copy');
+    wrap.dataset.step = section.dataset.step;
+    wrap.style.setProperty('--paint', section.style.getPropertyValue('--paint'));
+    const box = boxEl.cloneNode(true);
+    box.querySelectorAll('button, canvas, .bench-blank, .bench-notes, .bubble').forEach((el) => el.remove());
+    [box, ...box.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
+    box.style.setProperty('--s', (fly.offsetWidth / 414).toFixed(4)); // its own picture scale, at the card's size
+    wrap.append(box); fly.append(wrap); fly.classList.add('has-copy');
+  };
+  let copied = false;
+  exitEl?.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (p > 0 && !copied) { copyDrawing(); copied = true; }
+    if (p <= 0) copied = false;
+    const on = p > 0 && p < 1 && inside(exitEl);
+    section.classList.toggle('lifted', on && p > .06);
+    if (on) hold('out', Math.min(0, slideX(p) - 1)); // one screen left of the stage coming in, so they slide as one strip
+    else letGo('out');
   });
   addEventListener('scroll', () => {
-    if (!pin.classList.contains('held') || !entry) return;
-    const er = entry.getBoundingClientRect();
-    if (er.top >= 0 || er.bottom <= innerHeight) letGo();
+    if (holder === 'in' && entry && !inside(entry)) letGo('in');
+    if (holder === 'out' && exitEl && !inside(exitEl)) { letGo('out'); section.classList.remove('lifted'); }
   }, { passive: true });
 })();
