@@ -1648,3 +1648,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .cur-offer.cur-after { position: relative; z-index: 1; margin: 0; padding: 1.6rem 1.25rem 3rem; background: #1a120c; color: var(--fog); }
   .cur-hint { bottom: 1rem; }
 }
+
+/* reduced motion: no pinning and no journey, just the end of the show: curtain open, all five lit, your first screen up */
+.film-still .curtain-scene { height: auto; }
+.film-still .cur-pin { position: relative; }
+.film-still .drape, .film-still .lantern-glow.on, .film-still .cur-lamp, .film-still .cur-owl-light, .film-still .set-stars { animation: none; }
+.film-still .letter, .film-still .letter > div, .film-still .letter-mark { transition: none; animation: none; }
