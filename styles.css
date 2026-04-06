@@ -1520,3 +1520,11 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   background: radial-gradient(closest-side, rgba(255, 226, 150, .95), rgba(255, 180, 80, .45) 45%, transparent); }
 .lantern-glow.on { opacity: 1; animation: lantern 3s ease-in-out infinite; animation-delay: calc(var(--i) * -.7s); }
 @keyframes lantern { 50% { opacity: .8; } }
+
+/* the room keeps moving: the lamp over the theatre breathes, and the Keeper's lantern flickers */
+.cur-lamp { left: 47.6%; top: -3%; width: 29%; height: 34%; pointer-events: none; mix-blend-mode: screen; z-index: 3;
+  background: radial-gradient(closest-side, rgba(255, 214, 150, .42), rgba(255, 180, 90, .14) 55%, transparent); animation: cur-lamp 6s ease-in-out infinite; }
+@keyframes cur-lamp { 50% { opacity: .72; transform: scale(.97); } }
+.cur-owl-light { left: 77.08%; top: 67.58%; width: 10.42%; height: 15.63%; pointer-events: none; mix-blend-mode: screen; z-index: 3; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 140, .6), rgba(255, 170, 70, .2) 50%, transparent); animation: owl-flicker 2.3s steps(1, end) infinite; }
+@keyframes owl-flicker { 0% { opacity: .9; } 18% { opacity: .7; } 31% { opacity: 1; } 47% { opacity: .78; } 63% { opacity: .95; } 80% { opacity: .82; } }
