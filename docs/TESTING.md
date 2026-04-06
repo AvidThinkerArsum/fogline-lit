@@ -31,6 +31,18 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The round window taps softly on glass; no foghorn.
 - [ ] On a wide screen the step panel sits under the top bar and doesn't cover the owl.
 
+## Scene 6 · The stage
+- [ ] Leaving the bench, the finished drawing (in the chosen colours, with the name on the sign) lifts off the easel and a blank sheet stays.
+- [ ] The bench and the stage slide as one strip, with no gap and no still picture.
+- [ ] The drawing lands on the stage and the velvet parts a little to let it in.
+- [ ] Scrolling opens the curtain; so does pulling or tapping the tassel.
+- [ ] Typing an address writes it on the envelope (without https:// or www.) and fills the form's website field.
+- [ ] Step 2: the envelope is stamped SENT and leaves stage left; the hours count to 72; the sky turns; the lanterns light one by one.
+- [ ] Step 3: the envelope comes back from the right stamped FREE, opens, and the first screen shows the address in its bar.
+- [ ] Scrolling back up runs it all backwards.
+- [ ] Going on to the box office, the velvet falls over the live stage, never a picture of it.
+- [ ] On a phone: headline, current step and the theatre fit on one screen; the address field comes after the show.
+
 ## Scene 7 · The logbook
 
 - [ ] All six tabs write their question and answer, and the answer fits the page.
