@@ -1559,3 +1559,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .set-sun, .set-moon { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; transition: opacity .3s; }
 .set-sun { width: 13cqw; height: 13cqw; background: radial-gradient(circle, #fff3c8 35%, #ffc861 62%, rgba(255, 180, 70, 0) 72%); }
 .set-moon { width: 8cqw; height: 8cqw; background: #f1ead6; box-shadow: inset -2.2cqw -.6cqw 0 0 #cfc5ad, 0 0 4cqw rgba(240, 230, 200, .35); }
+
+/* the hours, counted at the top of the stage while we work */
+.set-clock { position: absolute; left: 50%; top: 5%; transform: translateX(-50%); margin: 0; padding: .55cqw 2.4cqw; border-radius: 99px; white-space: nowrap;
+  background: rgba(10, 8, 6, .45); color: #f3e3c3; font-size: 3.6cqw; letter-spacing: .08em; text-transform: uppercase; opacity: 0; transition: opacity .4s; }
+.set-clock b { font-weight: 500; display: inline-block; min-width: 2ch; text-align: right; }
+.curtain-scene.counting .set-clock { opacity: 1; }
+.curtain-scene.ready .set-clock::after { content: " · ready"; color: #f0c97a; }
+.curtain-scene.shown .set-clock { opacity: 0; }
+/* the two ways it can go, once you've seen it */
+.set-tags { position: absolute; left: 4%; right: 4%; bottom: 4%; margin: 0; display: flex; gap: 2cqw; justify-content: center; flex-wrap: wrap;
+  opacity: 0; transform: translateY(2cqw); transition: opacity .6s .3s, transform .6s .3s; }
+.set-tags span { padding: 1cqw 2.4cqw; border-radius: 99px; background: rgba(250, 242, 228, .92); color: #2a1f15; font: 500 3.1cqw/1.2 var(--sans); box-shadow: 0 .6cqw 2cqw rgba(0, 0, 0, .3); }
+.curtain-scene.shown .set-tags { opacity: 1; transform: none; }
