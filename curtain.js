@@ -151,7 +151,11 @@
     const n = STEPS.filter((t) => p >= t).length;
     if (n !== step) {
       step = n; section.dataset.step = n;
-      items.forEach((li, i) => { li.classList.toggle('done', i < n - 1); li.classList.toggle('now', i === n - 1); });
+      items.forEach((li, i) => {
+        li.classList.toggle('done', i < n - 1); li.classList.toggle('now', i === n - 1);
+        const b = li.querySelector('button');
+        if (i === n - 1) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
     }
     if (n >= 1) pulled = false;
     flag('open', n >= 1 || pulled, () => { sound.play('whoosh', { gain: .7 }); sound.play('creak', { delay: .15, gain: .4 }); });
