@@ -3,7 +3,7 @@
 Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 1024 wide). Overlays are placed in percent of the picture, so they stay put at any screen size.
 - `lighthouse.webp`: Scene 1. The lighthouse at blue hour, the town across the bay, the Keeper on the gallery.
 - `street.webp`: Scene 2. Main Street at 6:40 pm: six grey shops and one with its shutter down.
-- `street-lit-shop.webp`: Scene 2. The same shop lit, with feathered edges, laid over the street when the shutter opens. Also the photo on the curtain's page.
+- `street-lit-shop.webp`: Scene 2. The same shop lit, with feathered edges, laid over the street when the shutter opens. Also the first screen that comes back on the stage.
 - `street-window.webp`: Scene 2. The shop window behind the shutter.
 - `street-shutter.webp`: Scene 2. The shutter itself, which slides up.
 - `card-1.webp to card-6.webp`: Scene 2. The six grey shop cards in the memory test.
