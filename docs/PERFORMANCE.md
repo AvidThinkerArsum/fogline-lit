@@ -17,6 +17,7 @@
 - The workshop music is scheduled in short batches and stops scheduling once you leave the bench.
 - The workbench tools are cut out once, when the bench comes near, from a plain copy of the full picture. Their canvas draws only while a tool is moving and is cleared after, so a still bench costs nothing.
 - The stage's sky, sun, moon and envelope are CSS; the scroll only sets a few classes and two numbers, and only when they change.
+- The flying drawing between the bench and the stage is a copy of the live drawing's elements, made once as the pass begins; no extra picture is downloaded for it.
 
 ## The last three scenes
 
