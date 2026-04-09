@@ -24,3 +24,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Grey shop 1**: 20, 330, 195 × 480
 - **Grey shop 2**: 220, 330, 190 × 480
 - **Grey shop 3**: 418, 330, 187 × 480
+- **Grey shop 4**: 935, 330, 195 × 480
