@@ -185,6 +185,42 @@
     requestAnimationFrame(tick);
   };
 
+  /* ---------- the rain: it's been raining all evening ---------- */
+  if (!reduced) {
+    const cv = document.createElement('canvas');
+    cv.className = 'street-rain'; cv.setAttribute('aria-hidden', 'true');
+    section.querySelector('.street-pin').insertBefore(cv, section.querySelector('.street-ray'));
+    const cx = cv.getContext('2d');
+    let W = 0, H = 0, drops = [], running = false, last = 0;
+    const size = () => {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drops = Array.from({ length: Math.round(W * H / 5200) }, () => {
+        const near = Math.random(); // nearer drops are longer, faster and brighter
+        return { x: Math.random() * W, y: Math.random() * H, l: 10 + near * 22, v: 700 + near * 700, a: .13 + near * .3, w: .7 + near * .9 };
+      });
+    };
+    const SLANT = .16; // the wind leans it a little
+    const frame = (t) => {
+      if (!running) return;
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      cx.clearRect(0, 0, W, H);
+      cx.lineCap = 'round';
+      for (const d of drops) {
+        d.y += d.v * dt; d.x += d.v * SLANT * dt;
+        if (d.y - d.l > H) { d.y = -Math.random() * 60; d.x = Math.random() * (W + 200) - 200; }
+        cx.strokeStyle = `rgba(206, 220, 232, ${d.a})`; cx.lineWidth = d.w;
+        cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * SLANT, d.y - d.l); cx.stroke();
+      }
+      requestAnimationFrame(frame);
+    };
+    new ResizeObserver(size).observe(cv);
+    new IntersectionObserver(([e]) => {
+      const was = running; running = e.isIntersecting;
+      if (running && !was) { last = 0; requestAnimationFrame(frame); }
+    }).observe(section);
+  }
+
   /* ---------- the five steps, one per stretch of scroll ---------- */
   const STEPS = [.07, .14, .21, .28, .35];
   const items = [...document.querySelectorAll('#fixSteps li')];
