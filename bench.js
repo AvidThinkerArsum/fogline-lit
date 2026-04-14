@@ -71,7 +71,7 @@
       syncBulb(); motion('bulb');
     } },
     { i: 4, label: 'Scissors · we keep it sharp', b: [1058, 766, 400, 96], act: (x, at) => {
-      if (at >= 5) { snip(); motion('snip', null, x); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
+      if (at >= 5) { snip(); motion('snip', null, x); sound.play('squeak', { x, gain: .5 }); }
     } },
   ];
   tools.forEach((t) => {
@@ -368,7 +368,7 @@
     if (n === 2) { sound.play('page'); sound.play('page', { delay: .35, gain: .7 }); sound.play('page', { delay: .7, gain: .5 }); }
     if (n === 3) { sound.play('pop'); sound.play('water', { delay: .05, gain: .35 }); }
     if (n === 4) sound.play('hum', { gain: .6 });
-    if (n === 5) { sound.play('squeak', { gain: .5 }); sound.play('tick', { delay: .12 }); }
+    if (n === 5) sound.play('squeak', { gain: .5 });
   };
   const progress = () => {
     const r = section.getBoundingClientRect(), run = section.offsetHeight - innerHeight;
