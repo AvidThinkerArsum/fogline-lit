@@ -27,3 +27,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Grey shop 4**: 935, 330, 195 × 480
 - **Grey shop 5**: 1135, 330, 195 × 480
 - **Grey shop 6**: 1335, 330, 190 × 480
+- **Your shop's shutter**: 650, 626, 152 × 176
