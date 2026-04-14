@@ -9,7 +9,7 @@ Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 102
 - `card-1.webp to card-6.webp`: Scene 2. The six grey shop cards in the memory test.
 - `card-yours.webp`: Scene 2. The visitor's card in the memory test, with their name on the sign.
 - `cabinet.webp`: Scene 3. The display cabinet: seven domes with the demo pages and one empty dome.
-- `workbench.webp`: Scene 4. The workbench, with a pencil drawing of a shop and five tools.
+- `workbench.webp`: Scene 5. The workbench, with a pencil drawing of a shop and five tools. Its tools are cut from this file at full size, so a new version of the picture needs the outlines in `bench.js` checked.
 - `curtain.webp`: Scene 5. The puppet theatre with its velvet curtain and five lanterns.
 
 The pictures are toned down slightly in CSS (`saturate(.82) hue-rotate(-10deg) brightness(.94)`) so they sit together. Anything cut from a picture, like the curtain's drapes, gets the same filter.
