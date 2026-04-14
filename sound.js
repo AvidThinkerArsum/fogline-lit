@@ -177,6 +177,11 @@
         tt += len + .02 + Math.random() * .05;
       }
     },
+    // a drop of paint landing: a tiny wet tap
+    drip(t, r, g) {
+      const o = out(.16 * g, S.pan); const end = env(o, t, .002, .006, .07);
+      const s = osc('sine', 900 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(1500 * r, end);
+    },
     pop(t, r, g) {
       const o = out(.3 * g, S.pan); const end = env(o, t, .002, .01, .09);
       const s = osc('sine', 520 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(180 * r, end);
