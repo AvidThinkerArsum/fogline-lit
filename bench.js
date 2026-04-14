@@ -269,7 +269,7 @@
       else { const u = ez((t - .92) / .08); c = [C[0], C[1] - 16 * (1 - u)]; rot = 0; lift = 16 * (1 - u); }
       patch(PATCH.pencil);
       put(SP.pencil, { dx: c[0] - C[0], dy: c[1] - C[1], rot, px: C[0], py: C[1], lift });
-    }, (x) => sound.play('scratch', { x, delay: 1.25, dur: 1.1 })],
+    }, (x) => { sound.play('tick', { x, gain: .35 }); sound.play('scratch', { x, delay: 1.25, dur: 1.1 }); sound.play('tick', { x, delay: 3.1, gain: .4 }); }],
     // the bulb rocks on the bench as it's switched
     bulb: [1.4, (t) => put(SP.bulb, { rot: 7 * Math.sin(t * Math.PI * 4) * (1 - t), px: 975, py: 846 })],
     // the scissors snip twice
