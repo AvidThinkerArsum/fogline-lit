@@ -1534,3 +1534,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .bench-panel .fix-now { min-height: 3.3em; }
   .bench-time { margin-top: .6rem; padding-top: .55rem; gap: .35rem; }
 }
+/* the tools in motion: drawn over the bench, with the picture's own colour treatment so they match */
+.bench-move { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+  filter: saturate(.82) hue-rotate(-10deg) brightness(.94); }
+.bench.lamp-off .bench-move { filter: saturate(.82) hue-rotate(-10deg) brightness(.36); }
