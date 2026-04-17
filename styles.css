@@ -404,6 +404,30 @@ a { color: inherit; }
 /* the tour: the cabinet holds still for three screens of scroll while the camera looks closer */
 .cabinet { height: 330svh; }
 .cab-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+/* the room is alive: sun shafts from the top left, leaf shadows moving on the wall, dust in the beam */
+.cab-sun { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.cab-sun > * { position: absolute; }
+.cs-shafts { inset: -20% -10% -20% -20%; mix-blend-mode: screen; transform-origin: 0 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 214, 150, 0) 0 6%, rgba(255, 214, 150, .17) 8%, rgba(255, 214, 150, 0) 11% 15%, rgba(255, 220, 160, .1) 17%, rgba(255, 214, 150, 0) 20% 26%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 12% 18%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 12% 18%, #000 20%, transparent 75%);
+  animation: shafts 14s ease-in-out infinite alternate; }
+@keyframes shafts { 0% { opacity: .55; transform: translateX(0) skewX(0deg); } 50% { opacity: 1; } 100% { opacity: .7; transform: translateX(2.5%) skewX(-2deg); } }
+.cs-leaves { left: 0; top: 14%; width: 36%; height: 62%; mix-blend-mode: soft-light; opacity: .8;
+  background:
+    radial-gradient(14% 11% at 30% 30%, rgba(255, 226, 170, .7), transparent 70%),
+    radial-gradient(10% 14% at 55% 46%, rgba(255, 226, 170, .55), transparent 70%),
+    radial-gradient(16% 10% at 22% 62%, rgba(255, 226, 170, .6), transparent 70%),
+    radial-gradient(9% 9% at 68% 24%, rgba(255, 226, 170, .45), transparent 70%),
+    radial-gradient(12% 12% at 44% 78%, rgba(255, 226, 170, .5), transparent 70%);
+  filter: blur(6px); animation: leaves 7s ease-in-out infinite alternate; }
+@keyframes leaves { 0% { transform: translate(0, 0) rotate(0deg); opacity: .65; } 35% { transform: translate(1.5%, -1%) rotate(1.5deg); opacity: .9; } 70% { transform: translate(-1%, 1.2%) rotate(-1deg); opacity: .7; } 100% { transform: translate(2%, .5%) rotate(1deg); opacity: .85; } }
+.cs-dust { inset: 0; width: 100%; height: 100%; }
+.cabinet.lights-out .cab-sun { opacity: .5; }
+/* Main Street's rain, over the street and under the words */
+.street-rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.pass.street.passed .street-rain { opacity: 0; }
+
+.cab-pin.held { position: fixed; top: 0; left: 0; width: 100%; } /* while the card leaves for the workbench */
 .cabinet-copy { position: absolute; z-index: 3; left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; transition: opacity .5s; }
 .cabinet-copy > * { max-width: min(30vw, 26rem); }
 .cabinet-copy .display { font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
