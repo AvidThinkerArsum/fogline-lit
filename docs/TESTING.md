@@ -51,7 +51,9 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Scrolling: plan, printing (the crank turns once per line), Care (a coin drops in), stamp. Scrolling back runs it backwards.
 - [ ] The crank looks right all the way round: no thin spikes at the hub.
 - [ ] Both plan tabs work at any step; the ticket and the column fit a 900px-tall screen with Flagship.
-- [ ] Leaving, the strip is torn off in the machine, the ticket flies to the logbook's left page, and the two live scenes slide as one.
+- [ ] The paper strip lies along the counter, then folds over its edge and hangs in shadow; nothing rectangular shows around it.
+- [ ] Leaving, the strip is torn off, the ticket rises in front of the machine and slides away with the box office (it doesn't move against it), and the logbook comes in on its own.
+- [ ] Waiting above the stage, the velvet casts no dark line; when it falls, its hem is solid red, with nothing showing between the folds.
 - [ ] On a phone it prints by itself once in view, then adds Care and stamps.
 
 ## Scene 7 · The logbook
