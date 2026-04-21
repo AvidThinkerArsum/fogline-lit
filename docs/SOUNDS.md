@@ -44,7 +44,7 @@ The ticket printing ticks once per line and chimes when it's complete; the coin 
 ## Which scene uses what
 
 The last three scenes reuse the same sounds:
-- **Logbook**: `softtype` as a question and its answer are written (quiet, felt-key typing, never on the first page you arrive on), `chime` when a question is sent, `hoot`, `clunk` for the lamp.
+- **Logbook**: `softtype` for exactly as long as a question and its answer take to write, a line at a time (quiet, felt-key typing, never on the first page you arrive on), `chime` when a question is sent, `hoot`, `clunk` for the lamp.
 - **The stage**: `whoosh` and `creak` as the curtain opens; a soft `scratch` as you type your address; `pop` for the SENT postmark and a `whoosh` as the envelope leaves; a `tick` every twelve hours and a `chime` as each lantern lights; a `whoosh` as it comes back, `page` as it opens, a `bell` when your first screen is up.
 - **Opening night**: `tick` on the grey shops, `chime` on the sign, `hum` upstairs, `foghorn` from the lighthouse, `creak` and `bell` on the door.
 - **Goodnight**: a quiet `hum` for the Keeper, `page` for the blanket, `clunk` when the lantern goes down.
