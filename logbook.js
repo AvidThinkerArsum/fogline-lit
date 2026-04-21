@@ -103,6 +103,7 @@
     labels.forEach((l) => l.classList.remove('on'));
     sound.play('softtype', { delay: .4, dur: .9 });
     left.innerHTML = '<p class="no write">No. 07</p><p class="q write d2">Your question.</p>';
+    typeOut(left, .15, .035, .28);
     right.innerHTML = '<textarea id="logAsk" rows="5" maxlength="400" aria-label="Write your question" placeholder="Write it here…"></textarea><button type="button" id="logSend">Send it with your note →</button>';
     const ta = document.getElementById('logAsk');
     setTimeout(() => ta.focus({ preventScroll: true }), 300);
