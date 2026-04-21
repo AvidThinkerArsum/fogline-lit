@@ -61,10 +61,79 @@
         + (care && printed >= total() ? '<p class="tm-row tm-care"><span>Care, monthly · optional</span><span>$54/mo</span></p>' : '')
         + (stamped && printed >= total() ? `<p class="tm-stamp">Reserved<br>${esc(name || 'for you')}</p>` : '');
     }
-    const k = printed / total();
-    paper.style.height = (12.7 + k * 13.5) + '%';
     section.classList.toggle('inked', printed > 0);
-    ink.style.top = `calc(72% + ${(12.7 + k * 13.5) * .55}%)`;
+    feed(printed ? MIN + (printed / total()) * (MAX - MIN) : 0);
+  }
+
+  /* ---------- the paper strip ----------
+     The picture already has a short curl of paper out of the slot. The printed ticket carries it on: along the
+     counter (seen from above, so a length of paper looks half as long), over the counter's edge, and hanging down
+     its front, darker there because the lamp is above. L is the real length printed beyond the picture's own paper. */
+  const MIN = 60, LIE = 92, MAX = 205;
+  const BASE = [[866, 798], [1026, 811]];          // where the picture's paper is still whole: our strip starts here and covers its scalloped end
+  const at = (side, L) => {
+    const [bx, by] = BASE[side];
+    if (L <= LIE) return [bx - .25 * L * .5, by + L * .5];
+    return [bx - .25 * LIE * .5, by + LIE * .5 + (L - LIE)];
+  };
+  const edge = (side, L, step = 8) => { const pts = []; for (let l = 0; l < L; l += step) pts.push(at(side, l)); pts.push(at(side, L)); return pts; };
+  const f1 = (v) => v.toFixed(1);
+  const stripBody = document.getElementById('stripBody'), stripShade = document.getElementById('stripShade');
+  const stripClip = document.getElementById('stripClipPath'), stripPrint = document.getElementById('stripPrint');
+  const stripHang = document.getElementById('stripHang'), stripFold = document.getElementById('stripFold');
+  let shown = 0, goal = 0, raf = 0;
+  const draw = (L) => {
+    if (L < 1) { [stripBody, stripShade, stripClip, stripPrint, stripFold].forEach((e) => e.setAttribute('d', '')); stripHang.setAttribute('d', ''); ink.style.top = '-20%'; return; }
+    const left = edge(0, L), right = edge(1, L);
+    const [lx, ly] = left[left.length - 1], [rx, ry] = right[right.length - 1];
+    // the torn end: the same little scallops as the picture's, cut up into the paper
+    let end = '', n = 11;
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n, t1 = (i + 1) / n;
+      const ax = rx + (lx - rx) * t0, ay = ry + (ly - ry) * t0, bx = rx + (lx - rx) * t1, by = ry + (ly - ry) * t1;
+      const mx = (ax + bx) / 2, my = (ay + by) / 2;
+      end += ` L${f1(mx + (ax - mx) * .45)} ${f1(my + (ay - my) * .45)} A5 5 0 0 0 ${f1(mx - (ax - mx) * .45)} ${f1(my - (ay - my) * .45)} L${f1(bx)} ${f1(by)}`;
+    }
+    const d = 'M' + left[0].map(f1).join(' ') + ' L' + right[0].map(f1).join(' ')
+      + right.slice(1).map((p) => ' L' + p.map(f1).join(' ')).join('') + end
+      + left.slice(0, -1).reverse().map((p) => ' L' + p.map(f1).join(' ')).join('') + ' Z';
+    stripBody.setAttribute('d', d); stripClip.setAttribute('d', d);
+    // its shadow: under the end while it lies on the counter, on the counter's front behind it once it hangs
+    const hang = Math.max(0, L - LIE);
+    stripShade.setAttribute('d', d); stripShade.setAttribute('transform', `translate(${f1(4 + hang * .05)} ${f1(3 + Math.min(hang, 30) * .1)})`);
+    // over the edge: the fold catches the lamp, and below it the paper is in shadow
+    const [fl, fr] = [at(0, LIE), at(1, LIE)];
+    if (L > LIE) {
+      stripFold.setAttribute('d', `M${f1(fl[0])} ${f1(fl[1] - 1)}L${f1(fr[0])} ${f1(fr[1] - 1)}`);
+      stripHang.setAttribute('d', `M${f1(fl[0] - 20)} ${f1(fl[1])}L${f1(fr[0] + 20)} ${f1(fr[1])}L${f1(fr[0] + 20)} 1024L${f1(fl[0] - 20)} 1024Z`);
+    } else { stripFold.setAttribute('d', ''); stripHang.setAttribute('d', ''); }
+    // the printing: rows of words, closer together where the paper lies flat
+    let pr = '';
+    for (let l = 18, row = 0; l < L - 10; l += 10, row++) {
+      const [ax, ay] = at(0, l), [bx, by] = at(1, l), w = bx - ax;
+      // a line of type: a few words on the left, the price on the right; every so often a dashed rule
+      const words = row % 6 === 5 ? [...Array(13)].map((_, i) => [.1 + i * .062, .13 + i * .062])
+        : [[.1, .19 + (row % 3) * .03], [.24 + (row % 3) * .03, .36 + (row % 2) * .06], [.42 + (row % 2) * .06, .5 + (row % 4) * .03], [.78 - (row % 2) * .04, .9]];
+      words.forEach(([u, v]) => { pr += `M${f1(ax + w * u)} ${f1(ay + (by - ay) * u)}L${f1(ax + w * v)} ${f1(ay + (by - ay) * v)}`; });
+    }
+    stripPrint.setAttribute('d', pr);
+    // the stamp sits just above the torn end
+    const sy = Math.max(at(0, L)[1], at(1, L)[1]) - (L > LIE ? 44 : 30);
+    ink.style.top = (sy / 1024 * 100) + '%';
+    ink.style.left = ((lx + rx) / 2 / 1536 * 100 - 4.25) + '%';
+    ink.style.transform = `rotate(${L > LIE ? -5 : -10}deg)`;
+  };
+  const tick = () => {
+    shown += (goal - shown) * .2;
+    if (Math.abs(goal - shown) < .5) shown = goal;
+    draw(shown);
+    raf = shown === goal ? 0 : requestAnimationFrame(tick);
+  };
+  function feed(L) {
+    goal = L;
+    if (!shown && L) shown = Math.min(L, MIN); // the first line appears at once, covering the picture's own end
+    if (still()) { shown = goal; draw(goal); return; }
+    if (!raf) raf = requestAnimationFrame(tick);
   }
 
   /* ---------- notes ---------- */
