@@ -30,3 +30,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Your shop's shutter**: 650, 626, 152 × 176
 - **Your sign**: 700, 552, 145 × 66
 - **Door**: 818, 626, 76 × 178
+- **The Keeper**: 722, 168, 92 × 154
