@@ -31,3 +31,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Your sign**: 700, 552, 145 × 66
 - **Door**: 818, 626, 76 × 178
 - **The Keeper**: 722, 168, 92 × 154
+
+## Scene 3 · The cabinet
+
+- **Ondine dome, Watchmaker**: shaped to its glass dome (see `cabinet.js`)
