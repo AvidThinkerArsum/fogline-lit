@@ -91,6 +91,7 @@
   };
   amb('ba-lamp', [520, 60, 630, 700]);
   amb('ba-steam', [380, 380, 90, 200]).innerHTML = '<i></i><i></i><i></i>';
+  amb('ba-window', [937, 32, 372, 372]).innerHTML = '<i></i>'; // the lighthouse's beam, turning, seen through the porthole
 
   /* ---------- step 4: the bulb on the bench glows when the shop's lights are on ---------- */
   const bulb = document.createElement('div');
