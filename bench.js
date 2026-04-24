@@ -215,7 +215,7 @@
   const music = () => {
     const r = section.getBoundingClientRect();
     const v = (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) || section.querySelector('.bench-pin').classList.contains('held');
-    if (v !== shopOn) { shopOn = v; sound.workshop?.(v ? 1 : 0); }
+    if (v !== shopOn) { shopOn = v; sound.workshop?.(v ? (section.classList.contains('lamp-off') ? .45 : 1) : 0); }
   };
   const update = () => {
     music();
