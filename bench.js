@@ -172,6 +172,7 @@
     if (n === step && fin === finished) return;
     const prev = step; step = n; finished = fin;
     section.dataset.step = n;
+    section.classList.toggle('built', !!fin);
     count.textContent = `${n} / 5`;
     items.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n - 1 && !fin); });
     const [h, t] = fin ? doneLine() : SAY[n];
