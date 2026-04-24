@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222l">
+<link rel="stylesheet" href="styles.css?v=20261223c">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -196,11 +196,13 @@
  </div>
 </section>
 
-<!-- 3 → 4: the blank card lifts out of the empty dome and the camera follows it to the workbench -->
-<section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
+<!-- 4 → 5: the blank card lifts out of the empty dome and the camera follows it to the workbench.
+     The cabinet scene itself holds still and slides away (cabinet.js); this picture is never shown, it only
+     gives the card its starting place -->
+<section class="pass pass-chain" id="cabExit" style="--len:2.6" aria-hidden="true">
   <div class="pass-pin">
     <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-ay=".2"
-         data-k="0 1 0 0, .05 1 0 1, .3 1 0 1 0 0, .78 1 0 1 -1 0, .8 1 0 0 -1 0"></div>
+         data-k="0 1 0 0, .3 1 0 0 0 0, .78 1 0 0 -1 0, .8 1 0 0 -1 0"></div>
     <div class="pl" data-img="art/workbench.webp" data-small="art/workbench-1024.webp" data-ay=".55"
          data-k=".3 1 0 0 1.1 0, .33 1 0 1 1 0, .78 1 0 1 0 0, .97 1 0 1 0 0, 1 1 0 0 0 0"></div>
     <div class="pfly" data-a="0 1323 815 91" data-b="1 835 542 414" data-k=".04 A 0 A A -3, .08 A 1 A A -3, .22 .34 1 30 14 -8, .5 .7 1 12 -4 4, .74 B 1 B B 0, .8 B 0 B B 0">
@@ -599,18 +601,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261222l"></script>
-<script src="main.js?v=20261222l"></script>
-<script src="scene.js?v=20261222l"></script>
-<script src="fog.js?v=20261222l"></script>
-<script src="street.js?v=20261222l"></script>
-<script src="cabinet.js?v=20261222l"></script>
-<script src="bench.js?v=20261222l"></script>
-<script src="curtain.js?v=20261222l"></script>
-<script src="ticket.js?v=20261222l"></script>
-<script src="logbook.js?v=20261222l"></script>
-<script src="opening.js?v=20261222l"></script>
-<script src="goodnight.js?v=20261222l"></script>
-<script src="pass.js?v=20261222l"></script>
+<script src="sound.js?v=20261223c"></script>
+<script src="main.js?v=20261223c"></script>
+<script src="scene.js?v=20261223c"></script>
+<script src="fog.js?v=20261223c"></script>
+<script src="street.js?v=20261223c"></script>
+<script src="cabinet.js?v=20261223c"></script>
+<script src="bench.js?v=20261223c"></script>
+<script src="curtain.js?v=20261223c"></script>
+<script src="ticket.js?v=20261223c"></script>
+<script src="logbook.js?v=20261223c"></script>
+<script src="opening.js?v=20261223c"></script>
+<script src="goodnight.js?v=20261223c"></script>
+<script src="pass.js?v=20261223c"></script>
 </body>
 </html>
