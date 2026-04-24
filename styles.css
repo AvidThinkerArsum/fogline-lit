@@ -1467,3 +1467,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   background: radial-gradient(closest-side at 50% 47%, rgba(255, 246, 214, .95) 0 9%, rgba(255, 206, 120, .55) 20%, rgba(255, 170, 80, .18) 50%, rgba(255, 150, 60, 0) 100%); }
 .bench.lit .bench-bulb { opacity: 1; animation: bulb 3.2s ease-in-out infinite; }
 @keyframes bulb { 0%, 100% { opacity: 1; } 47% { opacity: .86; } 50% { opacity: .95; } 53% { opacity: .82; } }
+/* the tool at work glows softly, so the eye goes to it */
+.bench-hit.tool.now { animation: tool-now 1.8s ease-in-out infinite; }
+@keyframes tool-now { 0%, 100% { box-shadow: 0 0 22px 2px rgba(255, 196, 120, .18); } 50% { box-shadow: 0 0 40px 10px rgba(255, 196, 120, .38); } }
+.bench-hit.tool.now::after { opacity: 1; transform: translate(-50%, -4px); } /* and its label shows: what it is, and whose */
