@@ -559,6 +559,16 @@ a { color: inherit; }
 .bench-panel { padding: .85rem 1rem .95rem; width: min(22rem, 28vw); }
 .bench-panel .fix-now { min-height: 3.9em; }
 .bench-panel .fix-now a { color: var(--cedar-soft); }
+/* yours vs ours: your bar fills once (the call) and stops; ours keeps growing with every tool */
+.bench-time { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid rgba(255, 230, 200, .1); display: grid; gap: .45rem; }
+.bt-row { display: grid; grid-template-columns: 4.6rem 1fr 5.4rem; align-items: center; gap: .6rem; margin: 0; }
+.bt-row .mono { font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.bt-row i { display: block; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.bt-row b { display: block; height: 100%; width: 0; border-radius: 3px; transition: width .9s var(--ease); }
+.bt-you b { background: #f1cf86; }
+.bt-us b { background: var(--cedar-soft); }
+.bt-row em { font: italic 400 .9rem/1 var(--serif); color: var(--fog); text-align: right; white-space: nowrap; }
+.bench[data-step]:not([data-step="0"]) .bt-you b { width: 9%; }
 
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .bench-stage { aspect-ratio: auto; height: calc(100vw * .9); min-height: 0; max-height: 70svh; --ax: .52; --ay: .6; overflow: visible; }
