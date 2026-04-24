@@ -12,6 +12,15 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] No errors in the console.
 - [ ] The live site is checked once it has deployed.
 
+## Scene 5 · The workbench
+- [ ] Coming from the cabinet, the live bench slides in edge to edge with the cabinet, no gap and no still picture.
+- [ ] The card lands exactly on the easel.
+- [ ] Scrolling down runs steps 1 to 5 in order; scrolling back up undoes them.
+- [ ] Every tool click jumps to its step; the bulb switches the lights at any step.
+- [ ] Your time stays at 30 min; ours grows with each step.
+- [ ] On a phone the headline, the bench and the step panel all fit on one screen.
+- [ ] The music box plays only at the bench, and stops when you scroll away.
+
 ## Scene 7 · The logbook
 
 - [ ] All six tabs write their question and answer, and the answer fits the page.
