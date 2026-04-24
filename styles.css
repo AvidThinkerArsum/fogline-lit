@@ -1526,3 +1526,5 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 /* a new step line eases in, so the change is noticed */
 .bench-panel .fix-now.turn { animation: now-in .5s var(--ease); }
 @keyframes now-in { from { opacity: .2; transform: translateY(5px); } }
+/* your bar fills once, with a small glow, and then never moves again */
+.bench[data-step="1"] .bt-you b { box-shadow: 0 0 10px rgba(241, 207, 134, .7); }
