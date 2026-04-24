@@ -32,8 +32,8 @@ The stage then has one job: show that you see your own page first, free.
 
 ## What's left to finish, in order
 
-1. **Lock this story.** Nothing else is built until it's agreed.
-2. **Scene 3 rebuild.** The grey "before" is the shop's own picture with its colour drained (code), so nothing shifts between steps. New art: one blank chalkboard (a few cents). Sign, prices, review and the lit door are code.
+1. ~~**Lock this story.**~~ Done.
+2. ~~**Scene 3 rebuild.**~~ Done. The grey "before" is the shop's own picture with its colour drained (code), so nothing shifts between steps. New art: one blank chalkboard (a few cents). Sign, prices, review and the lit door are code.
 3. **Scene 6 change.** The curtain opens on the offer (address out, first screen back in 72 hours), not a fake page.
 4. **One quick pass on scenes 4–10** against the claim/demonstration rule (mostly copy).
 5. **Movements**: the deferred cut-outs, one batch (see docs/DECISIONS.md, "Cut-outs come last").
