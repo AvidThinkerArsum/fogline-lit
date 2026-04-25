@@ -42,3 +42,7 @@ The stage then has one job: show that you see your own page first, free.
 ## Between scenes: live, never a still
 
 Every move from one scene to the next uses the live scenes themselves. A still picture of a scene is never shown in between: the visitor noticed every time it swapped in, and it felt like a slideshow. The cabinet leaves by sliding away while the card lifts out of it; the workbench comes in the same way, already running. The hidden pictures in the chain sections only tell the flying card where to start and land.
+
+## Sound under the scenes
+
+Sound stays off until the visitor turns it on. Once it's on, each place has its own quiet bed: the sea and wind at the lighthouse, rain on Main Street from the moment the fog lifts, and a music box with a ticking clock in the workshop. Every click still has its own small sound on top.
