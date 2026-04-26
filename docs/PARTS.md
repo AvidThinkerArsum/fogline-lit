@@ -35,3 +35,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 ## Scene 3 · The cabinet
 
 - **Ondine dome, Watchmaker**: shaped to its glass dome (see `cabinet.js`)
+- **Vauclère dome, Automaker**: shaped to its glass dome (see `cabinet.js`)
