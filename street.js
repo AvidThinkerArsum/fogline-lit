@@ -283,6 +283,11 @@
   let walked = -1, opened = false;
   if (reduced) setStep(5);
   else setStep(0);
+  // light rain under the street while it's on screen and you're still outside
+  let rainOn = false;
+  const setRain = (v) => { if (v !== rainOn) { rainOn = v; sound.rain?.(v ? 1 : 0); } };
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) setRain(false); }).observe(section);
+  section.addEventListener('pass', (e) => { setRain(e.detail > 0 && e.detail < .9); });
   section.addEventListener('pass', (e) => {
     const p = e.detail;
     setStep(STEPS.filter((t) => p >= t).length);

@@ -4,7 +4,7 @@
 (() => {
   // Always starts off on a fresh load: browsers block sound until a click anyway, so a
   // remembered "on" would only show a button that says on while nothing plays.
-  let ctx = null, master = null, amb = null, on = false;
+  let ctx = null, master = null, amb = null, rainBed = null, on = false;
   try { localStorage.removeItem('fogline-sound'); } catch (e) {}
 
   const boot = () => {
@@ -164,14 +164,35 @@
     amb = { g, level: 0 };
   };
 
+  // a soft rain bed: a light hiss plus scattered drops, baked into an 8-second loop, both ears different
+  const rain = () => {
+    if (rainBed || !ctx) return;
+    const sr = ctx.sampleRate, len = sr * 8, buf = ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * .22;
+      for (let k = 0; k < 900; k++) {            // drops: tiny decaying ticks, a few louder ones
+        const at = Math.floor(Math.random() * (len - 2000)), amp = .25 + Math.pow(Math.random(), 3) * .9;
+        const dec = 120 + Math.random() * 380;
+        for (let j = 0; j < 1600; j++) d[at + j] += (Math.random() * 2 - 1) * amp * Math.exp(-j / dec);
+      }
+      const f = 600; for (let i = 0; i < f; i++) { const w = i / f; d[i] = d[i] * w + d[len - f + i] * (1 - w); } // seam
+    }
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
+    const lp = filt('lowpass', 5200, .5, g); const hp = filt('highpass', 700, .5, lp);
+    const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.loopEnd = 8 - 600 / sr; s.connect(hp); s.start();
+    rainBed = { g };
+  };
+
   const api = {
     get on() { return on; },
     get state() { return ctx ? ctx.state : 'not started'; },
     set(v) {
       on = v;
-      if (v) { boot(); ctx && ctx.resume(); ambience(); api.ambience(api._amb ?? 1); }
+      if (v) { boot(); ctx && ctx.resume(); ambience(); rain(); api.ambience(api._amb ?? 1); api.rain(api._rain ?? 0); }
       else if (ctx) {
         if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
+        if (rainBed) rainBed.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
         // then stop the audio engine altogether, so nothing at all can play
         setTimeout(() => { if (!on) ctx.suspend(); }, 700);
       }
@@ -182,6 +203,12 @@
       api._amb = level;
       if (!on || !amb) return;
       amb.g.gain.setTargetAtTime(.05 * level, ctx.currentTime, .6);
+    },
+    // level 0..1 for the rain on Main Street: kept very light
+    rain(level) {
+      api._rain = level;
+      if (!on || !rainBed) return;
+      rainBed.g.gain.setTargetAtTime(.035 * level, ctx.currentTime, .8);
     },
     play(name, { x = null, delay = 0, gain = 1, dur } = {}) {
       if (!on || !S[name]) return;
