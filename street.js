@@ -1,6 +1,6 @@
 /* Scene 2: Main Street.
    Six identical grey shops that all say "Welcome to our website", and yours in the middle.
-   Pull its shutter up and the lights come on; then the fog rolls back and asks which one you remember. */
+   Pull its shutter up and the lights come on. */
 (() => {
   const section = document.getElementById('street');
   const stage = document.getElementById('streetStage');
@@ -10,10 +10,6 @@
   const bubble = document.getElementById('streetBubble');
   const boardName = document.getElementById('boardName');
   const shutterWell = stage.querySelector('.shutter-well');
-  const memory = document.getElementById('memory');
-  const memoryBtn = document.getElementById('memoryBtn');
-  const cardsEl = document.getElementById('cards');
-  const result = document.getElementById('memoryResult');
   const sound = window.FogSound || { play() {} };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
   const IW = 1536, IH = 1024;
@@ -40,7 +36,6 @@
   };
   const paintName = () => {
     boardName.textContent = name || 'Your shop';
-    stage.querySelectorAll('.biz-q').forEach((e) => { e.textContent = name || 'yours'; });
     fit();
   };
   document.addEventListener('fogline-name', (e) => { name = e.detail || ''; paintName(); });
@@ -118,7 +113,6 @@
     fog.wipe(c.x, c.y, 260 * (boxEl.clientWidth / IW), .9);
     const who = name ? `<b>${esc(name)}</b>` : 'Yours';
     if (!quiet) setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.`, 770, 520), 500);
-    memoryBtn.hidden = false;
     shutterHit.setAttribute('aria-label', 'Your shop');
   };
   const animateTo = (to, done) => {
@@ -174,54 +168,6 @@
     hits.append(b);
   });
 
-  /* ---------- the memory test ---------- */
-  const deck = [1, 2, 3, 4, 5, 6].map((n) => ({ src: `art/card-${n}.webp`, yours: false })).concat({ src: 'art/card-yours.webp', yours: true });
-  let t0 = 0, done = false;
-  const startTest = () => {
-    bubble.hidden = true; done = false;
-    fog.clearMask(); fog.density(1.9, 1.2);
-    stage.classList.add('fogged');
-    sound.play('whoosh', { gain: .8 });
-    memoryBtn.hidden = true;
-    setTimeout(() => {
-      const order = deck.slice().sort(() => Math.random() - .5);
-      cardsEl.innerHTML = '';
-      order.forEach((c) => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'card-pick';
-        b.setAttribute('aria-label', c.yours ? 'A shop with warm light in the window' : 'A plain grey shop');
-        b.innerHTML = `<img src="${c.src}" alt="">` + (c.yours && name ? `<span class="card-name">${esc(name)}</span>` : '');
-        b.addEventListener('click', (e) => pick(b, c, e));
-        cardsEl.append(b);
-      });
-      result.textContent = '';
-      memory.hidden = false;
-      t0 = performance.now();
-    }, reduced ? 0 : 1100);
-  };
-  const pick = (b, c, e) => {
-    if (done) return;
-    if (c.yours) {
-      done = true;
-      const secs = ((performance.now() - t0) / 1000).toFixed(1);
-      b.classList.add('right');
-      sound.play('chime', { x: e.clientX });
-      const who = name ? esc(name) : 'Yours';
-      result.innerHTML = `${who}, in ${secs} seconds. You didn’t have to think. That’s the whole job: being the one they remember. <a href="#start">Make mine →</a> &nbsp; <a href="#" data-again>Again</a>`;
-    } else {
-      b.classList.add('wrong');
-      sound.play('pop', { x: e.clientX, gain: .6 });
-      result.textContent = 'That’s one of the grey ones. Honestly, we couldn’t tell them apart either.';
-    }
-  };
-  result.addEventListener('click', (e) => {
-    if (!e.target.matches('[data-again]')) return;
-    e.preventDefault();
-    memory.hidden = true; fog.density(1, 1); stage.classList.remove('fogged');
-    setTimeout(startTest, 500);
-  });
-  memoryBtn.addEventListener('click', startTest);
-
   /* ---------- scrolling on: the shutter goes up by itself, and the camera walks to your door ---------- */
   const DOOR = [855, 712];
   let walked = -1;
@@ -230,7 +176,6 @@
     if (p > .36 && !open && !drag) animateTo(1, () => openShop(true));
     // once the doorway has taken over, the street steps aside so the cabinet underneath shows through at the end
     stage.style.visibility = p > .93 ? 'hidden' : '';
-    memoryBtn.style.visibility = p > .45 ? 'hidden' : '';
     const u = Math.min(1, Math.max(0, (p - .47) / (.74 - .47))), z = Math.pow(5, u * u * (3 - 2 * u));
     if (Math.abs(z - walked) < .001) return;
     walked = z;

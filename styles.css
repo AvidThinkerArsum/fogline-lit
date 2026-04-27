@@ -314,41 +314,10 @@ a { color: inherit; }
 @keyframes hint { 50% { transform: translate(-50%, -6px); } }
 .street-foot { display: flex; justify-content: center; padding-top: 2rem; min-height: 5.2rem; }
 
-/* the memory test, over the fog */
-.memory {
-  position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; text-align: center; gap: .4rem; padding: 1rem;
-  animation: fade-in .6s var(--ease);
-}
-.memory[hidden] { display: none; }
-.memory .mono { color: rgba(23, 32, 29, .7); margin: 0; }
-.memory-q { font: 400 clamp(2rem, 4.4vw, 3.6rem)/1 var(--serif); color: #121a17; margin: .2rem 0 1.6rem; }
-.memory-q span { font-style: italic; color: #a24d22; }
-.cards { display: flex; gap: clamp(.4rem, 1.2vw, 1rem); justify-content: center; flex-wrap: wrap; }
-.card-pick {
-  width: clamp(64px, 9vw, 128px); aspect-ratio: 2 / 3.6; border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer;
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, .5); transition: transform .25s var(--ease); background: #333;
-}
-.card-pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.card-pick { position: relative; }
-.card-name { /* the name, chalked on the little sign */
-  position: absolute; left: 25%; width: 52%; top: 50.5%; height: 9%; display: grid; place-items: center; overflow: hidden;
-  font: italic 400 clamp(.5rem, .9vw, .8rem)/1 var(--serif); color: #f3efe6; white-space: nowrap;
-}
-.street-foot [hidden] { display: none; }
-.card-pick:hover { transform: translateY(-4px); }
-.card-pick.wrong { animation: knock .4s; opacity: .45; }
-.card-pick.right { outline: 3px solid var(--cedar); transform: translateY(-6px) scale(1.04); }
-.memory-result { min-height: 3.2em; margin: 1.4rem auto 0; max-width: 34rem; color: #121a17; font-size: 1.05rem; }
-.memory-result a { color: #a24d22; font-weight: 600; }
 @keyframes fade-in { from { opacity: 0; } }
 
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .street-stage { aspect-ratio: auto; height: 56svh; min-height: 380px; --ay: .72; }
-  .card-pick { width: calc((100vw - 4rem) / 4.6); }
-  .street-stage { transition: height .6s var(--ease); }
-  .street-stage.fogged { height: max(86svh, 620px); }  /* room for the question, the cards and the answer */
-  .memory-q { margin-bottom: 1rem; }
-  .memory-result { font-size: .98rem; }
 }
 
 /* Scene 3: the cabinet. One picture; the domes are buttons laid over it. */
@@ -1154,15 +1123,13 @@ html[data-motion="off"] .card::after { display: none; }
 
 /* Main Street: one pinned scene. The stage fills the screen; the camera walks in through your door. */
 .pass.street { pointer-events: auto; z-index: 2; background: transparent; padding: 0; }
-.street .street-stage, .street .street-stage.fogged { position: absolute; inset: 0; width: auto; height: auto; max-height: none; min-height: 0; aspect-ratio: auto; margin: 0; transform-origin: 0 0; }
+.street .street-stage { position: absolute; inset: 0; width: auto; height: auto; max-height: none; min-height: 0; aspect-ratio: auto; margin: 0; transform-origin: 0 0; }
 .street .pl { z-index: 6; }
 .street-head { position: absolute; z-index: 5; left: max(1.5rem, (100vw - 1240px) / 2); top: clamp(5.5rem, 13vh, 8rem); max-width: min(34rem, 44vw); pointer-events: none; text-shadow: 0 2px 22px rgba(4, 9, 14, .75); }
 .street-head::before { content: ""; position: absolute; inset: -35% -45% -35% -35%; z-index: -1; background: radial-gradient(closest-side, rgba(6, 12, 18, .5), rgba(6, 12, 18, 0)); }
 .street-head .display { font-size: clamp(2.2rem, 4.3vw, 4.1rem); max-width: 15ch; }
 .street-sub { color: var(--fog); font-size: clamp(1.05rem, 1.4vw, 1.25rem); margin: 1.1rem 0 0; }
 .street-head .street-how { margin: .7rem 0 0; }
-.street-memory { position: absolute; z-index: 5; left: 0; right: 0; bottom: clamp(1.5rem, 5vh, 3rem); margin: 0 auto; width: max-content; }
-.street-memory[hidden] { display: none; }
 
 /* a scene that arrives underneath a pass shows its words once the pass has gone */
 .film-next .arrive { transition: opacity .8s ease .1s; }
