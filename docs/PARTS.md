@@ -36,3 +36,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 
 - **Ondine dome, Watchmaker**: shaped to its glass dome (see `cabinet.js`)
 - **Vauclère dome, Automaker**: shaped to its glass dome (see `cabinet.js`)
+- **Vesper dome, Cascades retreat**: shaped to its glass dome (see `cabinet.js`)
