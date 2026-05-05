@@ -34,7 +34,7 @@ The stage then has one job: show that you see your own page first, free.
 
 1. ~~**Lock this story.**~~ Done.
 2. ~~**Scene 3 rebuild.**~~ Done. The grey "before" is the shop's own picture with its colour drained (code), so nothing shifts between steps. New art: one blank chalkboard (a few cents). Sign, prices, review and the lit door are code.
-3. **Scene 6 change.** The curtain opens on the offer (address out, first screen back in 72 hours), not a fake page.
+3. **Workbench → stage transition**, then the **scene 6 change.** The curtain opens on the offer (address out, first screen back in 72 hours), not a fake page.
 4. **One quick pass on scenes 4–10** against the claim/demonstration rule (mostly copy).
 5. **Movements**: the deferred cut-outs, one batch (see docs/DECISIONS.md, "Cut-outs come last").
 6. **Videos**: decided last, once every scene is fixed. Known so far: the door opening on Main Street and the camera going through. Paid (fal), only with explicit OK, budget $10–15.
