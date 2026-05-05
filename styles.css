@@ -1523,3 +1523,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .bench.built .bt-us b { background: #f1cf86; }
 .bench.built .fix-count { color: #f1cf86; }
 .bench.built .bt-us em { color: #f1cf86; }
+/* a new step line eases in, so the change is noticed */
+.bench-panel .fix-now.turn { animation: now-in .5s var(--ease); }
+@keyframes now-in { from { opacity: .2; transform: translateY(5px); } }
