@@ -139,3 +139,10 @@
     }
   }
 })();
+
+// the logo always goes back to the very start, however far down you are
+document.querySelectorAll('.brand[href="#top"]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: 'instant' });
+  history.replaceState(null, '', location.pathname + location.search);
+}));

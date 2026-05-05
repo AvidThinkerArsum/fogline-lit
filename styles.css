@@ -115,7 +115,7 @@ a { color: inherit; }
 .nav .brand { font-size: 1.35rem; padding: .42rem 1.05rem .42rem .8rem; }
 .brand-mark { width: 26px; height: 26px; color: var(--fog); }
 .brand-line { stroke: var(--cedar); }
-.nav-links { display: flex; gap: 1.7rem; padding: .7rem 1.5rem; }
+.nav-links { display: flex; gap: 1.7rem; padding: .7rem 1.5rem; margin-right: auto; margin-left: -1.2rem; } /* sits right beside the logo, so the middle of the sky stays clear */
 .nav-links a { text-decoration: none; font-size: .9rem; color: rgba(233, 235, 230, .82); transition: color .2s; }
 .nav-links a:hover { color: var(--fog); }
 
