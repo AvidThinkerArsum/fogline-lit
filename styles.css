@@ -1446,3 +1446,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .bench.listening .bench-notes i:nth-of-type(1) { transition-delay: .5s; }
 .bench.listening .bench-notes i:nth-of-type(2) { transition-delay: 1.3s; }
 .bench.listening .bench-notes i:nth-of-type(3) { transition-delay: 2.1s; }
+/* step 2: the pencil goes over the sketch, line by line, and the draft firms up */
+.bench-fx .ink > * { stroke: #2b2620; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .82;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s var(--ease); }
+.bench.drafted .bench-fx .ink > * { stroke-dashoffset: 0; }
+.bench.drafted .bench-fx .ink > :nth-child(1) { transition-delay: 0.00s; }
+.bench.drafted .bench-fx .ink > :nth-child(2) { transition-delay: 0.16s; }
+.bench.drafted .bench-fx .ink > :nth-child(3) { transition-delay: 0.32s; }
+.bench.drafted .bench-fx .ink > :nth-child(4) { transition-delay: 0.48s; }
+.bench.drafted .bench-fx .ink > :nth-child(5) { transition-delay: 0.64s; }
+.bench.drafted .bench-fx .ink > :nth-child(6) { transition-delay: 0.80s; }
+.bench.drafted .bench-fx .ink > :nth-child(7) { transition-delay: 0.96s; }
+.bench.drafted .bench-fx .ink > :nth-child(8) { transition-delay: 1.12s; }
+.bench.drafted .bench-fx .ink > :nth-child(9) { transition-delay: 1.28s; }
