@@ -14,7 +14,6 @@
   const reveal = document.getElementById('signRevealRect');
   const tag = document.getElementById('winTag');
   const tagText = document.getElementById('winTagText');
-  const dots = [...panel.querySelectorAll('.bench-dots li')];
   const $ = (id) => document.getElementById(id);
   const sound = window.FogSound || { play() {} };
   const IW = 1536, IH = 1024;
@@ -43,71 +42,108 @@
   };
   document.addEventListener('fogline-name', (e) => { name = e.detail || ''; if (drawn) fitSign(); });
 
-  /* ---------- the panel ---------- */
-  const done = new Set();
-  const show = (k, h, p, t = '') => {
-    $('benchK').textContent = k; $('benchH').textContent = h; $('benchP').innerHTML = p; $('benchT').textContent = t;
-    panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop');
-  };
-  const finish = (i, btn) => {
-    done.add(i); btn.classList.add('done');
-    dots.forEach((d, j) => d.classList.toggle('on', done.has(j)));
-    if (done.size === 5) setTimeout(() => {
-      sound.play('bell', { gain: .45 });
-      show('All five · done', 'That’s the whole process.',
-        `You did step one: the tea. We did the rest. ${name ? `<b>${esc(name)}</b> has` : 'Your shop has'} a sign, colour, lights on, and someone keeping it sharp. <a href="#start">Start with a call →</a>`);
-    }, 1900);
-  };
-
   /* ---------- the five tools ---------- */
   const updates = ['Open', 'New hours', 'Fresh photos', 'Winter menu', 'Now booking', 'Open late'];
   let upd = 0;
   const paints = { rust: '#c4542a', blue: '#2f69b0', green: '#4f7d22' };
+  const setPaint = (c) => section.style.setProperty('--paint', c);
+  setPaint(paints.rust);
+  const snip = () => {
+    upd = (upd + 1) % updates.length;
+    tagText.textContent = updates[upd];
+    tag.classList.remove('swing'); void tag.getBoundingClientRect(); tag.classList.add('swing');
+  };
   const tools = [
-    { i: 0, label: 'Tea · we listen', b: [322, 552, 230, 166], act: (x) => {
-      sound.play('water', { x, gain: .6 });
-      show('01 / 05 · You', 'We listen.', 'A 30-minute call over tea and a short questionnaire: your offer, your customers, the questions they always ask, the photos on your phone. That’s all we need from you.', 'Day 1');
-    } },
-    { i: 1, label: 'Pencil · we draft', b: [168, 768, 284, 96], act: (x) => {
-      sound.play('page', { x }); sound.play('page', { x, delay: .35, gain: .7 }); sound.play('page', { x, delay: .7, gain: .5 });
-      drawSign();
-      show('02 / 05 · Us', 'We draft. For real.', `Not a mood board, a working page on a private link with real words for your customers. ${name ? 'Your name is on the sign already.' : 'Type your business name at the top of the page and it goes on the sign.'}`, 'Often the same day');
-    } },
-    ...Object.entries(paints).map(([k, c], j) => ({ i: 2, paint: k, label: `${k === 'rust' ? 'Rust' : k === 'blue' ? 'Blue' : 'Green'} paint · we refine`, b: [674 + j * 70, 760, 66, 76], act: (x) => {
-      sound.play('pop', { x }); sound.play('water', { x, delay: .05, gain: .35 });
-      section.style.setProperty('--paint', c);
-      section.classList.add('painted');
-      if (!drawn) drawSign();
-      show('03 / 05 · Us', 'We refine, without limit.', 'Change a word, a colour, a whole section. Try the other pots: unlimited rounds until you’d be proud to send it to your toughest customer.', 'Until you love it');
+    { i: 0, label: 'Tea · your 30 minutes', b: [322, 552, 230, 166], act: () => {} },
+    { i: 1, label: 'Pencil · we write it', b: [168, 768, 284, 96], act: () => {} },
+    ...Object.entries(paints).map(([k, c], j) => ({ i: 2, paint: k, label: `${k === 'rust' ? 'Rust' : k === 'blue' ? 'Blue' : 'Green'} paint · we design it`, b: [674 + j * 70, 760, 66, 76], act: (x, at) => {
+      setPaint(c); if (at >= 3) { sound.play('pop', { x }); sound.play('water', { x, delay: .05, gain: .35 }); }
     } })),
-    { i: 3, label: 'Bulb · we launch', b: [922, 766, 122, 86], act: (x) => {
-      const on = !section.classList.contains('lit');
-      section.classList.toggle('lit', on);
-      sound.play(on ? 'hum' : 'clunk', { x, gain: .6 });
-      if (on) show('04 / 05 · Us', 'We launch.', 'Your domain, fast loading, search basics, analytics, and a contact form that lands in your inbox. Lights on, tested on every phone your customers carry.', 'Launch day');
-    } },
-    { i: 4, label: 'Scissors · we keep it sharp', b: [1058, 766, 400, 96], act: (x) => {
-      sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 });
-      if (section.classList.contains('sharp')) upd = (upd + 1) % updates.length;
-      section.classList.add('sharp');
-      tagText.textContent = updates[upd];
-      tag.classList.remove('swing'); void tag.getBoundingClientRect(); tag.classList.add('swing');
-      show('05 / 05 · Us', 'We keep it sharp.', 'New prices, seasonal hours, a fresh photo. Text us, it’s done. Snip again to send another update.', 'Every month after');
+    { i: 3, label: 'Bulb · we launch it', b: [922, 766, 122, 86], act: () => {} },
+    { i: 4, label: 'Scissors · we keep it sharp', b: [1058, 766, 400, 96], act: (x, at) => {
+      if (at >= 5) { snip(); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
     } },
   ];
   tools.forEach((t) => {
     const [x, y, w, h] = t.b;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'bench-hit tool'; b.style.cssText = pct(x, y, w, h);
-    b.dataset.label = t.label; b.setAttribute('aria-label', t.label);
-    b.addEventListener('click', (e) => {
-      t.act(e.clientX);
-      const twin = t.paint ? [...boxEl.querySelectorAll('.tool')].filter((o) => o.dataset.label.includes('paint')) : [b];
-      twin.forEach((o) => o.classList.add('done'));
-      finish(t.i, b);
-    });
+    b.dataset.label = t.label; b.dataset.step = t.i + 1; b.setAttribute('aria-label', t.label);
+    b.addEventListener('click', (e) => { const at = step; t.act(e.clientX, at); if (at < t.i + 1) goStep(t.i + 1); });
     boxEl.append(b);
   });
+
+  /* ---------- the five steps, one per stretch of scroll ----------
+     Each step is a state, so scrolling back up takes the drawing back too. */
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const STEPS = [.12, .26, .4, .54, .68], DONE = .82;
+  const items = [...document.querySelectorAll('#benchSteps li')];
+  const count = $('benchCount'), now = $('benchNow'), ours = $('benchOurs');
+  const oursBar = section.querySelector('.bt-us b');
+  const OURS = ['not yet', 'listening', 'writing', 'designing', 'launching', 'every month', 'all of it'];
+  const WIDTH = [0, 16, 36, 58, 80, 92, 100];
+  const SAY = [
+    ['Scroll and watch us build it.', 'Or pick up any tool on the bench.'],
+    ['We listen. This part is yours.', 'One 30-minute call: what you sell, who buys it, what they always ask. Send us the photos on your phone. That’s all we need from you.'],
+    ['We write it.', 'Real words for your customers, on a working draft at a private link. Not a mood board.'],
+    ['We design it.', 'Colour, type, and your own photos made to shine. Change anything, as many rounds as it takes. Try the other pots.'],
+    ['We launch it.', 'Your domain, fast on every phone, set up to be found, and a form that lands in your inbox. Click the bulb.'],
+    ['We keep it sharp.', 'New hours, a new menu, a fresh photo: text us and it’s done. Snip again.'],
+  ];
+  const doneLine = () => ['That’s the whole job.', `Your part was the tea. ${name ? `<b>${esc(name)}</b> got` : 'You got'} a sign, colour, the lights on, and someone keeping it sharp. <a href="#start">Start with a call →</a>`];
+  let step = -1, finished = null;
+  const setStep = (n, fin) => {
+    if (n === step && fin === finished) return;
+    const prev = step; step = n; finished = fin;
+    section.dataset.step = n;
+    count.textContent = `${n} / 5`;
+    items.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n - 1 && !fin); });
+    const [h, t] = fin ? doneLine() : SAY[n];
+    now.innerHTML = `<b>${h}</b><span>${t}</span>`;
+    ours.textContent = OURS[fin ? 6 : n];
+    oursBar.style.width = WIDTH[fin ? 6 : n] + '%';
+    // the drawing, as far as the steps have got
+    section.classList.toggle('listening', n >= 1);
+    if (n >= 2 && !drawn) drawSign();
+    section.classList.toggle('drafted', n >= 2);
+    section.classList.toggle('painted', n >= 3);
+    if (n >= 4 && prev < 4) section.classList.add('lit');
+    if (n < 4) section.classList.remove('lit');
+    section.classList.toggle('sharp', n >= 5);
+    boxEl.querySelectorAll('.tool').forEach((b) => b.classList.toggle('now', +b.dataset.step === n && !fin));
+    if (prev >= 0 && n > prev) stepSound(n);
+  };
+  const stepSound = (n) => {
+    if (n === 1) sound.play('water', { gain: .5 });
+    if (n === 2) { sound.play('page'); sound.play('page', { delay: .35, gain: .7 }); sound.play('page', { delay: .7, gain: .5 }); }
+    if (n === 3) { sound.play('pop'); sound.play('water', { delay: .05, gain: .35 }); }
+    if (n === 4) sound.play('hum', { gain: .6 });
+    if (n === 5) { sound.play('squeak', { gain: .5 }); sound.play('tick', { delay: .12 }); }
+  };
+  const progress = () => {
+    const r = section.getBoundingClientRect(), run = section.offsetHeight - innerHeight;
+    return run < 10 ? 1 : clamp(-r.top / run);
+  };
+  const update = () => {
+    if (reduced) { setStep(5, true); return; }
+    const p = progress();
+    const n = STEPS.filter((t) => p >= t).length;
+    const fin = p >= DONE;
+    if (fin && !finished) sound.play('bell', { gain: .35 });
+    setStep(n, fin);
+  };
+  // a click on a tool (or a numbered step) takes the scroll to its step
+  const goStep = (n) => {
+    const run = section.offsetHeight - innerHeight;
+    const top = section.getBoundingClientRect().top + scrollY + run * (STEPS[n - 1] + .03);
+    scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => goStep(i + 1)));
+  let rq = 0;
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; update(); }); }, { passive: true });
+  addEventListener('resize', update);
+  update();
 
   /* ---------- the rest of the bench ---------- */
   let timer = 0;
