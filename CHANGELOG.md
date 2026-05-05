@@ -55,3 +55,4 @@ What changed in Fogline Lit, oldest first.
 - 07-25: The lamppost stands in front of the third shop's sign, and the sign text sits inside the plaque's inner panel with room around it.
 - 07-28: The sound button lives in the header now, beside "Start your page", so it is reachable from every scene.
 - 07-28: Header buttons no longer cover the lighthouse's weathervane; the sound button is a speaker icon; files are versioned so updates reach visitors without a hard refresh.
+- 05-05: The rowboat is back in the hero; the header buttons moved into the open sky at the right instead of the picture moving.
