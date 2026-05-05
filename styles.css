@@ -1481,3 +1481,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   100% { opacity: 0; transform: translate(25%, -160%) scale(1.6, 1.6); }
 }
 .bench.listening .ba-steam i { animation-duration: 3.4s; } /* a fresh pour for the call */
+/* the lighthouse beam turning out in the fog, crossing the porthole now and then */
+.ba-window { position: absolute; pointer-events: none; border-radius: 50%; overflow: hidden; mix-blend-mode: screen; }
+.ba-window i { position: absolute; left: 73%; top: 26%; width: 420%; height: 420%; margin: -210% 0 0 -210%;
+  background: conic-gradient(from 0deg, rgba(255, 238, 196, 0) 0deg, rgba(255, 238, 196, .42) 7deg, rgba(255, 238, 196, 0) 15deg, rgba(255, 238, 196, 0) 180deg,
+    rgba(255, 238, 196, .3) 187deg, rgba(255, 238, 196, 0) 195deg, rgba(255, 238, 196, 0) 360deg);
+  filter: blur(6px); animation: beam-turn 9s linear infinite; }
+@keyframes beam-turn { to { transform: rotate(360deg); } }
