@@ -220,6 +220,7 @@
       const i = shop.step % MEL.length, t = shop.next;
       if (MEL[i] >= 0) pluck(HI[MEL[i]], t, .5);
       if (i % 8 === 0) pluck(LOW[(i / 8) % 4], t, .32);
+      if (i === MEL.length - 2) { pluck(HI[5] * 2, t + .1, .12); pluck(HI[3] * 2, t + .24, .1); } // a little turn at the end of the tune
       if (shop.step % 2 === 0) tick(t + .03, (shop.step / 2) % 2 === 1); // the clock: once a little under every second
       shop.step++; shop.next += BEAT;
     }
