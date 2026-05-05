@@ -1503,3 +1503,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .bench-panel .fix-now { min-height: 0; }
   .bench-panel .fix-now span { font-size: .8rem; }
 }
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .bench-head { padding: 0 1.25rem; box-sizing: border-box; width: auto; }
+  .bench-stage { --ax: .5; --ay: .66; } /* the drawing, the tea and the tools, not the ceiling */
+}
