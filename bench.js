@@ -142,4 +142,33 @@
     boxEl.prepend(b);
   });
   boxEl.querySelector('img').after(...boxEl.querySelectorAll('.bench-hit:not(.tool)'));
+
+  /* ---------- arriving: the live workbench slides in from the right while the card flies over from the cabinet ----------
+     It follows the same path the (hidden) workbench picture takes in the cabinet's exit, so the card lands exactly on the easel. */
+  const pin = section.querySelector('.bench-pin');
+  const entry = document.getElementById('cabExit');
+  const smooth = (u) => u * u * (3 - 2 * u);
+  const PATH = [[.3, 1.1], [.33, 1], [.78, 0]];
+  const slideX = (p) => {
+    if (p <= PATH[0][0]) return PATH[0][1];
+    for (let i = 1; i < PATH.length; i++) if (p <= PATH[i][0]) {
+      const [t0, a] = PATH[i - 1], [t1, b] = PATH[i];
+      return a + (b - a) * smooth((p - t0) / (t1 - t0));
+    }
+    return 0;
+  };
+  const letGo = () => { pin.classList.remove('held'); section.style.zIndex = ''; pin.style.transform = ''; };
+  entry?.addEventListener('pass', (e) => {
+    const er = entry.getBoundingClientRect(), p = e.detail;
+    const on = p > .3 && p < 1 && er.top < 0 && er.bottom > innerHeight;
+    if (!on) { letGo(); return; }
+    pin.classList.add('held');
+    section.style.zIndex = 2; // over what's underneath, under the flying card
+    pin.style.transform = `translateX(${(slideX(p) * 100).toFixed(2)}vw)`;
+  });
+  addEventListener('scroll', () => {
+    if (!pin.classList.contains('held') || !entry) return;
+    const er = entry.getBoundingClientRect();
+    if (er.top >= 0 || er.bottom <= innerHeight) letGo();
+  }, { passive: true });
 })();
