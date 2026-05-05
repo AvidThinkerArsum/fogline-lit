@@ -11,6 +11,11 @@
 - Nothing needs a hover: every label also works on tap.
 - Text over pictures sits on a solid or blurred panel for contrast.
 
+## The workbench
+- The bulb and the paint pots report their state with `aria-pressed`.
+- The step panel's numbered steps are buttons that take you to each step; the line under them is a live region.
+- With reduced motion, the bench shows the finished page at once: no pinning, steam, beam or flicker.
+
 ## The last three scenes
 
 - Every logbook tab is a button whose label is the whole question, so a screen reader hears the question, not "AI?".
