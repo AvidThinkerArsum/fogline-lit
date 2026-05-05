@@ -205,6 +205,8 @@ a { color: inherit; }
 .hero-foot > * { pointer-events: auto; }
 .found.all { color: var(--cedar-soft); }
 .nav-end { display: flex; align-items: center; gap: .7rem; }
+/* the buttons sit in the open sky at the far right, clear of the lighthouse's weathervane */
+@media (min-width: 761px) { .nav { padding-right: 1.25rem; } }
 /* in the header, so it's reachable from every scene */
 .sound-toggle { background: rgba(13, 20, 18, .45); color: var(--fog); border: 1px solid rgba(233, 235, 230, .22); border-radius: 99px; width: 2.4rem; height: 2.4rem; padding: 0; display: grid; place-items: center; cursor: pointer; flex: none; }
 .sound-toggle svg { width: 1.15rem; height: 1.15rem; }
