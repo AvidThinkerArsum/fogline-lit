@@ -1519,3 +1519,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .bench-notes { margin-left: 4%; } /* phones crop the bench edges a little: keep the notes in frame */
 }
+/* all five done: the tally says so in gold */
+.bench.built .bt-us b { background: #f1cf86; }
+.bench.built .fix-count { color: #f1cf86; }
+.bench.built .bt-us em { color: #f1cf86; }
