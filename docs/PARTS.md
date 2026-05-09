@@ -41,3 +41,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Thornfield dome, Wedding venue**: shaped to its glass dome (see `cabinet.js`)
 - **Halden dome, Landscaper**: shaped to its glass dome (see `cabinet.js`)
 - **Fernwright dome, Remodeler**: shaped to its glass dome (see `cabinet.js`)
+- **The empty dome**: shaped to its glass dome (see `cabinet.js`)
