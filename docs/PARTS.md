@@ -42,3 +42,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Halden dome, Landscaper**: shaped to its glass dome (see `cabinet.js`)
 - **Fernwright dome, Remodeler**: shaped to its glass dome (see `cabinet.js`)
 - **The empty dome**: shaped to its glass dome (see `cabinet.js`)
+- **Cabinet lamp**: 940, 282, 170 × 78
