@@ -1235,11 +1235,30 @@ html[data-motion="off"] .card::after { display: none; }
 .pfly i { position: absolute; inset: 0; }
 .pfly-sketch { background: url(art/bench-sketch.webp) center / cover; opacity: clamp(0, (var(--p, 0) - var(--from)) * 5, 1); }
 .pfly-paint { background: url(art/street-lit-shop.webp) 50% 40% / cover; opacity: clamp(0, (var(--p, 0) - .1) * 4, 1); }
-/* the curtain coming down between the stage and the box office */
-.pvelvet { inset: 0; background:
-  linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, .4)),
-  repeating-linear-gradient(90deg, #4a0b12 0, #7e1a22 2.4vw, #b3363c 3.6vw, #8a1d25 5vw, #4a0b12 7vw);
-  box-shadow: inset 0 -1.6rem 0 -.8rem #c9a24a, inset 0 -2.2rem 2rem -1.4rem rgba(0, 0, 0, .5); }
+/* the curtain coming down between the stage and the box office: heavy velvet in uneven folds,
+   a sheen along each ridge, the nap of the cloth, a swagged pelmet on top and a gold fringe at the hem */
+.pvelvet { inset: 0; overflow: visible; --hem: 1.5rem; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .02' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.45 .24'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 300px calc(100% - var(--hem) - 2.8%) repeat-x,
+  radial-gradient(130% 95% at 50% 58%, rgba(255, 140, 120, .08), rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .45)) 0 0 / 100% calc(100% - var(--hem) - 2.8%) no-repeat,
+  linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, .35)) 0 0 / 100% calc(100% - var(--hem) - 2.8%) no-repeat,
+  url(art/velvet.svg) 0 0 / 100% calc(100% - var(--hem)) no-repeat; }
+/* the pelmet: deep swags, the cloth draped in curved folds, a gold braid along each edge */
+.pvelvet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14vh; pointer-events: none;
+  background:
+    radial-gradient(56% 100% at 50% 0, rgba(0, 0, 0, 0) 0 85%, #d8b25a 86%, #a77a2c 88.5%, rgba(90, 55, 10, .9) 90%, rgba(0, 0, 0, 0) 91%) 0 0 / 34vw 100% repeat-x,
+    radial-gradient(56% 100% at 50% 0, rgba(0, 0, 0, 0) 0 55%, rgba(0, 0, 0, .35) 84%) 0 0 / 34vw 100% repeat-x,
+    linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 25%, rgba(255, 200, 190, .06) 50%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, .35)) 0 0 / 34vw 100% repeat-x,
+    repeating-radial-gradient(64% 140% at 50% -45%, #5a0e16 0, #85202a 1.6vh, #a7343b 2.6vh, #85202a 3.4vh, #5a0e16 4.6vh) 0 0 / 34vw 100% repeat-x;
+  -webkit-mask: radial-gradient(56% 100% at 50% 0, #000 90.5%, rgba(0, 0, 0, 0) 91.5%) 0 0 / 34vw 100% repeat-x;
+  mask: radial-gradient(56% 100% at 50% 0, #000 90.5%, rgba(0, 0, 0, 0) 91.5%) 0 0 / 34vw 100% repeat-x;
+  filter: drop-shadow(0 .8rem 1rem rgba(0, 0, 0, .55)); }
+/* the gold fringe along the hem: threads of slightly different lengths */
+.pvelvet::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--hem) + .4rem); pointer-events: none;
+  background:
+    linear-gradient(#e2bd62, #b98a32 30%, #7a5418 38%, rgba(0, 0, 0, 0) 40%),
+    repeating-linear-gradient(90deg, #d9b45a 0 2px, #8c6524 2px 4px, rgba(0, 0, 0, 0) 4px 5px);
+  -webkit-mask: linear-gradient(#000 55%, rgba(0, 0, 0, .25)); mask: linear-gradient(#000 55%, rgba(0, 0, 0, .25));
+  filter: drop-shadow(0 .3rem .4rem rgba(0, 0, 0, .5)); }
 
 /* the guestbook, beside the door on opening night */
 .guestbook { position: relative; padding: clamp(4rem, 8vw, 6rem) 0; background: radial-gradient(80% 60% at 10% 0%, rgba(208, 112, 63, .14), transparent 60%), #0b1124; }
