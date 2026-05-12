@@ -668,6 +668,11 @@ a { color: inherit; }
 .tm-stamp-ink { margin: 0; left: 55.6%; width: 10.5%; text-align: center; transform: rotate(-10deg); font: 700 calc(var(--s, 1) * 13px)/1.1 var(--mono); color: #a8332a; letter-spacing: .06em;
   border: calc(var(--s, 1) * 2px) solid #a8332a; border-radius: 4px; padding: .2em .1em; opacity: 0; mix-blend-mode: multiply; transition: opacity .2s; }
 .tm-stamp-ink.on { opacity: .8; }
+/* torn off as you leave for the logbook: the strip in the machine is short again */
+.tm.torn .tm-paper { height: 12.7% !important; }
+.tm.torn .tm-paper::before, .tm.torn .tm-stamp-ink { opacity: 0; }
+.tm-ticket, .tm-plans { transition: opacity .4s; }
+.tm.torn .tm-ticket, .tm.torn .tm-plans { opacity: 0; } /* it's the one in the air now */
 .tm-dim { inset: 0; background: rgba(4, 6, 4, .55); opacity: 0; transition: opacity .35s; pointer-events: none; }
 .tm.lamp-off .tm-dim { opacity: 1; }
 .tm-hit { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
