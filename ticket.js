@@ -359,5 +359,71 @@
     sound.play('clunk', { x: e.clientX, gain: .5 });
     note(off ? 'Lamp off. The prices are still there in the dark. That’s the point.' : 'Lamp on.', cx, cy);
   });
+
+  /* ---------- its own music: a slow waltz, a little warmer than the workshop's music box ---------- */
+  let boothOn = false;
+  const music = () => {
+    const r = section.getBoundingClientRect();
+    const v = (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) || pin.classList.contains('held');
+    if (v !== boothOn) { boothOn = v; sound.booth?.(v ? 1 : 0); }
+  };
+  function update() { music(); if (pinned()) run(progress()); }
+  let rq = 0;
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; update(); }); }, { passive: true });
+  addEventListener('resize', update);
+  document.addEventListener('fogline-sound', () => { boothOn = false; music(); });
   render();
+  update();
+
+  /* ---------- arriving and leaving: the live box office, never a picture of it ----------
+     Arriving, it waits under the velvet, held exactly where it will be, so the velvet lifts straight off it.
+     Leaving, the ticket is torn off and carried to the logbook while the box office slides away to the left,
+     on the same path as the logbook coming in (logbook.js), so the two move as one strip. */
+  const entry = document.getElementById('curExit');
+  const exitEl = document.getElementById('tmExit');
+  const fly = exitEl?.querySelector('.pfly-ticket');
+  const smooth = (u) => u * u * (3 - 2 * u);
+  const PATH = [[.3, 1.1], [.33, 1], [.78, 0]];
+  const slideX = (p) => {
+    if (p <= PATH[0][0]) return PATH[0][1];
+    for (let i = 1; i < PATH.length; i++) if (p <= PATH[i][0]) {
+      const [t0, a] = PATH[i - 1], [t1, b] = PATH[i];
+      return a + (b - a) * smooth((p - t0) / (t1 - t0));
+    }
+    return 0;
+  };
+  let holder = null;
+  const hold = (who, x) => {
+    holder = who; pin.classList.add('held'); section.style.zIndex = 2;
+    pin.style.transform = x ? `translateX(${(x * 100).toFixed(2)}vw)` : '';
+  };
+  const letGo = (who) => {
+    if (holder !== who) return;
+    holder = null; pin.classList.remove('held'); section.style.zIndex = ''; pin.style.transform = '';
+  };
+  const inside = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 && r.bottom > innerHeight; };
+  entry?.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (p > .4 && p < 1 && inside(entry)) hold('in', 0); else letGo('in');
+  });
+  let copied = false, torn = false;
+  exitEl?.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (p > 0 && p < 1 && !copied && fly) {
+      fly.innerHTML = `<div class="tm-ticket">${ticket.innerHTML}</div>`;
+      copied = true;
+    }
+    if (p <= 0 || p >= 1) { copied = false; if (fly) fly.innerHTML = ''; }
+    const on = p > 0 && p < 1 && inside(exitEl);
+    const t = on && p > .04;
+    if (t !== torn) {
+      torn = t; section.classList.toggle('torn', t);
+      if (t) { sound.play('tear', { gain: .7 }); sound.play('whoosh', { delay: .25, gain: .35 }); }
+    }
+    if (on) hold('out', Math.min(0, slideX(p) - 1)); else letGo('out');
+  });
+  addEventListener('scroll', () => {
+    if (holder === 'in' && entry && !inside(entry)) letGo('in');
+    if (holder === 'out' && exitEl && !inside(exitEl)) { letGo('out'); torn = false; section.classList.remove('torn'); }
+  }, { passive: true });
 })();
