@@ -340,12 +340,8 @@
     note(care ? 'Care: $54 a month after launch. Hosting, upkeep, and any update you text us, usually done within a business day.' : 'Care taken off. You can add it any time.', cx, cy);
   });
   add('', 'Stamp · reserve it', [1118, 262, 80, 124], (e, cx, cy) => {
-    if (printed < rows().length) { note('Print the whole ticket first. Turn the crank.', cx, cy); sound.play('tick', { x: e.clientX }); return; }
-    stamped = true;
-    sound.play('clunk', { x: e.clientX, gain: .8 });
-    ink.textContent = 'RESERVED'; ink.classList.add('on');
-    cta.hidden = false;
-    render();
+    if (printed < total()) { note('Print the whole ticket first. Turn the crank.', cx, cy); sound.play('tick', { x: e.clientX }); return; }
+    setStamp(true, true);
     note(`Stamped${name ? ` for <b>${esc(name)}</b>` : ''}. Nothing is charged until you’ve seen your page and love it.`, cx, cy);
   });
   add('', 'Card slot', [926, 398, 162, 34], (e, cx, cy) => {
