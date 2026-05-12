@@ -98,5 +98,46 @@
     note(off ? 'Lamp off. Some questions are easier to ask in the dark. The quill still works.' : 'Lamp on.', cx, cy);
   });
   add('Window', [1100, 0, 436, 200], (e, cx, cy) => { sound.play('whoosh', { x: e.clientX, gain: .35 }); note('Dark already. We answer questions until late.', cx, cy); });
-  add('Old logbooks', [0, 96, 200, 226], (e, cx, cy) => { sound.play('page', { x: e.clientX }); note('Every question we’ve ever been asked. Most of them were some version of “will people actually remember us?” Yes.', cx, cy); });
+  add('Old logbooks', [0, 96, 200, 226], (e, cx, cy) => { sound.play('softtype', { x: e.clientX, dur: .5, gain: .8 }); note('Every question we’ve ever been asked. Most of them were some version of “will people actually remember us?” Yes.', cx, cy); });
+
+  /* ---------- arriving: the live logbook slides in from the right while the ticket is carried over ----------
+     Same eased path as the box office leaving (ticket.js), so the two move as one strip. */
+  const pin = section.querySelector('.log-pin');
+  const entry = document.getElementById('tmExit');
+  const smooth = (u) => u * u * (3 - 2 * u);
+  const PATH = [[.3, 1.1], [.33, 1], [.78, 0]];
+  const slideX = (p) => {
+    if (p <= PATH[0][0]) return PATH[0][1];
+    for (let i = 1; i < PATH.length; i++) if (p <= PATH[i][0]) {
+      const [t0, a] = PATH[i - 1], [t1, b] = PATH[i];
+      return a + (b - a) * smooth((p - t0) / (t1 - t0));
+    }
+    return 0;
+  };
+  // two passes move this pin (coming in from the box office, and the first moment of leaving for opening night); whichever holds it lets it go
+  const exit = document.getElementById('logExit');
+  let holder = null;
+  const inside = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 && r.bottom > innerHeight; };
+  const hold = (who, x) => {
+    if (!holder) section.style.minHeight = section.offsetHeight + 'px'; // keep its place on the page while the pin is lifted out of it
+    holder = who; pin.classList.add('held'); section.style.zIndex = 2;
+    pin.style.transform = x ? `translateX(${(x * 100).toFixed(2)}vw)` : '';
+  };
+  const letGo = (who) => {
+    if (holder !== who) return;
+    holder = null; pin.classList.remove('held'); section.style.zIndex = ''; section.style.minHeight = ''; pin.style.transform = '';
+  };
+  entry?.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (pin && p > .3 && p < 1 && inside(entry)) hold('in', slideX(p)); else letGo('in');
+  });
+  // leaving: its picture fades in over it in the first moments of the next pass, so it waits, exactly where the picture is, until that's done
+  exit?.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (pin && p > 0 && p < .06 && inside(exit)) hold('out', 0); else letGo('out');
+  });
+  addEventListener('scroll', () => {
+    if (holder === 'in' && entry && !inside(entry)) letGo('in');
+    if (holder === 'out' && exit && !inside(exit)) letGo('out');
+  }, { passive: true });
 })();
