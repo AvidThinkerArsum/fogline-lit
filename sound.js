@@ -282,6 +282,59 @@
     }
   };
 
+  // the box office: a slow waltz in F, a soft vibraphone over a plucked bass and light chords on two and three.
+  // Warmer and rounder than the workshop's music box, and in three, so you hear you've walked into a different room.
+  const WBEAT = .54;
+  const F4 = 349.23, F2 = 87.31, F3 = 174.61;
+  const semi = (base, n) => base * Math.pow(2, n / 12);
+  const WMEL = [[7, 4, 0], [9, -99, 4], [7, 5, 2], [11, -99, 10], [9, 7, 4], [5, 4, 2], [5, 9, 12], [11, -99, -99]]; // per bar, in semitones above F4
+  const WBASS = [0, -3, 2, 7, 0, -3, 5, 7];
+  const WCHORD = [[0, 4, 7], [-3, 0, 4], [2, 5, 9], [-1, 2, 5], [0, 4, 7], [-3, 0, 4], [5, 9, 12], [-1, 2, 5]];
+  let booth = null;
+  const boothBed = () => {
+    if (booth || !ctx) return booth;
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
+    const tone = filt('lowpass', 3200, .5, g);
+    booth = { g, tone, step: 0, next: 0, timer: 0 };
+    return booth;
+  };
+  // a vibraphone bar: a round tone with a slow shimmer, left to ring
+  const vib = (f, t, gain) => {
+    const e = ctx.createGain(); e.gain.setValueAtTime(0.0001, t);
+    e.gain.exponentialRampToValueAtTime(gain, t + .01); e.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+    const trem = ctx.createGain(); trem.gain.value = 1;
+    const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lfo.frequency.value = 5.2; lg.gain.value = .28;
+    lfo.connect(lg).connect(trem.gain); lfo.start(t); lfo.stop(t + 2);
+    [[1, 1], [4, .08], [10, .02]].forEach(([mul, lvl]) => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * mul;
+      const l = ctx.createGain(); l.gain.value = lvl; o.connect(l).connect(e); o.start(t); o.stop(t + 2);
+    });
+    e.connect(trem).connect(booth.tone);
+  };
+  const bassNote = (f, t, gain) => {
+    const e = ctx.createGain(); e.gain.setValueAtTime(0.0001, t);
+    e.gain.exponentialRampToValueAtTime(gain, t + .008); e.gain.exponentialRampToValueAtTime(0.0001, t + .7);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+    const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(lp).connect(e).connect(booth.tone); o.start(t); o.stop(t + .75);
+  };
+  const chordNote = (f, t, gain) => {
+    const e = ctx.createGain(); e.gain.setValueAtTime(0.0001, t);
+    e.gain.exponentialRampToValueAtTime(gain, t + .015); e.gain.exponentialRampToValueAtTime(0.0001, t + .38);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1300;
+    const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(lp).connect(e).connect(booth.tone); o.start(t); o.stop(t + .42);
+  };
+  const waltz = () => {
+    const ahead = ctx.currentTime + .3;
+    while (booth.next < ahead) {
+      const bar = Math.floor(booth.step / 3) % WMEL.length, beat = booth.step % 3, t = booth.next;
+      const m = WMEL[bar][beat];
+      if (m > -99) vib(semi(F4, m), t + (beat ? .01 : 0), .32);
+      if (beat === 0) bassNote(semi(F2, WBASS[bar]), t, .5);
+      else WCHORD[bar].forEach((n) => chordNote(semi(F3, n), t, .07));
+      booth.step++; booth.next += WBEAT * (beat === 0 ? 1.04 : .98); // a lilt: the first beat leans a little long
+    }
+  };
+
   const shopWant = {};
   const api = {
     get on() { return on; },
