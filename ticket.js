@@ -17,13 +17,20 @@
   const paper = document.getElementById('tmPaper');
   const ink = document.getElementById('tmInk');
   const cta = document.getElementById('tmCta');
+  const mover = document.getElementById('tmMove');
+  const items = [...document.querySelectorAll('#tmSteps li')];
+  const tabs = [...section.querySelectorAll('.tm-plans button')];
   const sound = window.FogSound || { play() {} };
-  const IW = 1536, IH = 1024;
+  const IW = 1536, IH = 1024, TAU = Math.PI * 2;
   const pct = (x, y, w, h) => `left:${x / IW * 100}%;top:${y / IH * 100}%;width:${w / IW * 100}%;height:${h / IH * 100}%`;
   const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const still = () => document.documentElement.classList.contains('film-still');
+  const narrow = () => innerWidth <= 760 || innerWidth / innerHeight < 1.2;
+  const pinned = () => !still() && !narrow();
   let name = '';
   try { name = (localStorage.getItem('fogline-name') || '').trim(); } catch (e) {}
-  document.addEventListener('fogline-name', (e) => { name = (e.detail || '').trim(); });
+  document.addEventListener('fogline-name', (e) => { name = (e.detail || '').trim(); render(); });
   new ResizeObserver(() => boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4))).observe(boxEl);
 
   /* ---------- the two plans, line for line the same as the pricing section ---------- */
