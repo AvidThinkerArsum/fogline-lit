@@ -1380,15 +1380,15 @@ html[data-motion="off"] .card::after { display: none; }
 
 .pfly-paint { background-position: 50% 64%; }
 @media (min-width: 761px) and (min-aspect-ratio: 6/5) {
-  .tm-head { padding-top: clamp(5.5rem, 13vh, 8rem); position: relative; text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
-  .tm-head::before { content: ""; position: absolute; inset: 0 -20% -10% 0; z-index: -1; background: radial-gradient(closest-side, rgba(8, 12, 10, .55), rgba(8, 12, 10, 0)); }
 }
 @media (min-width: 761px) and (min-aspect-ratio: 6/5) {
-  /* the logbook is reached by plain scrolling, so its heading sits above the picture, clear of the book */
-  .logbook { padding-top: clamp(5rem, 10vw, 7rem); }
-  .log-head { position: static; width: var(--wrap); max-width: none; margin: 0 auto 2rem; text-shadow: none; pointer-events: auto; }
-  .log-head::before { display: none; }
-  .log-head .display { max-width: 20ch; }
+  /* the logbook arrives by a passage like the other scenes, so its heading sits on the picture:
+     centred in the dark between the lamp and the window, above the open book */
+  .log-head { left: 57%; transform: translateX(-50%); top: clamp(4.8rem, 10vh, 6.2rem); width: min(42rem, 44vw); max-width: none; text-align: center; }
+  .log-head .eyebrow { justify-content: center; }
+  .log-head::before { inset: -35% -12% -35% -12%; }
+  .log-head .display { font-size: clamp(2rem, 3vw, 2.9rem); max-width: none; }
+  .log-how { margin: .5rem auto 0; font-size: .95rem; }
   /* opening night: the heading stays in the evening sky */
   .on-head { max-width: min(42rem, 50vw); }
   .on-head .display { font-size: clamp(2rem, 3.2vw, 3.2rem); }
