@@ -66,12 +66,11 @@
     paper.style.height = (12.7 + k * 13.5) + '%';
     section.classList.toggle('inked', printed > 0);
     ink.style.top = `calc(72% + ${(12.7 + k * 13.5) * .55}%)`;
-  };
-  const reset = () => { printed = 0; stamped = false; ink.classList.remove('on'); cta.hidden = true; render(); };
+  }
 
   /* ---------- notes ---------- */
   let timer = 0;
-  const note = (html, ix, iy, ms = 3000) => {
+  const note = (html, ix, iy, ms = 3200) => {
     bubble.querySelector('p').innerHTML = html; bubble.hidden = false;
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
     const br = boxEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(), s = br.width / IW;
