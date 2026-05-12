@@ -376,6 +376,15 @@
       if (level > 0 && !w.timer) { w.next = Math.max(w.next, ctx.currentTime + .1); w.timer = setInterval(schedule, 100); }
       if (level <= 0 && w.timer) { const tm = w.timer; w.timer = 0; setTimeout(() => clearInterval(tm), 2500); } // let the last notes ring out first
     },
+    // level 0..1 for the box office's waltz
+    booth(level) {
+      api._booth = level;
+      if (!on || !ctx) return;
+      const b = boothBed();
+      b.g.gain.setTargetAtTime(.085 * level, ctx.currentTime, .9);
+      if (level > 0 && !b.timer) { b.next = Math.max(b.next, ctx.currentTime + .1); b.timer = setInterval(waltz, 100); }
+      if (level <= 0 && b.timer) { const tm = b.timer; b.timer = 0; setTimeout(() => clearInterval(tm), 2500); }
+    },
     play(name, { x = null, delay = 0, gain = 1, dur } = {}) {
       if (!on || !S[name]) return;
       boot(); if (!ctx) return;
