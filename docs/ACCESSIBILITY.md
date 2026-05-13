@@ -31,3 +31,5 @@
 - With reduced motion on, the walkers and the drifting Z's don't run at all.
 - The door and the goodnight link both go to the same contact form, so neither is the only way there.
 - The goodnight heading changes in place, so it stays readable as a heading.
+- The box office's four steps are buttons, and the ticket is a live region, so a screen reader hears each line as it prints.
+- With reduced motion the box office shows the finished, stamped ticket straight away and no passage runs.
