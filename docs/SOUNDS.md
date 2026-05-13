@@ -35,10 +35,16 @@ At the workbench a small music box plays a slow tune in D (a two-phrase melody o
 
 Each tool's movement brings its own sounds, timed to it: the cup clinks as it leaves the saucer and again as it's set down; the pencil taps the bench, scratches while it writes, taps again; the jar chinks and each drop drips as it lands; the bulb ticks its glass on the wood; the scissors click shut on each snip.
 
+## The box office
+
+A slow waltz in F, three beats to the bar: a vibraphone melody with a gentle tremolo, a soft triangle bass on the first beat, two quiet chords after it, and a little lilt in the timing (`booth(level)`). It is the first music in a major key on the walk, brighter than the workshop's music box, and it plays only while the box office is on screen.
+
+The ticket printing ticks once per line and chimes when it's complete; the coin clinks twice and rings the bell; the stamp clunks. Leaving, the ticket tears off (`tear`, a short dry crackle) and a `whoosh` carries it to the logbook.
+
 ## Which scene uses what
 
 The last three scenes reuse the same sounds:
-- **Logbook**: `page` three times as the ink goes on, `chime` when a question is sent, `hoot`, `clunk` for the lamp.
+- **Logbook**: `softtype` as a question and its answer are written (quiet, felt-key typing, never on the first page you arrive on), `chime` when a question is sent, `hoot`, `clunk` for the lamp.
 - **The stage**: `whoosh` and `creak` as the curtain opens; a soft `scratch` as you type your address; `pop` for the SENT postmark and a `whoosh` as the envelope leaves; a `tick` every twelve hours and a `chime` as each lantern lights; a `whoosh` as it comes back, `page` as it opens, a `bell` when your first screen is up.
 - **Opening night**: `tick` on the grey shops, `chime` on the sign, `hum` upstairs, `foghorn` from the lighthouse, `creak` and `bell` on the door.
 - **Goodnight**: a quiet `hum` for the Keeper, `page` for the blanket, `clunk` when the lantern goes down.
