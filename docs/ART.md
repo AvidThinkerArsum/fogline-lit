@@ -23,3 +23,4 @@ The logbook's writing sits on the pages through a CSS `matrix()` skew per page, 
 
 The head was cut by colour: anything not sky blue, joined to the face, inside the box. The sky behind it is blended row by row from the sky on either side, then softened.
 - `lamp-front`: Scene 2. A piece of `street.webp` clipped to the lantern, laid over the third sign so the lamp stays in front.
+- `velvet.svg`: the box office curtain. Seventeen folds of uneven widths, gently bent by a displacement filter, each ending in a scalloped hem. The pelmet swags and the gold fringe are CSS on top.
