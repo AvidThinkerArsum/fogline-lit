@@ -34,15 +34,15 @@ The stage then has one job: show that you see your own page first, free.
 
 1. ~~**Lock this story.**~~ Done.
 2. ~~**Scene 3 rebuild.**~~ Done. The grey "before" is the shop's own picture with its colour drained (code), so nothing shifts between steps. New art: one blank chalkboard (a few cents). Sign, prices, review and the lit door are code.
-3. ~~**Workbench → stage transition**, then the **scene 6 change.**~~ Done. The finished drawing lifts off the easel (a blank sheet stays) and is carried to the stage while the two live scenes slide as one strip; the curtain opens on the offer, not a fake page. The velvet to the box office now falls over the live stage. Next: the box office's own arrival (it still shows a picture of itself first).
+3. ~~**Workbench → stage transition**, then the **scene 6 change.**~~ Done. The finished drawing lifts off the easel (a blank sheet stays) and is carried to the stage while the two live scenes slide as one strip; the curtain opens on the offer, not a fake page. The velvet to the box office now falls over the live stage and lifts off the live box office (no picture of it, so no jump). The box office is rebuilt as a scrolled scene in four steps, and the ticket it prints is torn off and carried to the logbook while the two slide past as one strip. Next: logbook → opening night (still a picture fade).
 4. **One quick pass on scenes 4–10** against the claim/demonstration rule (mostly copy).
 5. **Movements**: the deferred cut-outs, one batch (see docs/DECISIONS.md, "Cut-outs come last").
 6. **Videos**: decided last, once every scene is fixed. Known so far: the door opening on Main Street and the camera going through. Paid (fal), only with explicit OK, budget $10–15.
 
 ## Between scenes: live, never a still
 
-Every move from one scene to the next uses the live scenes themselves. A still picture of a scene is never shown in between: the visitor noticed every time it swapped in, and it felt like a slideshow. The cabinet leaves by sliding away while the card lifts out of it; the workbench comes in the same way, already running. The workbench leaves the same way, the finished drawing lifting off its easel, and the stage slides in beside it. The velvet to the box office falls over the live stage. The hidden pictures in the chain sections only tell the flying card where to start and land.
+Every move from one scene to the next uses the live scenes themselves. A still picture of a scene is never shown in between: the visitor noticed every time it swapped in, and it felt like a slideshow. The cabinet leaves by sliding away while the card lifts out of it; the workbench comes in the same way, already running. The workbench leaves the same way, the finished drawing lifting off its easel, and the stage slides in beside it. The velvet to the box office falls over the live stage and lifts off the live box office. The box office's ticket is torn off and carried into the logbook, where it lands on the left page. The hidden pictures in the chain sections only tell the flying card where to start and land.
 
 ## Sound under the scenes
 
-Sound stays off until the visitor turns it on. Once it's on, each place has its own quiet bed: the sea and wind at the lighthouse, rain on Main Street from the moment the fog lifts, and a music box with a ticking clock in the workshop. Every click still has its own small sound on top.
+Sound stays off until the visitor turns it on. Once it's on, each place has its own quiet bed: the sea and wind at the lighthouse, rain on Main Street from the moment the fog lifts, a music box with a ticking clock in the workshop, and a slow vibraphone waltz at the box office. Every click still has its own small sound on top.
