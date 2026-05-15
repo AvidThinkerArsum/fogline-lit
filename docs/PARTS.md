@@ -44,3 +44,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **The empty dome**: shaped to its glass dome (see `cabinet.js`)
 - **Cabinet lamp**: 940, 282, 170 × 78
 - **The Keeper**: 722, 26, 132 × 196
+- **Cabinet door**: 1438, 546, 48 × 128
