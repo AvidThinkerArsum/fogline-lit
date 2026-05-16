@@ -78,7 +78,7 @@
 
   /* ---------- step 1: the call. A card of notes slides out beside the tea ---------- */
   const notes = document.createElement('div');
-  notes.className = 'bench-notes'; notes.setAttribute('aria-hidden', 'true'); notes.style.cssText = pct(118, 688, 196, 96);
+  notes.className = 'bench-notes'; notes.setAttribute('aria-hidden', 'true'); notes.style.cssText = pct(196, 700, 196, 92);
   const fillNotes = () => {
     notes.innerHTML = `<b>${name ? `Call · ${esc(name)}` : 'Our call'}</b><i>what you sell</i><i>who comes in, and why</i><i>photos: on your phone</i>`;
   };
