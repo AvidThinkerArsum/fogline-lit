@@ -1362,6 +1362,8 @@ html[data-motion="off"] .card::after { display: none; }
 /* reduced motion: no camera; scenes simply follow each other */
 .film-still .cabinet { height: auto; }
 .film-still .cab-pin { position: relative; height: auto; }
+.film-still .bench { height: auto; }
+.film-still .bench-pin { position: relative; height: 100svh; }
 .film-still .film-next, .film-still .pass-chain, .film-still .chap-hero > .pass { margin-top: 0; }
 .film-still .chap-hero > .hero { position: relative; }
 .film-still .pass-chain { display: none; }
