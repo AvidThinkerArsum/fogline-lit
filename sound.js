@@ -1,4 +1,6 @@
 /* Fogline sound: every sound is synthesised in the browser, so there are no audio files to load.
+   Three beds play under the scenes: the sea and wind (everywhere, quieter after the lighthouse),
+   rain on Main Street, and a music box with a ticking clock at the workbench.
    Off on every load, until the visitor turns it on. Each play is nudged a little in pitch and volume so
    repeats never sound identical, and panned toward where the click happened. */
 (() => {
