@@ -10,6 +10,12 @@
 - Overlays are placed in percent of the picture, so nothing is measured on every frame.
 - The target: the first screen readable in under two seconds on a phone.
 
+## Moving rooms
+- The rain on Main Street, the dust in the cabinet and the dust at the workbench are each one small canvas that only draws while its scene is on screen.
+- Splashes are capped at a few hundred at once and reuse the drops.
+- Steam, the lamp and the lighthouse beam are CSS animations on transform and opacity.
+- The workshop music is scheduled in short batches and stops scheduling once you leave the bench.
+
 ## The last three scenes
 
 - The opening night canvas only draws while the scene is on screen, and stops entirely with reduced motion.
