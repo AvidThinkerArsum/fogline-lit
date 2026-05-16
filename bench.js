@@ -93,6 +93,46 @@
   amb('ba-steam', [380, 380, 90, 200]).innerHTML = '<i></i><i></i><i></i>';
   amb('ba-window', [937, 32, 372, 372]).innerHTML = '<i></i>'; // the lighthouse's beam, turning, seen through the porthole
 
+  // dust turning slowly in the cone of lamplight (drawn in picture space, so it stays in the cone at any size)
+  const dust = document.createElement('canvas');
+  dust.className = 'ba-dust'; dust.setAttribute('aria-hidden', 'true');
+  boxEl.querySelector('.ba-lamp').after(dust);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const dx = dust.getContext('2d');
+    const motes = Array.from({ length: 90 }, () => ({
+      x: 560 + Math.random() * 560, y: 280 + Math.random() * 500, r: .8 + Math.random() * 1.8,
+      vx: -4 + Math.random() * 8, vy: -3 + Math.random() * 6, ph: Math.random() * 6.28, sp: .5 + Math.random() * .9,
+    }));
+    let k = 1, running = false, last = 0;
+    new ResizeObserver(() => {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      k = dust.clientWidth / IW; dust.width = dust.clientWidth * dpr; dust.height = dust.clientHeight * dpr;
+      dx.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
+    }).observe(dust);
+    const frame = (t) => {
+      if (!running) return;
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      dx.clearRect(0, 0, IW, IH);
+      const lampOn = !section.classList.contains('lamp-off');
+      for (const m of motes) {
+        m.x += (m.vx + Math.sin(t / 2100 + m.ph) * 7) * dt; m.y += (m.vy + Math.cos(t / 2600 + m.ph) * 5) * dt;
+        if (m.y < 270) m.y = 780; if (m.y > 790) m.y = 280;
+        // inside the cone: it widens from the lamp (835, 280) to the bench
+        const half = 40 + (m.y - 280) * .55, off = Math.abs(m.x - 835) / half;
+        if (off > 1.25) { m.x = 835 + (Math.random() - .5) * half * 1.6; continue; }
+        const a = (lampOn ? 1 : .15) * Math.max(0, 1 - off * off) * (.25 + .55 * (.5 + .5 * Math.sin(t / 650 * m.sp + m.ph)));
+        if (a < .02) continue;
+        dx.fillStyle = `rgba(255, 232, 190, ${a.toFixed(3)})`;
+        dx.beginPath(); dx.arc(m.x, m.y, m.r, 0, 6.283); dx.fill();
+      }
+      requestAnimationFrame(frame);
+    };
+    new IntersectionObserver(([e]) => {
+      const was = running; running = e.isIntersecting;
+      if (running && !was) { last = 0; requestAnimationFrame(frame); }
+    }).observe(section);
+  }
+
   /* ---------- step 4: the bulb on the bench glows when the shop's lights are on ---------- */
   const bulb = document.createElement('div');
   bulb.className = 'bench-bulb'; bulb.setAttribute('aria-hidden', 'true'); bulb.style.cssText = pct(838, 690, 240, 230);
