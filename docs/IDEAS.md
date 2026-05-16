@@ -31,3 +31,4 @@ Things that may come later. None of these are promised.
 - Keyboard shortcuts to jump between scenes.
 - The lighthouse beam tracking the cursor.
 - Ending credits: who drew and built each scene.
+- A quiet sound bed for the cabinet (a pocket watch ticking, glass ringing faintly), like the workshop's music box.
