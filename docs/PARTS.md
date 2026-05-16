@@ -46,3 +46,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **The Keeper**: 722, 26, 132 × 196
 - **Cabinet door**: 1438, 546, 48 × 128
 - **Window**: 965, 0, 370 × 205
+
+## Scene 4 · The workbench
+
+- **Ruler**: 1318, 652, 218 × 110
