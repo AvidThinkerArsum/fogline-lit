@@ -551,8 +551,8 @@ a { color: inherit; }
 @keyframes pop-in { from { transform: translateY(6px); opacity: .4; } }
 
 /* the workbench holds still while scrolling builds the page, one tool at a time */
-.bench { height: 380svh; padding-top: 0; }
-.bench-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.bench { height: 380svh; padding-top: 0; background: transparent; }
+.bench-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #120f0c; } /* the colour lives on the pin, so the tall section never covers the cabinet as it leaves */
 .bench-pin.held { position: fixed; top: 0; left: 0; width: 100%; } /* while it slides in under the flying card */
 
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
