@@ -50,3 +50,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 ## Scene 4 · The workbench
 
 - **Ruler**: 1318, 652, 218 × 110
+- **Brushes**: 500, 268, 164 × 180
