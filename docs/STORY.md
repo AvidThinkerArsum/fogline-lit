@@ -38,3 +38,7 @@ The stage then has one job: show that you see your own page first, free.
 4. **One quick pass on scenes 4–10** against the claim/demonstration rule (mostly copy).
 5. **Movements**: the deferred cut-outs, one batch (see docs/DECISIONS.md, "Cut-outs come last").
 6. **Videos**: decided last, once every scene is fixed. Known so far: the door opening on Main Street and the camera going through. Paid (fal), only with explicit OK, budget $10–15.
+
+## Between scenes: live, never a still
+
+Every move from one scene to the next uses the live scenes themselves. A still picture of a scene is never shown in between: the visitor noticed every time it swapped in, and it felt like a slideshow. The cabinet leaves by sliding away while the card lifts out of it; the workbench comes in the same way, already running. The hidden pictures in the chain sections only tell the flying card where to start and land.
