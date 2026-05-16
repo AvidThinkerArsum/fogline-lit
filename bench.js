@@ -106,6 +106,7 @@
     // the drawing, as far as the steps have got
     section.classList.toggle('listening', n >= 1);
     if (n >= 2 && !drawn) drawSign();
+    if (n < 2 && drawn) { reveal.setAttribute('width', 0); drawn = false; } // back up: the sign is unwritten again
     section.classList.toggle('drafted', n >= 2);
     section.classList.toggle('painted', n >= 3);
     if (n >= 4 && prev < 4) section.classList.add('lit');
