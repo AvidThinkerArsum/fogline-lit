@@ -63,6 +63,7 @@
       // the bulb works whenever you like: lights on, lights off
       const on = section.classList.toggle('lit');
       sound.play(on ? 'hum' : 'clunk', { x, gain: .6 });
+      syncBulb();
     } },
     { i: 4, label: 'Scissors · we keep it sharp', b: [1058, 766, 400, 96], act: (x, at) => {
       if (at >= 5) { snip(); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
@@ -132,6 +133,10 @@
       if (running && !was) { last = 0; requestAnimationFrame(frame); }
     }).observe(section);
   }
+
+  // screen readers hear whether the bulb is on, whichever way it was switched
+  const syncBulb = () => boxEl.querySelector('.tool[data-step="4"]')?.setAttribute('aria-pressed', section.classList.contains('lit'));
+  new MutationObserver(syncBulb).observe(section, { attributes: true, attributeFilter: ['class'] });
 
   /* ---------- step 4: the bulb on the bench glows when the shop's lights are on ---------- */
   const bulb = document.createElement('div');
