@@ -12,6 +12,10 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] No errors in the console.
 - [ ] The live site is checked once it has deployed.
 
+## Scene 3 · Main Street, the rain
+- [ ] With sound on, the rain is heard as soon as the fog starts to lift, and stops inside Wren's door.
+- [ ] Drops land on the pavement in front of the shops and splash; none splash on the shop fronts.
+
 ## Scene 5 · The workbench
 - [ ] Coming from the cabinet, the live bench slides in edge to edge with the cabinet, no gap and no still picture.
 - [ ] The card lands exactly on the easel.
