@@ -52,3 +52,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Ruler**: 1318, 652, 218 × 110
 - **Brushes**: 500, 268, 164 × 180
 - **Set square**: 446, 752, 208 × 106
+- **The Keeper**: 1140, 340, 165 × 280
