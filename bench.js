@@ -176,7 +176,9 @@
     bladeDown: { pts: [[1063, 818], [1184, 812], [1184, 831], [1166, 831], [1084, 824]] },
   };
   TOOL.bulb.pts = TOOL.bulb.pts.concat(TOOL.bulb.base);
-  const pic = boxEl.querySelector('img');
+  // cut from a plain copy of the full picture: the page's own <img> uses srcset, so its reported size isn't its pixels
+  const pic = new Image();
+  pic.src = 'art/workbench.webp';
   const mover = document.createElement('canvas');
   mover.className = 'bench-move'; mover.setAttribute('aria-hidden', 'true');
   boxEl.querySelector('.bench-fx').after(mover);
@@ -208,7 +210,11 @@
     Object.entries(TOOL).forEach(([k, t]) => { SP[k] = cut(t); if (t.clone) PATCH[k] = cut(t, t.clone); });
     PATCH.blades = cut({ pts: TOOL.bladeUp.pts.concat(TOOL.bladeDown.pts.slice(2)) }, [0, -38]);
   };
-  if (pic.complete) prep(); else pic.addEventListener('load', prep);
+  const ready = () => pic.decode().then(prep, () => {});
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); ready(); } }, { rootMargin: '100% 0px' });
+    io.observe(section);
+  } else ready();
 
   // the canvas draws in picture pixels, whatever size the picture is shown at
   let K = 1;
@@ -238,9 +244,13 @@
       const sip = t > .26 && t < .7 ? -3 * Math.sin((t - .26) / .44 * Math.PI) : 0;
       if (L > .3) {
         patch(PATCH.cup);
-        const gr = mx.createRadialGradient(434, 660, 4, 434, 660, 66);
-        gr.addColorStop(0, '#cdb49b'); gr.addColorStop(.75, '#c2a58a'); gr.addColorStop(1, 'rgba(176, 146, 118, 0)');
-        mx.fillStyle = gr; mx.beginPath(); mx.ellipse(434, 661, 66, 11, 0, 0, 6.283); mx.fill(); // the saucer under where the cup stood
+        // the saucer's well, where the cup stood: its colours, with the faint ring the cup's foot sat in
+        mx.save(); mx.translate(434, 659); mx.scale(1, .2);
+        const gr = mx.createRadialGradient(0, 0, 6, 0, 0, 80);
+        gr.addColorStop(0, 'rgb(204, 150, 106)'); gr.addColorStop(.7, 'rgb(192, 138, 96)'); gr.addColorStop(.88, 'rgba(178, 124, 84, .9)'); gr.addColorStop(1, 'rgba(160, 110, 70, 0)');
+        mx.fillStyle = gr; mx.beginPath(); mx.arc(0, 0, 80, 0, 6.283); mx.fill();
+        mx.strokeStyle = 'rgba(140, 92, 52, .45)'; mx.lineWidth = 7; mx.beginPath(); mx.arc(0, 3, 46, 0, 6.283); mx.stroke();
+        mx.restore();
       }
       put(SP.cup, { dy: -L, rot: -10 * (up - down) + sip, px: 434, py: 668, lift: L });
     }],
