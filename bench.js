@@ -290,10 +290,11 @@
     if (runs.size) mraf = requestAnimationFrame(loop);
     else { mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mover.width, mover.height); mraf = 0; }
   };
-  const motion = (key, spec) => {
+  const motion = (key, spec, x = null) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     prep(); if (!SP.cup) return;
-    const [dur, fn] = spec || MOVE[key];
+    const [dur, fn, sfx] = spec || MOVE[key];
+    if (sfx) sfx(x);
     runs.set(key.startsWith('paint') ? 'paint' : key, { fn, dur, t0: performance.now() });
     if (!mraf) mraf = requestAnimationFrame(loop);
   };
