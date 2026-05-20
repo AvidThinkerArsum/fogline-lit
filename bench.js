@@ -282,11 +282,12 @@
   };
   // play a movement (starting it again if it's already going); the canvas is cleared when nothing moves
   const runs = new Map();
+  const tellMoving = () => { section.dataset.moving = [...runs.keys()].join(' '); };
   let mraf = 0;
   const loop = (now) => {
     mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mover.width, mover.height);
     mx.setTransform(K, 0, 0, K, 0, 0);
-    runs.forEach((r, key) => { const t = (now - r.t0) / (r.dur * 1000); if (t >= 1) runs.delete(key); else r.fn(t); });
+    runs.forEach((r, key) => { const t = (now - r.t0) / (r.dur * 1000); if (t >= 1) { runs.delete(key); tellMoving(); } else r.fn(t); });
     if (runs.size) mraf = requestAnimationFrame(loop);
     else { mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mover.width, mover.height); mraf = 0; }
   };
@@ -296,6 +297,7 @@
     const [dur, fn, sfx] = spec || MOVE[key];
     if (sfx) sfx(x);
     runs.set(key.startsWith('paint') ? 'paint' : key, { fn, dur, t0: performance.now() });
+    tellMoving();
     if (!mraf) mraf = requestAnimationFrame(loop);
   };
   // paint: the jar rocks in the tray and three drops arc over onto the awning
