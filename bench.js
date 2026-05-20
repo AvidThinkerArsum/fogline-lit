@@ -271,7 +271,7 @@
       put(SP.pencil, { dx: c[0] - C[0], dy: c[1] - C[1], rot, px: C[0], py: C[1], lift });
     }, (x) => { sound.play('tick', { x, gain: .35 }); sound.play('scratch', { x, delay: 1.25, dur: 1.1 }); sound.play('tick', { x, delay: 3.1, gain: .4 }); }],
     // the bulb rocks on the bench as it's switched
-    bulb: [1.4, (t) => put(SP.bulb, { rot: 7 * Math.sin(t * Math.PI * 4) * (1 - t), px: 975, py: 846 })],
+    bulb: [1.4, (t) => put(SP.bulb, { rot: 7 * Math.sin(t * Math.PI * 4) * (1 - t), px: 975, py: 846 }), (x) => [.18, .52].forEach((d, i) => sound.play('glass', { x, delay: d, gain: .25 - i * .1 }))],
     // the scissors snip twice
     snip: [1.1, (t) => {
       const a = 11 * Math.abs(Math.sin(t * Math.PI * 2));
