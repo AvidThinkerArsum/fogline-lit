@@ -55,3 +55,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **The Keeper**: 1140, 340, 165 × 280
 - **Lamp**: 694, 0, 284 × 306
 - **Round window**: 905, 20, 440 × 440
+- **Tea**: 322, 552, 230 × 166
