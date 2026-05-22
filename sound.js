@@ -208,7 +208,7 @@
     rain(level) {
       api._rain = level;
       if (!on || !rainBed) return;
-      rainBed.g.gain.setTargetAtTime(.035 * level, ctx.currentTime, .8);
+      rainBed.g.gain.setTargetAtTime(.0175 * level, ctx.currentTime, .8);
     },
     play(name, { x = null, delay = 0, gain = 1, dur } = {}) {
       if (!on || !S[name]) return;
