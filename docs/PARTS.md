@@ -59,3 +59,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Pencil**: 168, 768, 284 × 96
 - **Rust paint**: 674, 760, 66 × 76
 - **Blue paint**: 744, 760, 66 × 76
+- **Green paint**: 814, 760, 66 × 76
