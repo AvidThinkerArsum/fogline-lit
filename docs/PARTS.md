@@ -58,3 +58,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Tea**: 322, 552, 230 × 166
 - **Pencil**: 168, 768, 284 × 96
 - **Rust paint**: 674, 760, 66 × 76
+- **Blue paint**: 744, 760, 66 × 76
