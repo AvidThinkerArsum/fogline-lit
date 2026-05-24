@@ -61,3 +61,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Blue paint**: 744, 760, 66 × 76
 - **Green paint**: 814, 760, 66 × 76
 - **Bulb**: 922, 766, 122 × 86
+- **Scissors**: 1058, 766, 400 × 96
