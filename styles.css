@@ -1572,3 +1572,15 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   opacity: 0; transform: translateY(2cqw); transition: opacity .6s .3s, transform .6s .3s; }
 .set-tags span { padding: 1cqw 2.4cqw; border-radius: 99px; background: rgba(250, 242, 228, .92); color: #2a1f15; font: 500 3.1cqw/1.2 var(--sans); box-shadow: 0 .6cqw 2cqw rgba(0, 0, 0, .3); }
 .curtain-scene.shown .set-tags { opacity: 1; transform: none; }
+
+/* the envelope: back, the page inside, the front with its pocket, and the flap */
+.letter { position: absolute; left: 17%; top: 27%; width: 66%; aspect-ratio: 3 / 2; transition: transform .8s cubic-bezier(.55, 0, .25, 1); }
+.letter > div { position: absolute; }
+.letter-back { inset: 0; border-radius: .6cqw; background: #d6c3a0; box-shadow: 0 1.4cqw 3cqw rgba(0, 0, 0, .35); }
+.letter-front { inset: 0; z-index: 3; border-radius: .6cqw; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to top right, transparent 49.4%, rgba(120, 90, 50, .2) 50%, transparent 50.8%) 0 100% / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent 49.4%, rgba(120, 90, 50, .2) 50%, transparent 50.8%) 100% 100% / 50% 100% no-repeat,
+    linear-gradient(#efe3cb, #e6d6b8); }
+.letter-flap { left: 0; right: 0; top: 0; height: 58%; z-index: 4; transform-origin: 50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(#e8d9bc, #dccaa8); transition: transform .45s ease, z-index 0s .2s; }
+.curtain-scene:not(.sent) .letter-flap, .curtain-scene.opened .letter-flap { transform: scaleY(-1); z-index: 0; }
