@@ -108,3 +108,6 @@ A move from one scene to the next uses the scenes themselves, sliding or lifting
 
 ## Tools cut from the picture, not drawn again
 The workbench tools move by lifting copies cut from the picture itself along their outlines, so they keep the painting's light and grain. The spot a tool leaves is covered with what lies beside it (wall, bench, the saucer's well), so nothing is ever in two places. A video would have fixed the timing to the scroll and doubled the download.
+
+## The stage shows the offer, not a page
+The stage used to build a made-up page with prices and reviews. It now shows the offer itself, the one thing this scene claims: your address goes out, 72 hours pass, your first screen comes back, free. The five things every page needs live on Main Street, where they're shown being done.
