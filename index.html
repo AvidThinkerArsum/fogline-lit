@@ -291,62 +291,83 @@
  </div>
 </section>
 
-<!-- 5 → 6: the drawing fills with colour and is carried across the workshop to the little theatre -->
-<section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
+<!-- 5 → 6: the finished drawing lifts off the easel and is carried across the workshop to the little theatre.
+     The workbench itself slides away (bench.js) and the live stage slides in (curtain.js); these two pictures are
+     never shown, they only give the drawing where it starts and where it lands. The flying drawing is a copy of
+     the live one, in the colours the visitor picked (bench.js fills it in). -->
+<section class="pass pass-chain" id="benchExit" style="--len:2.6" aria-hidden="true">
   <div class="pass-pin">
     <div class="pl" data-img="art/workbench.webp" data-small="art/workbench-1024.webp" data-ay=".55"
-         data-k="0 1 0 0, .05 1 0 1, .3 1 0 1 0 0, .78 1 0 1 -1 0, .8 1 0 0 -1 0"></div>
+         data-k="0 1 0 0, .3 1 0 0 0 0, .78 1 0 0 -1 0, .8 1 0 0 -1 0"></div>
     <div class="pl" data-img="art/curtain.webp" data-small="art/curtain-1024.webp" data-ax=".75"
-         data-k=".3 1 0 0 1.1 0, .33 1 0 1 1 0, .78 1 0 1 0 0, .97 1 0 1 0 0, 1 1 0 0 0 0"></div>
-    <div class="pfly" data-a="0 835 542 414" data-b="1 910 479 421" data-k=".04 A 0 A A 0, .08 A 1 A A 0, .3 .9 1 8 -6 -5, .55 .95 1 12 -8 3, .74 B 1 B B 0, .8 B 0 B B 0">
-      <i class="pfly-sketch" style="--from:-1"></i><i class="pfly-paint"></i>
+         data-k=".3 1 0 0 1.1 0, .33 1 0 0 1 0, .78 1 0 0 0 0, 1 1 0 0 0 0"></div>
+    <div class="pfly pfly-drawing" data-a="0 835 542 414" data-b="1 910 479 421" data-k=".04 A 0 A A 0, .07 A 1 A A 0, .3 .92 1 6 -8 -4, .56 .96 1 10 -9 3, .78 B 1 B B 0, .85 B 0 B B 0">
+      <i class="pfly-sketch" style="--from:-1"></i>
     </div>
   </div>
 </section>
 
 
-<!-- SCENE 6: the stage. Pull the tassel, then light five lanterns to put a page on stage. -->
+<!-- SCENE 6: the stage. The curtain opens on the offer itself: your web address goes out in an envelope,
+     72 hours pass in the workshop (the lanterns are the clock), and your new first screen comes back, free.
+     The scroll runs it, like the workbench; the tassel opens the curtain (curtain.js). -->
 <section class="curtain-scene film-next" id="curtain" aria-labelledby="curtain-title">
+ <div class="cur-pin">
   <div class="curtain-copy arrive">
-    <p class="eyebrow">The preview</p>
+    <p class="eyebrow">The stage</p>
     <h2 class="display" id="curtain-title">See your page <em>before you pay.</em></h2>
-    <p class="curtain-how">Send us your web address. In 72 hours we'll send back your new first screen, free. You pay the balance only once you've seen the page live and said yes.</p>
-    <p class="curtain-how curtain-pull mono" id="curHow">Pull the gold tassel, then light the five lanterns.</p>
-    <ol class="curtain-list" id="curList">
-      <li>A headline that says who you are</li>
-      <li>Your own photos, not stock</li>
-      <li>Prices, out in the open</li>
-      <li>Proof from real customers</li>
-      <li>One clear button</li>
+    <p class="curtain-how">Send us your web address. 72 hours later your new first screen comes back, free. You pay only once you’ve seen it and said yes.</p>
+    <ol class="cur-steps" id="curSteps">
+      <li><button type="button" data-n="1"><b>You send your address.</b><span>That’s all we need to start.</span></button></li>
+      <li><button type="button" data-n="2"><b>We build your first screen.</b><span>72 hours, here in the workshop.</span></button></li>
+      <li><button type="button" data-n="3"><b>You see it first.</b><span>Then you decide. No card, no catch.</span></button></li>
     </ol>
-    <p class="curtain-founding">Our first five clients get a year of Care, free. In return, we tell your story with real numbers. <span class="mono">5 of 5 open</span></p>
-    <a class="btn curtain-free" href="#start" data-preset="free">Get my free first screen <span aria-hidden="true">→</span></a>
-    <p class="curtain-done" id="curDone" hidden>That’s a page that makes them stick. <a href="#start">Your opening night →</a></p>
+    <div class="cur-offer" id="curOffer">
+      <label class="cur-field"><span class="mono">Your web address</span><input id="curSite" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourbusiness.com"></label>
+      <a class="btn curtain-free" href="#start" data-preset="free">Get my free first screen <span aria-hidden="true">→</span></a>
+      <p class="curtain-founding">Our first five clients get a year of Care, free. In return, we tell your story with real numbers. <span class="mono">5 of 5 open</span></p>
+    </div>
   </div>
   <div class="stage curtain-stage" id="curStage">
     <div class="stage-box" id="curBox">
       <img class="stage-img" src="art/curtain.webp" srcset="art/curtain-1024.webp 1024w, art/curtain.webp 1536w" sizes="(max-width: 760px) 175vw, 100vw" width="1536" height="1024" loading="lazy" alt="A little green theatre in a dark corner of the workshop, with a velvet curtain, a gold tassel on a cord, and five brass lanterns along its base. The owl stands beside it holding its own lantern.">
-      <div class="mini" id="mini" aria-hidden="true">
-        <div class="mini-nav"><b id="miniName1">Your business</b><i></i><i></i><i></i></div>
-        <div class="mini-part mini-head" data-part="0"><h4 id="miniName2">Your business</h4><p>The one people remember on the drive home.</p></div>
-        <div class="mini-part mini-photo" data-part="1"><img src="art/street-lit-shop.webp" alt="" loading="lazy"></div>
-        <div class="mini-part mini-prices" data-part="2"><span><small>Small</small>$12</span><span><small>Regular</small>$18</span><span><small>Big</small>$26</span></div>
-        <div class="mini-part mini-proof" data-part="3"><em>★★★★★</em> “We came back the next week.”</div>
-        <div class="mini-part mini-cta" data-part="4"><span>Book a visit →</span></div>
+      <div class="cur-lamp" aria-hidden="true"></div>
+      <div class="cur-set" id="curSet" aria-hidden="true">
+        <div class="set-sky"><i class="set-stars"></i><i class="set-sun"></i><i class="set-moon"></i></div>
+        <p class="set-clock mono"><b id="curHours">0</b> hours</p>
+        <div class="letter" id="curLetter">
+          <div class="letter-back"></div>
+          <div class="letter-page">
+            <p class="pg-bar"><i></i><i></i><i></i><span id="curUrl">yourbusiness.com</span></p>
+            <div class="pg-shot"></div>
+          </div>
+          <div class="letter-front">
+            <p class="letter-to" id="curTo">yourbusiness.com</p>
+            <p class="letter-sub mono">to the Fogline workshop</p>
+            <i class="letter-stamp"></i>
+            <b class="letter-mark mark-out mono">Sent</b>
+            <b class="letter-mark mark-back mono">Free</b>
+          </div>
+          <div class="letter-flap"></div>
+        </div>
+        <p class="set-tags"><span>Love it: we build the rest.</span><span>Not for you: you owe nothing.</span></p>
       </div>
       <div class="drape drape-l" aria-hidden="true"><img src="art/curtain.webp" alt=""></div>
       <div class="drape drape-r" aria-hidden="true"><img src="art/curtain.webp" alt=""></div>
       <div class="lanterns" aria-hidden="true"><span class="lantern-glow" style="--i:0"></span><span class="lantern-glow" style="--i:1"></span><span class="lantern-glow" style="--i:2"></span><span class="lantern-glow" style="--i:3"></span><span class="lantern-glow" style="--i:4"></span></div>
+      <div class="cur-owl-light" aria-hidden="true"></div>
     </div>
     <div class="bubble" id="curBubble" role="status" aria-live="polite" hidden><p></p></div>
   </div>
+  <p class="cur-hint mono" aria-hidden="true">Scroll, or pull the gold tassel.</p>
+ </div>
 </section>
 
-<!-- 6 → 7: the curtain falls, and when it slides away the camera is at the box-office window -->
-<section class="pass pass-chain" style="--len:2.4" aria-hidden="true">
+<!-- 6 → 7: the curtain falls over the live stage (curtain.js holds it still), and when it slides away the camera is at the box-office window -->
+<section class="pass pass-chain" id="curExit" style="--len:2.4" aria-hidden="true">
   <div class="pass-pin">
     <div class="pl" data-img="art/curtain.webp" data-small="art/curtain-1024.webp" data-ax=".75"
-         data-k="0 1 0 0, .05 1 0 1, .5 1 0 1, .52 1 0 0"></div>
+         data-k="0 1 0 0, .5 1 0 0, .52 1 0 0"></div>
     <div class="pl" data-img="art/ticket-machine.webp" data-small="art/ticket-machine-1024.webp" data-ax=".62"
          data-k=".44 1 0 0, .46 1 0 1, .97 1 0 1, 1 1 0 0"></div>
     <div class="pvelvet" data-k=".06 1 1 0 -100, .34 1 1 0 0, .6 1 1 0 0, .9 1 1 -100 0"></div>
