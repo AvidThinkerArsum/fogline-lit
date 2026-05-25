@@ -1499,3 +1499,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .curtain-free { margin-top: .9rem; }
 .curtain-founding { margin: .9rem 0 0; color: #d6c9b8; font-size: .9rem; line-height: 1.5; }
 .curtain-founding .mono { display: inline-block; margin-left: .3rem; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cedar-soft); }
+
+/* the velvet: two drapes cut from the picture. Closed, they breathe a little; pulled, they gather to the sides */
+.drape { top: 24.6%; height: 43.8%; overflow: hidden; z-index: 2; transition: transform 1.3s cubic-bezier(.6, 0, .2, 1), filter 1.3s; }
+.drape img { filter: saturate(.82) hue-rotate(-10deg) brightness(.94); position: absolute; top: calc(-252 / 448 * 100%); height: calc(1024 / 448 * 100%); width: auto; max-width: none; }
+.drape-l { left: 45.57%; width: 13.71%; transform-origin: 0 50%; }
+.drape-l img { left: calc(-700 / 210.5 * 100%); }
+.drape-r { left: 59.28%; width: 13.71%; transform-origin: 100% 50%; }
+.drape-r img { left: calc(-910.5 / 210.5 * 100%); }
+.curtain-scene:not(.open):not(.peek) .drape { animation: drape-breathe 7s ease-in-out infinite; }
+.curtain-scene:not(.open):not(.peek) .drape-r { animation-delay: -3.5s; }
+@keyframes drape-breathe { 50% { transform: scaleX(.985); } }
+.curtain-scene.open .drape { transform: scaleX(.12); filter: brightness(.8); }
+.curtain-scene.peek:not(.open) .drape { transform: scaleX(.9); }
