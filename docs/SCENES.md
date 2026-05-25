@@ -64,16 +64,14 @@ Scrolling runs the five steps (the panel shows which, and a tally keeps your tim
 - **Brushes**: Points back at the paint pots that work.
 - **Ruler**: Measured twice: under two seconds to load on a phone.
 
-## Scene 5 · The curtain
+## Scene 6 · The stage
 
-- **Tassel**: drag it down, or tap it, and the velvet parts. The two drapes are cut from the same picture and gather to the sides.
-- **Lantern 1**: lights the stage's page part 1, a headline that says who you are: the visitor's name, big, and one line people repeat. Click again to put it out.
-- **Lantern 2**: lights the stage's page part 2, your own photos: the lit shop window from Main Street. Click again to put it out.
-- **Lantern 3**: lights the stage's page part 3, prices: three prices in the open. Click again to put it out.
-- **Lantern 4**: lights the stage's page part 4, proof: five stars and one real sentence. Click again to put it out.
-- **Lantern 5**: lights the stage's page part 5, one clear button: Book a visit, gently pulsing. Click again to put it out.
-- **The Keeper**: counts the lanterns still dark.
-- **All five lit**: a bell, and a link to the contact form.
+The scroll runs the show, in three steps; the numbered steps on the left jump to each.
+- **Tassel**: drag it down, or tap it, and the velvet parts: step 1. The two drapes are cut from the same picture and gather to the sides. Closed, they breathe a little.
+- **The envelope**: step 1, your web address is written on it as you type it in the field on the left. Step 2, it's stamped SENT and goes out stage left. Step 3, it comes back from the right stamped FREE, opens, and your new first screen comes out with your address in its bar.
+- **The painted sky**: while the 72 hours run, it turns from dusk to night to day three times, with the moon and the sun crossing it.
+- **The lanterns**: the clock. One lights for every 14 hours or so; all five lit, and it's ready.
+- **The Keeper**: says something different at each step.
 
 ## Scene 6 · The ticket machine
 
