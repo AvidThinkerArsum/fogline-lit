@@ -17,6 +17,12 @@
 - With reduced motion, the bench shows the finished page at once: no pinning, steam, beam or flicker, and the tools stay where they lie.
 - The moving tools are drawn on a canvas hidden from screen readers; the buttons over them are unchanged.
 
+## The stage
+- The envelope, the sky and the lanterns are hidden from screen readers; the same story is told in words by the three numbered steps, which are buttons that take you to each step.
+- The address field has a visible label, and what's typed there is carried into the form, so nobody types it twice.
+- The tassel opens with Enter or Space as well as a pull.
+- With reduced motion there is no pinning and no journey: the curtain is open, all five lanterns are lit and the first screen is up.
+
 ## The last three scenes
 
 - Every logbook tab is a button whose label is the whole question, so a screen reader hears the question, not "AI?".
