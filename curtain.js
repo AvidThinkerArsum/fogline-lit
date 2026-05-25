@@ -234,10 +234,12 @@
   }, { passive: true });
 
   // on a phone the address and the button come after the stage, not squeezed into the screen with it
+  // (after the whole section, so the pinned stage never sits on top of it)
   const place = () => {
     const n = narrow() && !still();
-    if (n && offer.parentElement !== section) section.append(offer);
+    if (n && offer.parentElement === copy) section.after(offer);
     if (!n && offer.parentElement !== copy) copy.append(offer);
+    offer.classList.toggle('cur-after', offer.parentElement !== copy);
   };
   addEventListener('resize', place);
   place();
