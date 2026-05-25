@@ -68,6 +68,47 @@
     clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, ms);
   };
 
+  /* ---------- the parts you can touch ---------- */
+  const hit = (label, b, cls = '') => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'cur-hit ' + cls; el.style.cssText = pct(...b); el.setAttribute('aria-label', label);
+    boxEl.append(el); return el;
+  };
+  // the tassel: drag it down (or tap it) and the curtain opens
+  const tassel = hit('Pull the tassel to open the curtain', [1128, 262, 80, 380], 'tassel');
+  const openUp = () => {
+    if (flags.open) return;
+    pulled = true; render(still() ? 1 : progress());
+    goStep(1);
+  };
+  let startY = null, moved = false;
+  tassel.addEventListener('pointerdown', (e) => { startY = e.clientY; moved = false; try { tassel.setPointerCapture(e.pointerId); } catch (err) {} });
+  tassel.addEventListener('pointermove', (e) => {
+    if (startY === null || flags.open) return;
+    const dy = e.clientY - startY;
+    if (dy > 6) { moved = true; section.classList.add('peek'); }
+    if (dy > 40) { section.classList.remove('peek'); openUp(); }
+  });
+  tassel.addEventListener('pointerup', (e) => { if (!flags.open && (!moved || e.clientY - startY > 10)) openUp(); startY = null; section.classList.remove('peek'); });
+  tassel.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openUp(); } });
+
+  hit('The envelope', [770, 330, 280, 300]).addEventListener('click', (e) => {
+    sound.play('page', { x: e.clientX, gain: .7 });
+    if (!flags.open) return note('Behind the curtain. Give the tassel a pull.', 910, 480);
+    note(!flags.sent ? 'Your web address goes on this. Type it on the left and watch it written here. That’s your whole part.'
+      : !flags.back ? 'Out of the door and onto our bench. Nothing for you to do for 72 hours.'
+      : 'Your new first screen. Look at it as long as you like. Love it, and we build the rest. If not, you owe nothing.', 910, 480);
+  });
+  hit('The lanterns', [700, 736, 420, 150]).addEventListener('click', (e) => {
+    sound.play('chime', { x: e.clientX, gain: .35 });
+    note('The lanterns are our clock: one lights for every fourteen-odd hours we work. All five lit, and your first screen is ready.', 910, 790);
+  });
+  hit('The Keeper', [1205, 495, 245, 420]).addEventListener('click', (e) => {
+    sound.play('hoot', { x: e.clientX });
+    note(!flags.open ? 'The cord, on the right. Give it a pull.' : !flags.sent ? 'Just the address. No logins, no forms, no call needed yet.'
+      : !flags.back ? 'Three nights in the workshop. I keep my lantern lit.' : 'Seen it first, and paid nothing. That’s how it should work.', 1290, 600);
+  });
+
   /* ---------- the scroll runs the show ----------
      Progress through the tall section, 0 → 1. The steps start at STEPS; inside step 2 the hours run with the scroll. */
   const STEPS = [.08, .28, .66];
