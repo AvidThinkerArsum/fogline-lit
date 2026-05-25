@@ -1528,3 +1528,15 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .cur-owl-light { left: 77.08%; top: 67.58%; width: 10.42%; height: 15.63%; pointer-events: none; mix-blend-mode: screen; z-index: 3; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 214, 140, .6), rgba(255, 170, 70, .2) 50%, transparent); animation: owl-flicker 2.3s steps(1, end) infinite; }
 @keyframes owl-flicker { 0% { opacity: .9; } 18% { opacity: .7; } 31% { opacity: 1; } 47% { opacity: .78; } 63% { opacity: .95; } 80% { opacity: .82; } }
+
+/* the parts you can touch */
+.cur-hit { position: absolute; z-index: 4; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 12px; touch-action: none; }
+.cur-hit:focus-visible { outline: 2px solid var(--cedar); outline-offset: 3px; }
+.cur-hit.tassel { cursor: grab; }
+.cur-hit.tassel::after { content: "Pull"; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); font: 400 .62rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: #e8c48a; animation: hint-bob 1.6s ease-in-out infinite; }
+.curtain-scene.open .cur-hit.tassel::after { display: none; }
+@keyframes hint-bob { 50% { transform: translate(-50%, 5px); } }
+.cur-hint { position: absolute; z-index: 3; left: 50%; bottom: 1.6rem; transform: translateX(-50%); margin: 0; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(233, 220, 200, .7); transition: opacity .5s; pointer-events: none; }
+.curtain-scene.open .cur-hint { opacity: 0; }
