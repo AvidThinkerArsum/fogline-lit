@@ -29,6 +29,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Clicking a tool after its step plays its movement again; clicking before jumps to the step.
 - [ ] Scrolling away mid-movement leaves every tool back in its place.
 - [ ] The round window taps softly on glass; no foghorn.
+- [ ] Scrolling back up from the stage puts the drawing back on the easel, in whatever colour was picked.
 - [ ] On a wide screen the step panel sits under the top bar and doesn't cover the owl.
 
 ## Scene 6 · The stage
