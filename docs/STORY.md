@@ -41,7 +41,7 @@ The stage then has one job: show that you see your own page first, free.
 
 ## Between scenes: live, never a still
 
-Every move from one scene to the next uses the live scenes themselves. A still picture of a scene is never shown in between: the visitor noticed every time it swapped in, and it felt like a slideshow. The cabinet leaves by sliding away while the card lifts out of it; the workbench comes in the same way, already running. The hidden pictures in the chain sections only tell the flying card where to start and land.
+Every move from one scene to the next uses the live scenes themselves. A still picture of a scene is never shown in between: the visitor noticed every time it swapped in, and it felt like a slideshow. The cabinet leaves by sliding away while the card lifts out of it; the workbench comes in the same way, already running. The workbench leaves the same way, the finished drawing lifting off its easel, and the stage slides in beside it. The velvet to the box office falls over the live stage. The hidden pictures in the chain sections only tell the flying card where to start and land.
 
 ## Sound under the scenes
 
