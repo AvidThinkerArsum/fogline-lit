@@ -14,6 +14,7 @@ Words used across the code and docs.
 - **Patch**: what's drawn over the spot a cut-out leaves, cloned from just beside it.
 - **Hold**: a scene's pinned screen fixed in place while a pass moves it (`.held`), so it can slide in or out live.
 - **The set**: the painted backdrop inside the theatre's opening, behind the velvet (`.cur-set`): sky, sun, moon, hills, and the envelope.
+- **The envelope**: what carries the visitor's address out and their first screen back (`.letter`).
 - **Landing**: the one-page plan.
 - **Flagship**: the bigger plan with more sections and a custom illustration.
 - **Care**: the monthly plan that keeps a page up to date.
