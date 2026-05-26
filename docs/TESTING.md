@@ -37,6 +37,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The drawing lands on the stage and the velvet parts a little to let it in.
 - [ ] Scrolling opens the curtain; so does pulling or tapping the tassel.
 - [ ] Typing an address writes it on the envelope (without https:// or www.) and fills the form's website field.
+- [ ] Enter in the address field moves the show on to the envelope going out.
 - [ ] Step 2: the envelope is stamped SENT and leaves stage left; the hours count to 72; the sky turns; the lanterns light one by one.
 - [ ] Step 3: the envelope comes back from the right stamped FREE, opens, and the first screen shows the address in its bar.
 - [ ] Scrolling back up runs it all backwards.
