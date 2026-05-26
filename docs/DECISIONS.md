@@ -116,4 +116,4 @@ The stage used to build a made-up page with prices and reviews. It now shows the
 "72 hours" is easy to read past. On the stage you scroll through them: the hours count, the painted sky turns three times, and the five lanterns the theatre already had light one by one. The picture didn't change; its lanterns got a job.
 
 ## What you type is never lost
-The web address typed on the stage is written on the envelope, kept for the visit, and put in the form's website field. The button below it goes to the form with "Free first screen" already picked. Nobody types the same thing twice.
+The web address typed on the stage is written on the envelope, remembered on this device, and put in the form's website field. The button below it goes to the form with "Free first screen" already picked. Nobody types the same thing twice.
