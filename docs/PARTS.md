@@ -61,7 +61,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Blue paint**: 744, 760, 66 × 76
 - **Green paint**: 814, 760, 66 × 76
 
-The moving tools are cut along outlines kept in `bench.js` (`TOOL`), in the same picture pixels: the cup with a hole for its handle, the pencil, the bulb (glass and base), each paint jar, the tray, and each scissor blade turning on the pivot at 1184, 812.
+The moving tools are cut along outlines kept in `bench.js` (`TOOL`), in the same picture pixels: the cup with a hole for its handle, the pencil, the bulb (glass and base), each paint jar, the tray, and each scissor blade turning on the pivot at 1184, 812. The paper on the easel (for the blank sheet and the flying drawing) runs from 651–1028 across the top at 365 to 630–1046 at the bottom, behind the wooden rest from 708.
 - **Bulb**: 922, 766, 122 × 86
 - **Scissors**: 1058, 766, 400 × 96
 
