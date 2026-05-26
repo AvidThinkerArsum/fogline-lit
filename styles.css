@@ -1654,3 +1654,4 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .film-still .cur-pin { position: relative; }
 .film-still .drape, .film-still .lantern-glow.on, .film-still .cur-lamp, .film-still .cur-owl-light, .film-still .set-stars { animation: none; }
 .film-still .letter, .film-still .letter > div, .film-still .letter-mark { transition: none; animation: none; }
+.film-still .cur-hint { display: none; } /* nothing to scroll through with reduced motion */
