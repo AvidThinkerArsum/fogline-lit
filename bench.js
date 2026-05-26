@@ -505,7 +505,7 @@
   exitEl?.addEventListener('pass', (e) => {
     const p = e.detail;
     if (p > 0 && !copied) { copyDrawing(); copied = true; }
-    if (p <= 0) copied = false;
+    if (p <= 0 || p >= 1) { copied = false; fly?.querySelector('.pfly-copy')?.remove(); fly?.classList.remove('has-copy'); } // made again next time, in whatever colours it has then
     const on = p > 0 && p < 1 && inside(exitEl);
     section.classList.toggle('lifted', on && p > .06);
     if (on) hold('out', Math.min(0, slideX(p) - 1)); // one screen left of the stage coming in, so they slide as one strip
