@@ -63,6 +63,7 @@ Scrolling runs the five steps (the panel shows which, and a tally keeps your tim
 - **Set square**: A note about the grid under every page.
 - **Brushes**: Points back at the paint pots that work.
 - **Ruler**: Measured twice: under two seconds to load on a phone.
+- **Leaving**: the finished drawing lifts off the easel and is carried to the stage; a blank sheet stays, ready for the next one.
 
 ## Scene 6 · The stage
 
