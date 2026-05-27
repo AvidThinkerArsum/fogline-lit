@@ -66,3 +66,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 ## Scene 5 · The curtain
 
 - **Tassel**: 1128, 262, 80 × 380
+- **Lantern 1**: 701, 736, 82 × 150
