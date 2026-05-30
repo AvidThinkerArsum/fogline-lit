@@ -68,3 +68,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Tassel**: 1128, 262, 80 × 380
 - **Lantern 1**: 701, 736, 82 × 150
 - **Lantern 2**: 785, 736, 82 × 150
+- **Lantern 3**: 868, 736, 82 × 150
