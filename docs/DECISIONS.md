@@ -9,3 +9,7 @@ Every scene tells one thing a visitor should remember about Fogline, and nothing
 ## Pictures, not 3D
 
 Each scene is one painted picture with clickable parts on top. A WebGL scene was tried for the hero and dropped: heavier, slower on phones, and harder to make feel cozy.
+
+## Blue hour
+
+The whole site is set at blue hour and ends at night. One time of day keeps nine pictures looking like one place.
