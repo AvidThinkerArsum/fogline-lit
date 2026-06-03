@@ -693,6 +693,42 @@ a { color: inherit; }
   .sc-hit::after { display: none; }
 }
 
+/* ---------- Passes: the camera moving between chapters (pass.js) ---------- */
+.pass { position: relative; z-index: 3; height: calc(var(--len, 4) * 100svh); pointer-events: none; background: #0b1218; }
+.pass-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.pl, .pf, .pbeam, .pt, .pcard { position: absolute; visibility: hidden; opacity: 0; will-change: transform, opacity; }
+.pl img { width: 100%; height: 100%; display: block; filter: saturate(.82) hue-rotate(-10deg) brightness(.94); }
+/* the white-gold of the bulb, filling the screen for a breath */
+.pf { inset: -10%; background: radial-gradient(circle at 50% 50%, #fff6e0 0%, #ffd690 30%, #e9a24f 58%, #3a2414 100%); }
+/* the beam crossing black fog: the words ride along it */
+.pbeam { inset: 0; background:
+  radial-gradient(ellipse 90% 28% at 50% 50%, rgba(255, 214, 150, .26), rgba(255, 214, 150, 0) 70%),
+  linear-gradient(97deg, rgba(255, 220, 160, 0) 8%, rgba(255, 220, 160, .14) 42%, rgba(255, 220, 160, .05) 70%, rgba(255, 220, 160, 0) 92%),
+  radial-gradient(ellipse at 50% 120%, #16232c, #070c10 70%); }
+.pt { inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 1.5rem; color: var(--fog); }
+.pt-big { font-family: var(--serif, Georgia, serif); font-size: clamp(2.1rem, 5.4vw, 4.6rem); line-height: 1.06; letter-spacing: -.01em; max-width: 17ch; margin: 0; text-shadow: 0 0 40px rgba(255, 214, 150, .25); }
+.pt-big em, .pt-three em { color: var(--cedar-soft); }
+.pt-small { color: var(--mist); font-size: clamp(1rem, 1.6vw, 1.25rem); max-width: 36ch; margin: 1.2rem 0 0; }
+.pt-src { color: rgba(233, 235, 230, .4); font-size: .7rem; letter-spacing: .08em; margin: 2.2rem 0 0; }
+.pt-three { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; font-family: var(--serif, Georgia, serif); font-size: clamp(1.7rem, 4.2vw, 3.4rem); line-height: 1.1; }
+.pt-three .mono { font-family: var(--mono, monospace); font-size: .32em; color: var(--cedar-soft); vertical-align: middle; margin-right: .5em; letter-spacing: .1em; }
+/* chapter cards, like the titles between reels */
+.pcard { left: max(1.5rem, (100vw - 1240px) / 2); bottom: clamp(2.5rem, 9vh, 6rem); color: var(--fog); text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+.pcard .mono { font-family: var(--mono, monospace); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--cedar-soft); margin: 0 0 .5rem; }
+.pcard-t { font-family: var(--serif, Georgia, serif); font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1; margin: 0; }
+.pcard-s { color: var(--fog); opacity: .85; margin: .8rem 0 0; max-width: 32ch; }
+/* on wide screens the hero holds still while the camera pushes in, so the dive starts from the very same frame */
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) {
+  .chap-hero > .hero { position: sticky; top: 0; }
+  .chap-hero > .pass { margin-top: -100svh; background: transparent; }
+}
+.chap-hero > .hero .hero-inner, .chap-hero > .hero .hero-foot { transition: opacity .4s; }
+/* reduced motion: each pass is a short still card with its words */
+.pass.still { height: auto; background: #0b1218; }
+.pass.still .pass-pin { position: relative; height: auto; display: grid; gap: 3rem; padding: 6rem 0; }
+.pass.still .pt, .pass.still .pcard { position: relative; inset: auto; left: auto; bottom: auto; visibility: visible; opacity: 1; transform: none; padding: 0 1.5rem; }
+.pass.still .pl, .pass.still .pf, .pass.still .pbeam { display: none; }
+
 /* Marquee */
 .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 1.3rem 0; background: var(--ink); }
 .marquee-track { display: flex; gap: 2.2rem; width: max-content; animation: marquee 48s linear infinite; align-items: center; }
