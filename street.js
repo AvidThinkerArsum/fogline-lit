@@ -37,6 +37,12 @@
   const THICK = 2.2, CLEAR = .22, ARRIVE = .95;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   let weather = 'thick', timers = [];
+  // the rain sound: on from the moment the fog starts to lift, until you're through the door
+  let rainOn = false, streetP = 0, streetSeen = false;
+  const rainSync = () => {
+    const v = streetSeen && weather !== 'thick' && streetP < .9;
+    if (v !== rainOn) { rainOn = v; sound.rain?.(v ? 1 : 0); }
+  };
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const setVeil = (o) => { veil.style.opacity = o.toFixed(3); veil.style.visibility = o > 0 ? 'visible' : 'hidden'; };
   const stopLift = () => { timers.forEach(clearTimeout); timers = []; veil.classList.remove('lift'); };
@@ -44,6 +50,7 @@
     weather = 'thick'; stopLift();
     fog.density(THICK, 0);
     section.classList.remove('clearing', 'cleared');
+    rainSync();
   };
   const clearUp = (now) => {
     weather = 'clearing';
@@ -51,6 +58,7 @@
     setVeil(0); if (!now) veil.style.visibility = 'visible';
     section.classList.add('clearing');
     fog.density(CLEAR, now ? 0 : 6.5);
+    rainSync();
     if (now) { weather = 'clear'; section.classList.add('cleared'); return; }
     sound.play('whoosh', { gain: .25, delay: .4 });
     later(() => section.classList.add('cleared'), 3400);   // the headline, once the street is mostly clear
@@ -197,8 +205,17 @@
       W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drops = Array.from({ length: Math.round(W * H / 5200) }, () => {
         const near = Math.random(); // nearer drops are longer, faster and brighter
-        return { x: Math.random() * W, y: Math.random() * H, l: 10 + near * 22, v: 700 + near * 700, a: .13 + near * .3, w: .7 + near * .9 };
+        return { x: Math.random() * W, y: Math.random() * H, l: 10 + near * 22, v: 700 + near * 700, a: .13 + near * .3, w: .7 + near * .9, near, g: ground(near) };
       });
+    };
+    // where on the pavement a drop lands, in picture rows: nearer drops land nearer to us (lower down)
+    const ground = (near) => 824 + Math.pow(near, .8) * 112 + (Math.random() - .5) * 12;
+    const splashes = [];
+    const splash = (x, y, near) => {
+      if (splashes.length > 420) return;
+      const k = .55 + near * .9;
+      splashes.push({ x, y, t: 0, k, a: .38 + near * .4,
+        bits: Array.from({ length: Math.random() < .6 ? 2 : 3 }, () => ({ vx: (Math.random() - .5) * 70 * k, vy: -(40 + Math.random() * 70) * k })) });
     };
     const SLANT = .16; // the wind leans it a little
     const frame = (t) => {
@@ -206,11 +223,30 @@
       const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
       cx.clearRect(0, 0, W, H);
       cx.lineCap = 'round';
+      // the pavement on screen, following the picture (and the camera when it walks in)
+      const br = boxEl.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+      const gy = (row) => br.top - cr.top + row / IH * br.height;
       for (const d of drops) {
         d.y += d.v * dt; d.x += d.v * SLANT * dt;
-        if (d.y - d.l > H) { d.y = -Math.random() * 60; d.x = Math.random() * (W + 200) - 200; }
+        const land = gy(d.g);
+        if (d.y >= land && land < H + 20) { splash(d.x, land, d.near); d.y = -Math.random() * 60; d.x = Math.random() * (W + 200) - 200; d.g = ground(d.near); continue; }
+        if (d.y - d.l > H) { d.y = -Math.random() * 60; d.x = Math.random() * (W + 200) - 200; d.g = ground(d.near); }
         cx.strokeStyle = `rgba(206, 220, 232, ${d.a})`; cx.lineWidth = d.w;
         cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * SLANT, d.y - d.l); cx.stroke();
+      }
+      // splashes: a flat ring that spreads and fades, and two or three droplets kicked up
+      for (let i = splashes.length - 1; i >= 0; i--) {
+        const sp = splashes[i]; sp.t += dt;
+        const u = sp.t / .32;
+        if (u >= 1) { splashes.splice(i, 1); continue; }
+        const fade = sp.a * (1 - u);
+        cx.strokeStyle = `rgba(214, 226, 236, ${fade})`; cx.lineWidth = 1;
+        cx.beginPath(); cx.ellipse(sp.x, sp.y, (2.5 + u * 11) * sp.k, (.8 + u * 2.8) * sp.k, 0, 0, Math.PI * 2); cx.stroke();
+        cx.fillStyle = `rgba(222, 232, 240, ${fade * 1.3})`;
+        for (const b of sp.bits) {
+          const t = sp.t, bx = sp.x + b.vx * t, by = sp.y + b.vy * t + 420 * t * t;
+          if (by <= sp.y + 1) { cx.beginPath(); cx.arc(bx, by, .8 + sp.k * .45, 0, Math.PI * 2); cx.fill(); }
+        }
       }
       requestAnimationFrame(frame);
     };
@@ -284,10 +320,8 @@
   if (reduced) setStep(5);
   else setStep(0);
   // light rain under the street while it's on screen and you're still outside
-  let rainOn = false;
-  const setRain = (v) => { if (v !== rainOn) { rainOn = v; sound.rain?.(v ? 1 : 0); } };
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting) setRain(false); }).observe(section);
-  section.addEventListener('pass', (e) => { setRain(e.detail > 0 && e.detail < .9); });
+  new IntersectionObserver(([e]) => { streetSeen = e.isIntersecting; rainSync(); }).observe(section);
+  section.addEventListener('pass', (e) => { streetP = e.detail; rainSync(); });
   section.addEventListener('pass', (e) => {
     const p = e.detail;
     setStep(STEPS.filter((t) => p >= t).length);
