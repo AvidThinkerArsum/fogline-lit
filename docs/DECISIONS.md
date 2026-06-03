@@ -17,3 +17,7 @@ The whole site is set at blue hour and ends at night. One time of day keeps nine
 ## The Keeper
 
 A small owl appears in every scene. It gives notes instead of tooltips, which keeps the voice friendly.
+
+## No build step
+
+Plain HTML, CSS and JavaScript, served by GitHub Pages. Anyone can open a file and change it.
