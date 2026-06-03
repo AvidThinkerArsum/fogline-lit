@@ -5,3 +5,7 @@ Why Fogline Lit is built the way it is. Newest decisions at the bottom.
 ## One story per scene
 
 Every scene tells one thing a visitor should remember about Fogline, and nothing else.
+
+## Pictures, not 3D
+
+Each scene is one painted picture with clickable parts on top. A WebGL scene was tried for the hero and dropped: heavier, slower on phones, and harder to make feel cozy.
