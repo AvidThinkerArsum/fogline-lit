@@ -13,3 +13,7 @@ Each scene is one painted picture with clickable parts on top. A WebGL scene was
 ## Blue hour
 
 The whole site is set at blue hour and ends at night. One time of day keeps nine pictures looking like one place.
+
+## The Keeper
+
+A small owl appears in every scene. It gives notes instead of tooltips, which keeps the voice friendly.
