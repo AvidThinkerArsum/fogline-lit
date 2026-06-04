@@ -1459,3 +1459,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .bench.drafted .bench-fx .ink > :nth-child(7) { transition-delay: 0.96s; }
 .bench.drafted .bench-fx .ink > :nth-child(8) { transition-delay: 1.12s; }
 .bench.drafted .bench-fx .ink > :nth-child(9) { transition-delay: 1.28s; }
+/* step 3: the colour goes on in one sweep of the brush, left to right */
+.bench-fx .paint { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease); }
+.bench.painted .bench-fx .paint { clip-path: inset(0 0 0 0); }
