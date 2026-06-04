@@ -29,3 +29,7 @@ Overlays are positioned in the picture's own pixels (1536 × 1024) and converted
 ## Cover, then nudge
 
 Each picture covers its stage; `--ax` and `--ay` choose which part stays in view when the screen is narrower than the picture.
+
+## The visitor's name travels
+
+The business name typed in the hero is reused by later scenes: the sign, the cabinet card, the ticket stamp, the goodnight.
