@@ -37,3 +37,7 @@ The business name typed in the hero is reused by later scenes: the sign, the cab
 ## The name stays in the browser
 
 It is kept in `localStorage` and never sent anywhere until the visitor sends the form.
+
+## Sound off by default
+
+Sound starts only when the visitor turns it on, and every sound is made in the browser, so there are no audio files.
