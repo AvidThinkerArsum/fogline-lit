@@ -201,7 +201,15 @@
     const r = section.getBoundingClientRect(), run = section.offsetHeight - innerHeight;
     return run < 10 ? 1 : clamp(-r.top / run);
   };
+  // the music box plays while you're at the bench (including while it slides in), and stops when you leave
+  let shopOn = false;
+  const music = () => {
+    const r = section.getBoundingClientRect();
+    const v = (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) || section.querySelector('.bench-pin').classList.contains('held');
+    if (v !== shopOn) { shopOn = v; sound.workshop?.(v ? 1 : 0); }
+  };
   const update = () => {
+    music();
     if (reduced) { setStep(5, true); return; }
     const p = progress();
     const n = STEPS.filter((t) => p >= t).length;
