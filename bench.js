@@ -80,6 +80,17 @@
   // scale for things drawn on the picture (1 = the picture at its own size)
   new ResizeObserver(() => boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4))).observe(boxEl);
 
+  /* ---------- the workshop is alive: the lamp breathes, steam curls off the tea, dust turns in the light,
+     and the lighthouse beam passes the round window now and then ---------- */
+  const amb = (cls, box) => {
+    const el = document.createElement('div');
+    el.className = cls; el.setAttribute('aria-hidden', 'true');
+    if (box) el.style.cssText = pct(...box);
+    boxEl.querySelector('img').after(el);
+    return el;
+  };
+  amb('ba-lamp', [520, 60, 630, 700]);
+
   /* ---------- step 4: the bulb on the bench glows when the shop's lights are on ---------- */
   const bulb = document.createElement('div');
   bulb.className = 'bench-bulb'; bulb.setAttribute('aria-hidden', 'true'); bulb.style.cssText = pct(838, 690, 240, 230);
