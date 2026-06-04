@@ -33,3 +33,7 @@ Each picture covers its stage; `--ax` and `--ay` choose which part stays in view
 ## The visitor's name travels
 
 The business name typed in the hero is reused by later scenes: the sign, the cabinet card, the ticket stamp, the goodnight.
+
+## The name stays in the browser
+
+It is kept in `localStorage` and never sent anywhere until the visitor sends the form.
