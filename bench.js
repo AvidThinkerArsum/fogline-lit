@@ -1,8 +1,9 @@
-/* Scene 4: the workbench.
-   Five tools, five steps of how we build. Each one does something to the pencil drawing of a shop:
-   the tea (we listen), the pencil writes the visitor's name on the sign (we draft), the paint pots
-   colour it in, as often as you like (we refine), the bulb lights the windows (we launch), and the
-   scissors keep the little window sign up to date (we keep it sharp). */
+/* Scene 5: the workbench. "You give us 30 minutes. We do the rest."
+   It slides in live under the card from the cabinet, then holds still while scrolling runs five steps,
+   one tool each: the tea is yours (the call, and its notes appear beside the cup); the pencil, paint,
+   bulb and scissors are ours, and each leaves something you can see on the drawing. A tally keeps
+   your time at 30 minutes while ours grows. Any tool can be clicked; the bulb switches the lights
+   whenever you like. The room keeps moving (lamp, steam, dust, the lighthouse beam) and a music box plays. */
 (() => {
   const section = document.getElementById('bench');
   if (!section) return;
