@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218b">
+<link rel="stylesheet" href="styles.css?v=20261218c">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -39,6 +39,7 @@
 <main id="main">
 
 <!-- HERO: the lighthouse. One picture, with light, fog, sound and the Keeper layered on in code. -->
+<div class="chap chap-hero">
 <section class="hero" id="top">
   <div class="scene" id="scene">
     <div class="scene-box">
@@ -100,6 +101,35 @@
   </div>
   <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><p></p></div>
 </section>
+  <section class="pass pass-lens" style="--len:6" aria-label="Into the lens">
+    <div class="pass-pin">
+      <div class="pl" data-img="art/lighthouse.webp" data-small="art/lighthouse-1024.webp" data-fx="1175" data-fy="270" data-ax=".9" data-ay=".15"
+           data-k="0 1 0 0, .03 1 0 0, .07 1 0 1, .27 5.5 1 1, .33 7 1 0"></div>
+      <div class="pl" data-img="art/film-lens.webp" data-fx="766" data-fy="520"
+           data-k=".22 1.8 1 0, .3 1.2 1 1, .44 4.2 1 1, .5 7 1 0"></div>
+      <div class="pf" data-k=".4 1 0, .47 1 1, .56 1 0"></div>
+      <div class="pbeam" data-k=".44 1 0, .5 1 1, .8 1 1, .86 1 0"></div>
+      <div class="pt" data-k=".5 .9 0, .56 1 1, .65 1.06 1, .69 1.5 0">
+        <p class="pt-big">People decide whether to trust you in about <em>fifty milliseconds.</em></p>
+        <p class="pt-small">Faster than they can read your name.</p>
+        <p class="pt-src mono">Lindgaard et al., Behaviour &amp; Information Technology, 2006</p>
+      </div>
+      <div class="pt" data-k=".67 .9 0, .72 1 1, .8 1.05 1, .85 1.5 0">
+        <ol class="pt-three">
+          <li><span class="mono">01</span> Your page is your first handshake.</li>
+          <li><span class="mono">02</span> Great used to be expensive.</li>
+          <li><span class="mono">03</span> <em>That math just changed.</em></li>
+        </ol>
+        <p class="pt-small">We use frontier AI to do in a day what took a studio months, and spend the time we save on taste.</p>
+      </div>
+      <div class="pl" data-img="art/film-harbour.webp" data-small="art/film-harbour-1024.webp" data-fx="1010" data-fy="470"
+           data-k=".8 1.2 0 0, .87 1 0 1, .97 2.2 1 1, 1 2.3 1 1"></div>
+      <div class="pcard" data-k=".86 1 0, .9 1 1, .98 1 1, 1 1 0">
+        <p class="mono">Chapter II</p><p class="pcard-t">The Forgotten Street</p>
+      </div>
+    </div>
+  </section>
+</div>
 
 <!-- SCENE 2: Main Street. Six shops with the same forgettable website, and yours. -->
 <section class="street" id="street" aria-labelledby="street-title">
@@ -141,29 +171,6 @@
 </section>
 
 <!-- THESIS -->
-<section class="thesis paper" id="why">
-  <div class="wrap">
-    <p class="eyebrow">Why it matters</p>
-    <h2 class="display reveal">People decide whether to trust you in about <em>fifty milliseconds.</em><sup><a href="#note-1">1</a></sup> Faster than they can read your name.</h2>
-    <div class="thesis-grid">
-      <div class="reveal">
-        <span class="num mono">01</span>
-        <h3>Your page is your first handshake.</h3>
-        <p>Before a customer calls, books or buys, they look you up. What they find decides whether you're the obvious choice or one more tab they close.</p>
-      </div>
-      <div class="reveal">
-        <span class="num mono">02</span>
-        <h3>Great used to be expensive.</h3>
-        <p>Pages that feel like an expensive brand took art directors, illustrators, copywriters and developers. Small businesses got templates.</p>
-      </div>
-      <div class="reveal">
-        <span class="num mono">03</span>
-        <h3>That math just changed.</h3>
-        <p>We use frontier AI to do in a day what used to take a studio months — and spend the time we save on the part AI can't do: taste, judgment, and knowing your customer.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- WORK -->
 <!-- SCENE 3: the cabinet. Seven live pages under glass, and one empty dome. -->
@@ -797,17 +804,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261218b"></script>
-<script src="main.js?v=20261218b"></script>
-<script src="scene.js?v=20261218b"></script>
-<script src="fog.js?v=20261218b"></script>
-<script src="street.js?v=20261218b"></script>
-<script src="cabinet.js?v=20261218b"></script>
-<script src="bench.js?v=20261218b"></script>
-<script src="curtain.js?v=20261218b"></script>
-<script src="ticket.js?v=20261218b"></script>
-<script src="logbook.js?v=20261218b"></script>
-<script src="opening.js?v=20261218b"></script>
-<script src="goodnight.js?v=20261218b"></script>
+<script src="sound.js?v=20261218c"></script>
+<script src="main.js?v=20261218c"></script>
+<script src="scene.js?v=20261218c"></script>
+<script src="fog.js?v=20261218c"></script>
+<script src="street.js?v=20261218c"></script>
+<script src="cabinet.js?v=20261218c"></script>
+<script src="bench.js?v=20261218c"></script>
+<script src="curtain.js?v=20261218c"></script>
+<script src="ticket.js?v=20261218c"></script>
+<script src="logbook.js?v=20261218c"></script>
+<script src="opening.js?v=20261218c"></script>
+<script src="goodnight.js?v=20261218c"></script>
+<script src="pass.js?v=20261218c"></script>
 </body>
 </html>
