@@ -21,3 +21,7 @@ A small owl appears in every scene. It gives notes instead of tooltips, which ke
 ## No build step
 
 Plain HTML, CSS and JavaScript, served by GitHub Pages. Anyone can open a file and change it.
+
+## Parts placed in picture pixels
+
+Overlays are positioned in the picture's own pixels (1536 × 1024) and converted to percentages, so they stay on target at every size.
