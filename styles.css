@@ -1509,3 +1509,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .bench-head { padding: 0 1.25rem; box-sizing: border-box; width: auto; }
   .bench-stage { --ax: .5; --ay: .66; } /* the drawing, the tea and the tools, not the ceiling */
 }
+@media (prefers-reduced-motion: reduce) {
+  .ba-lamp, .ba-steam i, .ba-window i, .bench.lit .bench-bulb, .bench-hit.tool.now { animation: none; }
+  .ba-steam, .ba-window { display: none; }
+}
