@@ -25,3 +25,7 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages. Anyone can open a file a
 ## Parts placed in picture pixels
 
 Overlays are positioned in the picture's own pixels (1536 × 1024) and converted to percentages, so they stay on target at every size.
+
+## Cover, then nudge
+
+Each picture covers its stage; `--ax` and `--ay` choose which part stays in view when the screen is narrower than the picture.
