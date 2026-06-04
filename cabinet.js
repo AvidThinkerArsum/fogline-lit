@@ -192,8 +192,11 @@
     pin.classList.toggle('held', on);
     section.style.zIndex = on ? 2 : ''; // above the workbench waiting underneath, below the flying card
     if (!on) { release(); return; }
-    const u = Math.min(1, Math.max(0, (p - .3) / .48));
-    pin.style.transform = u > 0 ? `translateX(${(-u * 100).toFixed(2)}vw)` : '';
+    // the same eased path the workbench comes in on (bench.js), one screen to its left, so they slide as one strip
+    const sm = (v) => v * v * (3 - 2 * v), seg = (v, t0, t1) => sm(Math.min(1, Math.max(0, (v - t0) / (t1 - t0))));
+    const benchX = p <= .33 ? 1.1 - .1 * seg(p, .3, .33) : 1 - seg(p, .33, .78);
+    const x = Math.min(0, benchX - 1);
+    pin.style.transform = x < 0 ? `translateX(${(x * 100).toFixed(2)}vw)` : '';
     pin.style.opacity = p > .78 ? Math.max(0, 1 - (p - .78) / .02).toFixed(3) : '';
   });
 
