@@ -45,3 +45,7 @@ Sound starts only when the visitor turns it on, and every sound is made in the b
 ## Notes, not modals
 
 Clicking a part shows a small speech bubble that fades on its own. Nothing blocks the page.
+
+## Every part is a button
+
+Clickable parts are real buttons with names, so the keyboard and screen readers reach them.
