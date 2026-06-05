@@ -41,3 +41,7 @@ It is kept in `localStorage` and never sent anywhere until the visitor sends the
 ## Sound off by default
 
 Sound starts only when the visitor turns it on, and every sound is made in the browser, so there are no audio files.
+
+## Notes, not modals
+
+Clicking a part shows a small speech bubble that fades on its own. Nothing blocks the page.
