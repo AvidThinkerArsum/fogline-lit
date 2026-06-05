@@ -49,3 +49,7 @@ Clicking a part shows a small speech bubble that fades on its own. Nothing block
 ## Every part is a button
 
 Clickable parts are real buttons with names, so the keyboard and screen readers reach them.
+
+## The FAQ stays as text
+
+The logbook shows six questions, but the full FAQ stays below it as plain text for anyone who skips the scene.
