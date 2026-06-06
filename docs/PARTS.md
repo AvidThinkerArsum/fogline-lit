@@ -72,3 +72,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Lantern 4**: 951, 736, 82 × 150
 - **Lantern 5**: 1033, 736, 82 × 150
 - **The Keeper**: 1205, 495, 245 × 420
+
+## Scene 6 · The ticket machine
+
+- **Dial**: 878, 484, 188 × 188
