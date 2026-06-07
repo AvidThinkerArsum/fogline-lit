@@ -14,7 +14,8 @@
 ## The workbench
 - The bulb and the paint pots report their state with `aria-pressed`.
 - The step panel's numbered steps are buttons that take you to each step; the line under them is a live region.
-- With reduced motion, the bench shows the finished page at once: no pinning, steam, beam or flicker.
+- With reduced motion, the bench shows the finished page at once: no pinning, steam, beam or flicker, and the tools stay where they lie.
+- The moving tools are drawn on a canvas hidden from screen readers; the buttons over them are unchanged.
 
 ## The last three scenes
 
