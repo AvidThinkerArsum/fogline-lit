@@ -323,7 +323,7 @@
         mx.beginPath(); mx.ellipse(to[0], to[1], 4 + 9 * v, 2.5 + 4 * v, 0, 0, 6.283); mx.fill(); mx.globalAlpha = 1;
       }
     }
-  }, (x) => [.8, 1.02, 1.24].forEach((d) => sound.play('drip', { x, delay: d }))];
+  }, (x) => { sound.play('clink', { x, delay: .1, gain: .3 }); [.8, 1.02, 1.24].forEach((d) => sound.play('drip', { x, delay: d })); }];
 
   /* ---------- the five steps, one per stretch of scroll ----------
      Each step is a state, so scrolling back up takes the drawing back too. */
