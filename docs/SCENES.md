@@ -54,9 +54,9 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 Scrolling runs the five steps (the panel shows which, and a tally keeps your time at 30 minutes while ours grows). Clicking a tool jumps to its step.
 - **Tea**: Step 1, yours: the 30-minute call. The cup is picked up for a sip and set back down; notes from the call appear on a card beside it.
 - **Pencil**: Step 2, we write it: the pencil lifts off the bench, goes up to the drawing and writes the visitor's name on the sign, then comes back.
-- **Rust, blue, green paint**: Step 3, we design it: the colour sweeps on; any pot changes it, as often as you like.
-- **Bulb**: Step 4, we launch it: lights the shop windows. Click it any time to switch the lights on and off.
-- **Scissors**: Step 5, we keep it sharp: each snip swaps the sign hanging in the window.
+- **Rust, blue, green paint**: Step 3, we design it: the jar rocks in its tray, three drops fly onto the awning and the colour sweeps on; any pot changes it, as often as you like.
+- **Bulb**: Step 4, we launch it: the bulb rocks and the shop windows light. Click it any time to switch the lights on and off.
+- **Scissors**: Step 5, we keep it sharp: the scissors snip twice and the sign hanging in the window swaps.
 - **Lamp**: Turns the bench lamp off and on (the music box plays softer in the dark).
 - **The Keeper**: Sits on the thread spool: every page is stitched by hand.
 - **Round window**: The lighthouse from the top of the page; its beam passes now and then. Clicking knocks softly on the glass.
