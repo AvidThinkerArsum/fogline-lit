@@ -53,3 +53,7 @@ Clickable parts are real buttons with names, so the keyboard and screen readers 
 ## The FAQ stays as text
 
 The logbook shows six questions, but the full FAQ stays below it as plain text for anyone who skips the scene.
+
+## Prices in the open
+
+The ticket machine prints the real itemized price. Hiding prices behind a call was the first thing visitors said they disliked.
