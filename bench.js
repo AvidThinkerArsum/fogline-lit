@@ -157,6 +157,57 @@
   boxEl.append(notes);
   document.addEventListener('fogline-name', fillNotes);
 
+  /* ---------- the tools move when they're used ----------
+     Each tool is cut out of the picture along its outline (polygons in picture pixels). While one moves, a
+     copy of it is drawn on a canvas over the bench, and the spot it left is covered with wood (or wall)
+     cloned from just beside it, so there's never a ghost left behind. At rest nothing is drawn. */
+  const TOOL = {
+    cup: { pts: [[370, 574], [380, 563], [400, 559], [433, 557], [465, 559], [490, 563], [503, 573], [501, 600], [497, 620], [489, 640], [480, 656], [477, 668], [434, 671], [396, 668], [392, 656], [386, 645], [377, 648], [360, 643], [345, 634], [333, 620], [329, 605], [333, 588], [342, 579], [353, 576], [369, 580]],
+      hole: [[346, 600], [352, 592], [363, 590], [371, 597], [372, 614], [371, 630], [360, 630], [350, 621], [345, 610]], clone: [-180, 0] },
+    pencil: { pts: [[177, 806], [182, 803], [385, 803], [437, 817], [446, 821], [437, 825], [390, 836], [182, 836], [177, 832]], clone: [0, -40] },
+    bulb: { pts: [...Array.from({ length: 24 }, (_, i) => [965 + 39 * Math.cos(i / 24 * 6.283), 806 + 35 * Math.sin(i / 24 * 6.283)])], base: [[988, 786], [1012, 798], [1032, 806], [1042, 820], [1040, 838], [1024, 848], [1004, 845], [992, 836], [984, 828]] },
+    rust: { pts: [[676, 762], [734, 762], [738, 768], [738, 800], [672, 800], [672, 768]] },
+    blue: { pts: [[748, 762], [802, 762], [806, 768], [806, 800], [744, 800], [744, 768]] },
+    green: { pts: [[817, 762], [874, 762], [878, 768], [878, 800], [813, 800], [813, 768]] },
+    tray: { pts: [[662, 797], [902, 797], [902, 850], [662, 850]] },
+    bladeUp: { pts: [[1063, 818], [1072, 811], [1098, 804], [1166, 799], [1184, 799], [1184, 812]] },
+    bladeDown: { pts: [[1063, 818], [1184, 812], [1184, 831], [1166, 831], [1084, 824]] },
+  };
+  TOOL.bulb.pts = TOOL.bulb.pts.concat(TOOL.bulb.base);
+  const pic = boxEl.querySelector('img');
+  const mover = document.createElement('canvas');
+  mover.className = 'bench-move'; mover.setAttribute('aria-hidden', 'true');
+  boxEl.querySelector('.bench-fx').after(mover);
+  const mx = mover.getContext('2d');
+  const bounds = (pts) => {
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+    const x = Math.floor(Math.min(...xs)) - 4, y = Math.floor(Math.min(...ys)) - 4;
+    return [x, y, Math.ceil(Math.max(...xs)) + 4 - x, Math.ceil(Math.max(...ys)) + 4 - y];
+  };
+  const trace = (c, pts, ox, oy) => { c.moveTo(pts[0][0] - ox, pts[0][1] - oy); pts.slice(1).forEach((q) => c.lineTo(q[0] - ox, q[1] - oy)); c.closePath(); };
+  // cut a tool out (or, with `from`, clone what's beside it into its shape with soft edges)
+  const cut = (t, from) => {
+    const [x, y, w, h] = bounds(t.pts), f = pic.naturalWidth / IW, R = 2;
+    const c = document.createElement('canvas'); c.width = w * R; c.height = h * R;
+    const g = c.getContext('2d'); g.scale(R, R);
+    const [dx, dy] = from || [0, 0];
+    g.drawImage(pic, (x + dx) * f, (y + dy) * f, w * f, h * f, 0, 0, w, h);
+    const m = document.createElement('canvas'); m.width = c.width; m.height = c.height;
+    const mg = m.getContext('2d'); mg.scale(R, R);
+    if (from) { mg.filter = 'blur(2.5px)'; mg.lineWidth = 7; mg.lineJoin = 'round'; }
+    mg.beginPath(); trace(mg, t.pts, x, y); if (t.hole && !from) trace(mg, t.hole, x, y);
+    mg.fill('evenodd'); if (from) mg.stroke();
+    g.globalCompositeOperation = 'destination-in'; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(m, 0, 0);
+    return { c, x, y, w, h };
+  };
+  const SP = {}, PATCH = {};
+  const prep = () => {
+    if (SP.cup || !pic.naturalWidth) return;
+    Object.entries(TOOL).forEach(([k, t]) => { SP[k] = cut(t); if (t.clone) PATCH[k] = cut(t, t.clone); });
+    PATCH.blades = cut({ pts: TOOL.bladeUp.pts.concat(TOOL.bladeDown.pts.slice(2).reverse()) }, [0, -38]);
+  };
+  if (pic.complete) prep(); else pic.addEventListener('load', prep);
+
   /* ---------- the five steps, one per stretch of scroll ----------
      Each step is a state, so scrolling back up takes the drawing back too. */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
