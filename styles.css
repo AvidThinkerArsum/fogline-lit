@@ -1538,3 +1538,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .bench-move { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
   filter: saturate(.82) hue-rotate(-10deg) brightness(.94); }
 .bench.lamp-off .bench-move { filter: saturate(.82) hue-rotate(-10deg) brightness(.36); }
+/* at the paint step the three pots share one label, over the middle pot, rather than three on top of each other */
+.bench-hit.tool.now[data-paint]::after { content: 'Paint · we design it'; }
+.bench-hit.tool.now[data-paint]:not([data-paint="blue"]):not(:hover):not(:focus-visible)::after { opacity: 0; }
