@@ -253,7 +253,7 @@
         mx.restore();
       }
       put(SP.cup, { dy: -L, rot: -10 * (up - down) + sip, px: 434, py: 668, lift: L });
-    }],
+    }, (x) => sound.play('clink', { x, delay: 1.95, gain: .8 })],
     // pencil: up off the bench, over to the drawing, writes along the sign, and back
     pencil: [3.3, (t) => {
       const C = [311, 820], T = [134, 1], W = 32, S = [792, 463], E = [892, 463];
