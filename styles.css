@@ -1541,3 +1541,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 /* at the paint step the three pots share one label, over the middle pot, rather than three on top of each other */
 .bench-hit.tool.now[data-paint]::after { content: 'Paint · we design it'; }
 .bench-hit.tool.now[data-paint]:not([data-paint="blue"]):not(:hover):not(:focus-visible)::after { opacity: 0; }
+/* while the cup is up, its steam goes with it rather than hanging over the empty saucer */
+.ba-steam { transition: opacity .35s ease; }
+.bench[data-moving~="tea"] .ba-steam { opacity: 0; }
