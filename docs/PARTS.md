@@ -76,3 +76,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 ## Scene 6 · The ticket machine
 
 - **Dial**: 878, 484, 188 × 188
+- **Crank**: 1192, 500, 290 × 240
