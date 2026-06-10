@@ -78,3 +78,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Dial**: 878, 484, 188 × 188
 - **Crank**: 1192, 500, 290 × 240
 - **Coin slot**: 1116, 382, 74 × 62
+- **Stamp**: 1118, 262, 80 × 124
