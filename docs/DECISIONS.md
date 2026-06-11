@@ -61,3 +61,7 @@ The ticket machine prints the real itemized price. Hiding prices behind a call w
 ## Two ways to every action
 
 Anything a scene does (open the form, see a demo) can also be done with an ordinary link.
+
+## Reduced motion is respected
+
+With reduced motion on, nothing drifts, walks or loops; clicks still work.
