@@ -57,3 +57,7 @@ The logbook shows six questions, but the full FAQ stays below it as plain text f
 ## Prices in the open
 
 The ticket machine prints the real itemized price. Hiding prices behind a call was the first thing visitors said they disliked.
+
+## Two ways to every action
+
+Anything a scene does (open the form, see a demo) can also be done with an ordinary link.
