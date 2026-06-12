@@ -65,3 +65,7 @@ Anything a scene does (open the form, see a demo) can also be done with an ordin
 ## Reduced motion is respected
 
 With reduced motion on, nothing drifts, walks or loops; clicks still work.
+
+## Phones get their own framing
+
+On phones each stage gets a set height and its own `--ax`/`--ay`, chosen so the important part of the picture is in view.
