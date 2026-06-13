@@ -1153,7 +1153,7 @@ html[data-motion="off"] .card::after { display: none; }
   -webkit-mask: radial-gradient(ellipse 95% 85% at 6% 0%, #000 20%, transparent 78%);
           mask: radial-gradient(ellipse 95% 85% at 6% 0%, #000 20%, transparent 78%);
   transform-origin: 0 0; transform: rotate(-4deg) scale(.9); }
-.street.clearing .street-ray { animation: sun-in 7s cubic-bezier(.35, .05, .3, 1) forwards; }
+.street.clearing .street-ray { animation: sun-in 6s cubic-bezier(.35, .05, .3, 1) forwards; }
 @keyframes sun-in {
   0% { opacity: 0; transform: rotate(-4deg) scale(.9); }
   35% { opacity: 1; }
@@ -1163,7 +1163,7 @@ html[data-motion="off"] .card::after { display: none; }
 .arrival-veil { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; visibility: hidden;
   background: radial-gradient(ellipse 120% 85% at 50% 58%, rgb(190, 203, 214), rgb(140, 156, 170) 62%, rgb(96, 110, 124));
   transition: opacity .4s linear; }
-.arrival-veil.lift { transition: opacity 6s cubic-bezier(.45, 0, .35, 1); }
+.arrival-veil.lift { transition: opacity 5s cubic-bezier(.45, 0, .35, 1); }
 .film-still .arrival-veil { display: none; }
 .street .arrive { transition: opacity 1s ease, transform 1.3s var(--ease); }
 .street:not(.cleared) .arrive { opacity: 0; transform: translateY(1.4rem); }
