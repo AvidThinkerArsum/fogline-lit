@@ -69,3 +69,7 @@ With reduced motion on, nothing drifts, walks or loops; clicks still work.
 ## Phones get their own framing
 
 On phones each stage gets a set height and its own `--ax`/`--ay`, chosen so the important part of the picture is in view.
+
+## Two sizes per picture
+
+Every picture ships full size and at 1024 pixels wide, picked with `srcset`.
