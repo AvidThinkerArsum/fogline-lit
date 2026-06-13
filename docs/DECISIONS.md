@@ -81,3 +81,7 @@ Good enough that the paint texture survives, small enough to load fast.
 ## One shared tone
 
 All pictures get the same mild CSS filter so ones made on different days sit together.
+
+## Cut-outs come last
+
+Moving parts cut from the pictures are saved for one batch at the end, so the scenes could be built and checked first.
