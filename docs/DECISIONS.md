@@ -77,3 +77,7 @@ Every picture ships full size and at 1024 pixels wide, picked with `srcset`.
 ## WebP at quality 82–86
 
 Good enough that the paint texture survives, small enough to load fast.
+
+## One shared tone
+
+All pictures get the same mild CSS filter so ones made on different days sit together.
