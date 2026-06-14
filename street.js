@@ -26,45 +26,59 @@
   });
 
   /* ---------- arrival: thick fog, then the evening sun slowly burns it back ----------
-     A veil fixed to the screen thickens over the end of the beam's pass. The street settles into place
-     behind it unseen; only once it is there does the fog lift: the veil over ~6 s, the drifting fog over ~8 s. */
+     A veil fixed to the screen thickens over the end of the beam's pass (.88 → .92). From there the street
+     is held still at the top of the screen, even while the page is still scrolling it into place, so it never
+     slides. At .95 the fog starts to lift: the veil over ~5 s, the drifting fog over ~6.5 s.
+     Scrolling back up out of the street, the fog rolls in with the scroll (.99 → .95), the street still held. */
   const lens = document.querySelector('.pass-lens');
   const veil = document.querySelector('.arrival-veil');
-  const THICK = 2.2, CLEAR = .22;
+  const pin = section.querySelector('.street-pin');
+  const THICK = 2.2, CLEAR = .22, ARRIVE = .95;
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
   let weather = 'thick', timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const setVeil = (o) => { veil.style.opacity = o.toFixed(3); veil.style.visibility = o > 0 ? 'visible' : 'hidden'; };
+  const stopLift = () => { timers.forEach(clearTimeout); timers = []; veil.classList.remove('lift'); };
   const thicken = () => {
-    weather = 'thick'; timers.forEach(clearTimeout); timers = [];
+    weather = 'thick'; stopLift();
     fog.density(THICK, 0);
-    veil.classList.remove('lift');
     section.classList.remove('clearing', 'cleared');
   };
   const clearUp = (now) => {
     weather = 'clearing';
     veil.classList.toggle('lift', !now);
-    veil.style.opacity = '0';
+    setVeil(0); if (!now) veil.style.visibility = 'visible';
     section.classList.add('clearing');
-    fog.density(CLEAR, now ? 0 : 8);
-    if (now) { weather = 'clear'; section.classList.add('cleared'); veil.style.visibility = 'hidden'; return; }
+    fog.density(CLEAR, now ? 0 : 6.5);
+    if (now) { weather = 'clear'; section.classList.add('cleared'); return; }
     sound.play('whoosh', { gain: .25, delay: .4 });
-    later(() => section.classList.add('cleared'), 4200);   // the headline, once the street is mostly clear
-    later(() => { weather = 'clear'; veil.style.visibility = 'hidden'; }, 6200);
+    later(() => section.classList.add('cleared'), 3400);   // the headline, once the street is mostly clear
+    later(() => { weather = 'clear'; veil.classList.remove('lift'); setVeil(0); }, 5200);
   };
   if (reduced || !lens || !veil) { fog.density(CLEAR, 0); section.classList.add('clearing', 'cleared'); weather = 'clear'; }
   else {
-    let raf = 0, first = true;
+    let raf = 0, first = true, peak = 0;
     const check = () => {
       raf = 0;
-      const lr = lens.getBoundingClientRect(), p = Math.min(1, Math.max(0, -lr.top / ((lens.offsetHeight - innerHeight) || 1)));
+      const lr = lens.getBoundingClientRect(), p = clamp01(-lr.top / ((lens.offsetHeight - innerHeight) || 1));
       const sr = section.getBoundingClientRect();
-      if (sr.top > 1) {
-        // not on the street yet: the fog follows the scroll (back up past the street, it rolls in again)
-        if (weather !== 'thick') thicken();
-        const o = Math.min(1, Math.max(0, (p - .88) / .04));
-        veil.style.opacity = o.toFixed(3); veil.style.visibility = o > 0 ? 'visible' : 'hidden';
-      } else if (weather === 'thick') {
-        // the street is in place: lift the fog (at once if the page opened further down)
-        clearUp(first || sr.bottom < innerHeight * .5);
+      // hold the street at the top of the screen while the page brings it up behind the fog
+      const held = sr.top > 0 && sr.top < innerHeight;
+      pin.style.transform = held ? `translateY(${(-sr.top).toFixed(1)}px)` : '';
+      if (weather === 'thick') {
+        if (p >= ARRIVE) { peak = p; clearUp(first || sr.bottom < innerHeight * .5); } // at once if the page opened further down
+        else setVeil(clamp01((p - .88) / .04));
+      } else {
+        if (weather !== 'returning') peak = Math.max(peak, p);
+        // back up out of the street (a real move, not a trackpad bounce): the fog rolls in with the scroll,
+        // from wherever you turned round, and the street stays where it is
+        if (weather === 'returning' || (sr.top > 0 && p < peak - .006)) {
+          if (weather !== 'returning') { weather = 'returning'; stopLift(); peak = Math.min(peak, .99); }
+          const o = clamp01((peak - p) / .04);
+          setVeil(o);
+          if (o >= 1) thicken();
+          else if (o <= 0) { weather = 'clear'; peak = p; }
+        }
       }
       first = false;
     };
