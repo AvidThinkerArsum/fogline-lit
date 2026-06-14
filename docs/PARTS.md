@@ -80,3 +80,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Coin slot**: 1116, 382, 74 × 62
 - **Stamp**: 1118, 262, 80 × 124
 - **Card slot**: 926, 398, 162 × 34
+- **Bulb**: 820, 280, 92 × 136
