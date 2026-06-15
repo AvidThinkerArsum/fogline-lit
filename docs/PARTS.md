@@ -81,3 +81,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Stamp**: 1118, 262, 80 × 124
 - **Card slot**: 926, 398, 162 × 34
 - **Bulb**: 820, 280, 92 × 136
+- **The Keeper**: 955, 80, 165 × 300
