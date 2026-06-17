@@ -85,3 +85,7 @@ All pictures get the same mild CSS filter so ones made on different days sit tog
 ## Cut-outs come last
 
 Moving parts cut from the pictures are saved for one batch at the end, so the scenes could be built and checked first.
+
+## The page ends quietly
+
+The last scene is the Keeper asleep. No last push to buy.
