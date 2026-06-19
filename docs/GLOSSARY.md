@@ -5,3 +5,4 @@ Words used across the code and docs.
 - **Scene**: one section of the page built around one picture.
 - **Stage**: the box that holds a scene's picture and its parts (`.stage`).
 - **Stage box**: the picture-sized box inside the stage, cover-sized (`.stage-box`).
+- **Part**: a clickable area on a picture, drawn as an invisible button (`.sc-hit`).
