@@ -24,6 +24,11 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Your time stays at 30 min; ours grows with each step.
 - [ ] On a phone the headline, the bench and the step panel all fit on one screen.
 - [ ] The music box plays only at the bench, and stops when you scroll away.
+- [ ] Each step's tool moves as the step arrives: cup up and down, pencil writes on the sign, a jar rocks and drops land on the awning, bulb rocks, scissors snip.
+- [ ] While a tool is up, its spot on the bench shows no copy of it (the saucer is empty, the bench is bare).
+- [ ] Clicking a tool after its step plays its movement again; clicking before jumps to the step.
+- [ ] Scrolling away mid-movement leaves every tool back in its place.
+- [ ] The round window taps softly on glass; no foghorn.
 
 ## Scene 7 · The logbook
 
