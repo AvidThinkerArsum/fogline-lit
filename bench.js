@@ -57,7 +57,7 @@
   };
   const tools = [
     { i: 0, label: 'Tea · your 30 minutes', b: [322, 552, 230, 166], act: (x, at) => { if (at >= 1) { motion('tea'); sound.play('water', { x, gain: .4 }); } } },
-    { i: 1, label: 'Pencil · we write it', b: [168, 768, 284, 96], act: (x, at) => { if (at >= 2) { motion('pencil'); sound.play('page', { x, delay: 1.3, gain: .7 }); } } },
+    { i: 1, label: 'Pencil · we write it', b: [168, 768, 284, 96], act: (x, at) => { if (at >= 2) { motion('pencil', null, x); } } },
     ...Object.entries(paints).map(([k, c], j) => ({ i: 2, paint: k, label: `${k === 'rust' ? 'Rust' : k === 'blue' ? 'Blue' : 'Green'} paint · we design it`, b: [674 + j * 70, 760, 66, 76], act: (x, at) => {
       setPaint(c); paintKey = k;
       if (at >= 3) motion('paint', paintMove(k));
@@ -269,7 +269,7 @@
       else { const u = ez((t - .92) / .08); c = [C[0], C[1] - 16 * (1 - u)]; rot = 0; lift = 16 * (1 - u); }
       patch(PATCH.pencil);
       put(SP.pencil, { dx: c[0] - C[0], dy: c[1] - C[1], rot, px: C[0], py: C[1], lift });
-    }],
+    }, (x) => sound.play('scratch', { x, delay: 1.25, dur: 1.1 })],
     // the bulb rocks on the bench as it's switched
     bulb: [1.4, (t) => put(SP.bulb, { rot: 7 * Math.sin(t * Math.PI * 4) * (1 - t), px: 975, py: 846 })],
     // the scissors snip twice
