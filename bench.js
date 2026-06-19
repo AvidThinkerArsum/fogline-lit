@@ -204,9 +204,26 @@
   const prep = () => {
     if (SP.cup || !pic.naturalWidth) return;
     Object.entries(TOOL).forEach(([k, t]) => { SP[k] = cut(t); if (t.clone) PATCH[k] = cut(t, t.clone); });
-    PATCH.blades = cut({ pts: TOOL.bladeUp.pts.concat(TOOL.bladeDown.pts.slice(2).reverse()) }, [0, -38]);
+    PATCH.blades = cut({ pts: TOOL.bladeUp.pts.concat(TOOL.bladeDown.pts.slice(2)) }, [0, -38]);
   };
   if (pic.complete) prep(); else pic.addEventListener('load', prep);
+
+  // the canvas draws in picture pixels, whatever size the picture is shown at
+  let K = 1;
+  new ResizeObserver(() => {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    K = mover.clientWidth / IW * dpr; mover.width = Math.round(mover.clientWidth * dpr); mover.height = Math.round(mover.clientHeight * dpr);
+  }).observe(mover);
+  const ez = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+  // draw one cut-out at a pose: moved by (dx, dy), turned by rot degrees around (px, py), lifted `lift` px off the table
+  const put = (sp, { dx = 0, dy = 0, rot = 0, px = 0, py = 0, lift = 0 } = {}) => {
+    mx.save();
+    mx.translate(px + dx, py + dy); mx.rotate(rot * Math.PI / 180); mx.translate(-px, -py);
+    if (lift > 0) { mx.shadowColor = 'rgba(25, 12, 2, .45)'; mx.shadowBlur = (4 + lift * .35) * K; mx.shadowOffsetY = lift * .55 * K; mx.shadowOffsetX = lift * .15 * K; }
+    mx.drawImage(sp.c, sp.x, sp.y, sp.w, sp.h);
+    mx.restore();
+  };
+  const patch = (pa) => mx.drawImage(pa.c, pa.x, pa.y, pa.w, pa.h);
 
   /* ---------- the five steps, one per stretch of scroll ----------
      Each step is a state, so scrolling back up takes the drawing back too. */
