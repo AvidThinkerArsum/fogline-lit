@@ -7,6 +7,7 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **bell**: five sine partials with long decays, tuned like a ship's bell.
 - **chime**: two short bells a fifth apart.
 - **foghorn**: three detuned sawtooth tones through a lowpass, sagging at the end.
+- **glass**: two light knuckle taps on a pane: a short bright ring over a soft knock. The workbench's round window uses it (the foghorn was too loud over the music).
 - **tick**: six tiny highpassed clicks, a clock or a ruler.
 - **page**: bandpassed noise with a 38 Hz flutter, paper or a pencil.
 - **hoot**: two falling sine notes with a little vibrato, the Keeper.

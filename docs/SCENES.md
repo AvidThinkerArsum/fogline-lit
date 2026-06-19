@@ -59,7 +59,7 @@ Scrolling runs the five steps (the panel shows which, and a tally keeps your tim
 - **Scissors**: Step 5, we keep it sharp: each snip swaps the sign hanging in the window.
 - **Lamp**: Turns the bench lamp off and on (the music box plays softer in the dark).
 - **The Keeper**: Sits on the thread spool: every page is stitched by hand.
-- **Round window**: The lighthouse from the top of the page; its beam passes now and then.
+- **Round window**: The lighthouse from the top of the page; its beam passes now and then. Clicking knocks softly on the glass.
 - **Set square**: A note about the grid under every page.
 - **Brushes**: Points back at the paint pots that work.
 - **Ruler**: Measured twice: under two seconds to load on a phone.
