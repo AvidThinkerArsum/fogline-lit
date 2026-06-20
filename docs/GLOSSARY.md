@@ -6,3 +6,4 @@ Words used across the code and docs.
 - **Stage**: the box that holds a scene's picture and its parts (`.stage`).
 - **Stage box**: the picture-sized box inside the stage, cover-sized (`.stage-box`).
 - **Part**: a clickable area on a picture, drawn as an invisible button (`.sc-hit`).
+- **Note**: the speech bubble a part shows when clicked.
