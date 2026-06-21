@@ -8,3 +8,4 @@ Words used across the code and docs.
 - **Part**: a clickable area on a picture, drawn as an invisible button (`.sc-hit`).
 - **Note**: the speech bubble a part shows when clicked.
 - **The Keeper**: the owl. Appears in every scene.
+- **Grey shops**: the six forgettable neighbours on Main Street.
