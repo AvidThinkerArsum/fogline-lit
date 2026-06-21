@@ -27,9 +27,9 @@
 
   /* ---------- arrival: thick fog, then the evening sun slowly burns it back ----------
      A veil fixed to the screen thickens over the end of the beam's pass (.88 → .92). From there the street
-     is held still at the top of the screen, even while the page is still scrolling it into place, so it never
-     slides. At .95 the fog starts to lift: the veil over ~5 s, the drifting fog over ~6.5 s.
-     Scrolling back up out of the street, the fog rolls in with the scroll (.99 → .95), the street still held. */
+     is pinned to the screen (position: fixed, so the browser itself holds it and it can't shake), even while
+     the page is still scrolling it into place. At .95 the fog starts to lift: the veil over ~5 s, the drifting
+     fog over ~6.5 s. Scrolling back up out of the street, the fog rolls slowly in with the scroll (~.995 → .935). */
   const lens = document.querySelector('.pass-lens');
   const veil = document.querySelector('.arrival-veil');
   const pin = section.querySelector('.street-pin');
@@ -62,9 +62,9 @@
       raf = 0;
       const lr = lens.getBoundingClientRect(), p = clamp01(-lr.top / ((lens.offsetHeight - innerHeight) || 1));
       const sr = section.getBoundingClientRect();
-      // hold the street at the top of the screen while the page brings it up behind the fog
-      const held = sr.top > 0 && sr.top < innerHeight;
-      pin.style.transform = held ? `translateY(${(-sr.top).toFixed(1)}px)` : '';
+      // pinned to the screen from the moment it's behind the fog until its own scene is nearly done
+      // (switching between fixed and sticky only where both put it at the top, so there's no jump)
+      pin.classList.toggle('held', sr.top < innerHeight && sr.bottom > innerHeight + 60);
       if (weather === 'thick') {
         if (p >= ARRIVE) { peak = p; clearUp(first || sr.bottom < innerHeight * .5); } // at once if the page opened further down
         else setVeil(clamp01((p - .88) / .04));
@@ -73,11 +73,11 @@
         // back up out of the street (a real move, not a trackpad bounce): the fog rolls in with the scroll,
         // from wherever you turned round, and the street stays where it is
         if (weather === 'returning' || (sr.top > 0 && p < peak - .006)) {
-          if (weather !== 'returning') { weather = 'returning'; stopLift(); peak = Math.min(peak, .99); }
-          const o = clamp01((peak - p) / .04);
+          if (weather !== 'returning') { weather = 'returning'; stopLift(); veil.classList.add('back'); peak = Math.min(peak, .995); }
+          const o = clamp01((peak - p) / .06);
           setVeil(o);
-          if (o >= 1) thicken();
-          else if (o <= 0) { weather = 'clear'; peak = p; }
+          if (o >= 1) { thicken(); veil.classList.remove('back'); }
+          else if (o <= 0) { weather = 'clear'; peak = p; veil.classList.remove('back'); }
         }
       }
       first = false;
