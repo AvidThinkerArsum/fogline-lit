@@ -10,3 +10,4 @@ Words used across the code and docs.
 - **The Keeper**: the owl. Appears in every scene.
 - **Grey shops**: the six forgettable neighbours on Main Street.
 - **Your shop**: the lit shop in the middle, which carries the visitor's name.
+- **Landing**: the one-page plan.
