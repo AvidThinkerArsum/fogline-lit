@@ -7,3 +7,4 @@ Words used across the code and docs.
 - **Stage box**: the picture-sized box inside the stage, cover-sized (`.stage-box`).
 - **Part**: a clickable area on a picture, drawn as an invisible button (`.sc-hit`).
 - **Note**: the speech bubble a part shows when clicked.
+- **The Keeper**: the owl. Appears in every scene.
