@@ -9,3 +9,4 @@ Words used across the code and docs.
 - **Note**: the speech bubble a part shows when clicked.
 - **The Keeper**: the owl. Appears in every scene.
 - **Grey shops**: the six forgettable neighbours on Main Street.
+- **Your shop**: the lit shop in the middle, which carries the visitor's name.
