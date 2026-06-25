@@ -25,7 +25,31 @@
     ],
   });
 
-  /* ---------- the business name, from the lighthouse ---------- */
+  /* ---------- arrival: the fog is thickest, then the evening sun burns it back ---------- */
+  const lens = document.querySelector('.pass-lens');
+  const THICK = 2.2, CLEAR = .22;
+  let weather = 'thick', clearTimer = 0;
+  const thicken = () => {
+    weather = 'thick'; clearTimeout(clearTimer);
+    fog.density(THICK, 0);
+    section.classList.remove('clearing', 'cleared');
+  };
+  const clearUp = () => {
+    if (weather !== 'thick') return;
+    weather = 'clearing';
+    section.classList.add('clearing');
+    fog.density(CLEAR, 3.4);
+    sound.play('whoosh', { gain: .3, delay: .2 });
+    clearTimer = setTimeout(() => { weather = 'clear'; section.classList.add('cleared'); }, 1900);
+  };
+  if (reduced || !lens) { fog.density(CLEAR, 0); section.classList.add('clearing', 'cleared'); weather = 'clear'; }
+  else {
+    thicken();
+    // the mist of the beam's pass lifts off the street at the very end; back up past .9 and the fog rolls in again
+    lens.addEventListener('pass', (e) => { if (e.detail < .9) { if (weather !== 'thick') thicken(); } else if (e.detail >= .995) clearUp(); });
+  }
+
+  /* ---------- the business name, from the lighthouse or written on the sign ---------- */
   let name = '';
   try { name = (localStorage.getItem('fogline-name') || '').trim(); } catch (e) {}
   const fit = () => {
@@ -41,7 +65,10 @@
   document.addEventListener('fogline-name', (e) => { name = e.detail || ''; paintName(); });
 
   // scale for type that lives on the picture (1 = the picture at its own size)
-  new ResizeObserver(() => { boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4)); fit(); }).observe(boxEl);
+  new ResizeObserver(() => {
+    const s = (boxEl.clientWidth / IW).toFixed(4);
+    boxEl.style.setProperty('--s', s); hits.style.setProperty('--s', s); fit();
+  }).observe(boxEl);
 
   /* ---------- notes ---------- */
   let timer = 0;
@@ -112,7 +139,8 @@
     const c = fog.at(770, 600);
     fog.wipe(c.x, c.y, 260 * (boxEl.clientWidth / IW), .9);
     const who = name ? `<b>${esc(name)}</b>` : 'Yours';
-    if (!quiet) setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.`, 770, 520), 500);
+    const tip = name ? '' : ' <span style="opacity:.7">Tap the sign to put your name on it.</span>';
+    if (!quiet) setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.${tip}`, 770, 520, tip ? 4600 : 3000), 500);
     shutterHit.setAttribute('aria-label', 'Your shop');
   };
   const animateTo = (to, done) => {
@@ -151,12 +179,41 @@
   shutterHit.addEventListener('pointercancel', release);
   shutterHit.addEventListener('click', (e) => {
     if (e.detail === 0 && !open) animateTo(1, openShop); // keyboard
-    else if (open) note(name ? `${esc(name)}, open for business. Lit from inside, the way a good page should be.` : 'Open for business. Type your name at the top of the page and it goes on the sign.', 726, 640);
+    else if (open) note(name ? `${esc(name)}, open for business. Lit from inside, the way a good page should be.` : 'Open for business. Tap the sign above the window to write your name on it.', 726, 640);
   });
+
+  /* ---------- your sign: tap it and write your own name in chalk ---------- */
+  const tidy = (v) => v.replace(/\s+/g, ' ').trim().slice(0, 28);
+  const chalk = document.createElement('input');
+  Object.assign(chalk, { type: 'text', className: 'board-input', maxLength: 28, placeholder: 'Your shop’s name', autocomplete: 'organization', enterKeyHint: 'done', spellcheck: false, hidden: true });
+  chalk.setAttribute('aria-label', 'Your business name, for the sign');
+  // centred on the board; it may grow wider than the board so a long name still fits while typing
+  chalk.style.cssText = `left:${(705 + 67.5) / IW * 100}%;top:${560 / IH * 100}%;height:${52 / IH * 100}%`;
+  hits.append(chalk);
+  const editSign = () => {
+    bubble.hidden = true;
+    chalk.value = name; chalk.hidden = false;
+    chalk.focus({ preventScroll: true }); chalk.select();
+  };
+  const saveSign = (keep = true) => {
+    if (chalk.hidden) return;
+    chalk.hidden = true; // (hiding it blurs it, which lands back here and stops at the line above)
+    const v = tidy(chalk.value);
+    if (!keep || v === name) return;
+    // the lighthouse keeps the name and tells every scene; see scene.js
+    document.dispatchEvent(new CustomEvent('fogline-name-set', { detail: v }));
+    sound.play('chime', { gain: .5 });
+    note(v ? `<b>${esc(v)}</b>, hand-lettered in chalk. It goes on every sign from here on.` : 'Sign wiped clean. Tap it to write a name.', 772, 586, 4200);
+  };
+  chalk.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); saveSign(); }
+    else if (e.key === 'Escape') { e.preventDefault(); saveSign(false); }
+  });
+  chalk.addEventListener('blur', () => saveSign());
 
   /* ---------- the other things on your shop ---------- */
   const extra = [
-    { b: [700, 552, 145, 66], label: 'Your sign', say: () => name ? `<b>${esc(name)}</b>, in hand-lettered chalk. Not “Welcome to our website”.` : 'A blank sign, waiting for your name. Type it at the top of the page.', snd: 'page' },
+    { b: [700, 552, 145, 66], label: 'Your sign: write your business name on it', edit: true, snd: 'page' },
     { b: [818, 626, 76, 178], label: 'Door', say: () => open ? 'Come in and see the work. Keep scrolling, or <a href="#cabinet">step inside →</a>' : 'Locked. Pull the shutter up first.', snd: 'creak', ms: 6500 },
     { b: [722, 168, 92, 154], label: 'The Keeper', say: () => open ? 'Told you. That’s the one people remember.' : 'This one’s yours. I’ve kept it warm for you.', snd: 'hoot' },
   ];
@@ -164,7 +221,10 @@
     const [x, y, w, h] = p.b;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'shop-hit'; b.style.cssText = pct(x, y, w, h); b.setAttribute('aria-label', p.label);
-    b.addEventListener('click', (e) => { sound.play(p.snd, { x: e.clientX }); note(p.say(), x + w / 2, y + h / 2, p.ms); });
+    b.addEventListener('click', (e) => {
+      sound.play(p.snd, { x: e.clientX });
+      if (p.edit) editSign(); else note(p.say(), x + w / 2, y + h / 2, p.ms);
+    });
     hits.append(b);
   });
 
@@ -173,6 +233,7 @@
   let walked = -1;
   section.addEventListener('pass', (e) => {
     const p = e.detail;
+    if (p > .01) clearUp(); // already on the street (arrived from further down the page)
     if (p > .36 && !open && !drag) animateTo(1, () => openShop(true));
     // once the doorway has taken over, the street steps aside so the cabinet underneath shows through at the end
     stage.style.visibility = p > .93 ? 'hidden' : '';
