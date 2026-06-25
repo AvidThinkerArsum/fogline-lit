@@ -59,7 +59,11 @@
     ...Object.entries(paints).map(([k, c], j) => ({ i: 2, paint: k, label: `${k === 'rust' ? 'Rust' : k === 'blue' ? 'Blue' : 'Green'} paint · we design it`, b: [674 + j * 70, 760, 66, 76], act: (x, at) => {
       setPaint(c); if (at >= 3) { sound.play('pop', { x }); sound.play('water', { x, delay: .05, gain: .35 }); }
     } })),
-    { i: 3, label: 'Bulb · we launch it', b: [922, 766, 122, 86], act: () => {} },
+    { i: 3, label: 'Bulb · click to switch it', b: [922, 766, 122, 86], stay: true, act: (x) => {
+      // the bulb works whenever you like: lights on, lights off
+      const on = section.classList.toggle('lit');
+      sound.play(on ? 'hum' : 'clunk', { x, gain: .6 });
+    } },
     { i: 4, label: 'Scissors · we keep it sharp', b: [1058, 766, 400, 96], act: (x, at) => {
       if (at >= 5) { snip(); sound.play('squeak', { x, gain: .5 }); sound.play('tick', { x, delay: .12 }); }
     } },
@@ -69,7 +73,7 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'bench-hit tool'; b.style.cssText = pct(x, y, w, h);
     b.dataset.label = t.label; b.dataset.step = t.i + 1; b.setAttribute('aria-label', t.label);
-    b.addEventListener('click', (e) => { const at = step; t.act(e.clientX, at); if (at < t.i + 1) goStep(t.i + 1); });
+    b.addEventListener('click', (e) => { const at = step; t.act(e.clientX, at); if (!t.stay && at < t.i + 1) goStep(t.i + 1); });
     boxEl.append(b);
   });
 
