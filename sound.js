@@ -4,7 +4,7 @@
 (() => {
   // Always starts off on a fresh load: browsers block sound until a click anyway, so a
   // remembered "on" would only show a button that says on while nothing plays.
-  let ctx = null, master = null, amb = null, rainBed = null, on = false;
+  let ctx = null, master = null, amb = null, rainBed = null, shop = null, on = false;
   try { localStorage.removeItem('fogline-sound'); } catch (e) {}
 
   const boot = () => {
@@ -184,15 +184,57 @@
     rainBed = { g };
   };
 
+  // the workshop: a small music box playing a slow tune in D, and a clock ticking on the shelf.
+  // Notes are scheduled a little ahead of time so they land exactly on the beat.
+  const BEAT = .42;
+  const MEL = [0, 2, 4, 2, 5, 4, 2, -1, 1, 3, 4, 3, 2, 1, 0, -1, 0, 2, 4, 5, 4, 2, 1, -1, 3, 2, 1, 0, 1, -1, 0, -1];
+  const HI = [587.33, 659.25, 739.99, 880, 987.77, 1174.66];
+  const LOW = [293.66, 246.94, 196, 220]; // D, B, G, A: one under every eight beats
+  const workshop = () => {
+    if (shop || !ctx) return shop;
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
+    const tone = filt('lowpass', 4200, .4, g);
+    shop = { g, tone, step: 0, next: 0, timer: 0 };
+    return shop;
+  };
+  const pluck = (f, t, gain) => {
+    // a music-box tine: a clean tone with a faint bright overtone, struck and left to ring
+    [[1, 1], [4.02, .16]].forEach(([mul, lvl]) => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * mul;
+      const e = ctx.createGain(); e.gain.setValueAtTime(0.0001, t);
+      e.gain.exponentialRampToValueAtTime(gain * lvl, t + .006);
+      e.gain.exponentialRampToValueAtTime(0.0001, t + (mul > 1 ? .5 : 2.2));
+      o.connect(e).connect(shop.tone); o.start(t); o.stop(t + 2.3);
+    });
+  };
+  const tick = (t, tock) => {
+    const e = ctx.createGain(); e.gain.setValueAtTime(0.0001, t);
+    e.gain.exponentialRampToValueAtTime(.05, t + .002); e.gain.exponentialRampToValueAtTime(0.0001, t + .035);
+    const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = tock ? 2300 : 3100; b.Q.value = 6;
+    const n = ctx.createBufferSource(); n.buffer = noise(); n.connect(b).connect(e).connect(shop.g);
+    n.start(t, Math.random()); n.stop(t + .05);
+  };
+  const schedule = () => {
+    const ahead = ctx.currentTime + .3;
+    while (shop.next < ahead) {
+      const i = shop.step % MEL.length, t = shop.next;
+      if (MEL[i] >= 0) pluck(HI[MEL[i]], t, .5);
+      if (i % 8 === 0) pluck(LOW[(i / 8) % 4], t, .32);
+      if (shop.step % 2 === 0) tick(t + .03, (shop.step / 2) % 2 === 1); // the clock: once a little under every second
+      shop.step++; shop.next += BEAT;
+    }
+  };
+
   const api = {
     get on() { return on; },
     get state() { return ctx ? ctx.state : 'not started'; },
     set(v) {
       on = v;
-      if (v) { boot(); ctx && ctx.resume(); ambience(); rain(); api.ambience(api._amb ?? 1); api.rain(api._rain ?? 0); }
+      if (v) { boot(); ctx && ctx.resume(); ambience(); rain(); api.ambience(api._amb ?? 1); api.rain(api._rain ?? 0); api.workshop(api._shop ?? 0); }
       else if (ctx) {
         if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
         if (rainBed) rainBed.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
+        if (shop) { shop.g.gain.setTargetAtTime(0, ctx.currentTime, .15); clearInterval(shop.timer); shop.timer = 0; }
         // then stop the audio engine altogether, so nothing at all can play
         setTimeout(() => { if (!on) ctx.suspend(); }, 700);
       }
@@ -209,6 +251,15 @@
       api._rain = level;
       if (!on || !rainBed) return;
       rainBed.g.gain.setTargetAtTime(.0175 * level, ctx.currentTime, .8);
+    },
+    // level 0..1 for the workshop's music box and clock (the workbench scene)
+    workshop(level) {
+      api._shop = level;
+      if (!on || !ctx) return;
+      const w = workshop();
+      w.g.gain.setTargetAtTime(.09 * level, ctx.currentTime, .9);
+      if (level > 0 && !w.timer) { w.next = Math.max(w.next, ctx.currentTime + .1); w.timer = setInterval(schedule, 100); }
+      if (level <= 0 && w.timer) { const tm = w.timer; w.timer = 0; setTimeout(() => clearInterval(tm), 2500); } // let the last notes ring out first
     },
     play(name, { x = null, delay = 0, gain = 1, dur } = {}) {
       if (!on || !S[name]) return;
