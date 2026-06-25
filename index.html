@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261224d">
+<link rel="stylesheet" href="styles.css?v=20261225c">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -258,12 +258,20 @@
         </g>
       </svg>
     </div>
-    <div class="bench-panel" id="benchPanel" aria-live="polite">
-      <ol class="bench-dots" aria-label="Steps done"><li></li><li></li><li></li><li></li><li></li></ol>
-      <p class="bench-k mono" id="benchK">Five tools · five steps</p>
-      <h3 id="benchH">Pick something up.</h3>
-      <p id="benchP">Everything on this bench is one step of how we build your page. The tea is yours. The rest is ours.</p>
-      <p class="bench-t mono" id="benchT"></p>
+    <div class="bench-panel" id="benchPanel">
+      <p class="fix-eyebrow mono">How we build it <span class="fix-count" id="benchCount">0 / 5</span></p>
+      <ol class="fix-steps" id="benchSteps">
+        <li><button type="button"><b>We listen.</b><span>Tea: your 30-minute call.</span></button></li>
+        <li><button type="button"><b>We write it.</b><span>Pencil: the words and the first draft.</span></button></li>
+        <li><button type="button"><b>We design it.</b><span>Paint: colour, type and your photos.</span></button></li>
+        <li><button type="button"><b>We launch it.</b><span>Bulb: live, fast and found.</span></button></li>
+        <li><button type="button"><b>We keep it sharp.</b><span>Scissors: every update after.</span></button></li>
+      </ol>
+      <p class="fix-now" id="benchNow" aria-live="polite"><b>Scroll and watch us build it.</b><span>Or pick up any tool on the bench.</span></p>
+      <div class="bench-time" id="benchTime">
+        <p class="bt-row bt-you"><span class="mono">Your time</span><i><b></b></i><em>30 min</em></p>
+        <p class="bt-row bt-us"><span class="mono">Ours</span><i><b></b></i><em id="benchOurs">not yet</em></p>
+      </div>
     </div>
     <div class="bubble" id="benchBubble" role="status" aria-live="polite" hidden><p></p></div>
   </div>
@@ -601,18 +609,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261224d"></script>
-<script src="main.js?v=20261224d"></script>
-<script src="scene.js?v=20261224d"></script>
-<script src="fog.js?v=20261224d"></script>
-<script src="street.js?v=20261224d"></script>
-<script src="cabinet.js?v=20261224d"></script>
-<script src="bench.js?v=20261224d"></script>
-<script src="curtain.js?v=20261224d"></script>
-<script src="ticket.js?v=20261224d"></script>
-<script src="logbook.js?v=20261224d"></script>
-<script src="opening.js?v=20261224d"></script>
-<script src="goodnight.js?v=20261224d"></script>
-<script src="pass.js?v=20261224d"></script>
+<script src="sound.js?v=20261225c"></script>
+<script src="main.js?v=20261225c"></script>
+<script src="scene.js?v=20261225c"></script>
+<script src="fog.js?v=20261225c"></script>
+<script src="street.js?v=20261225c"></script>
+<script src="cabinet.js?v=20261225c"></script>
+<script src="bench.js?v=20261225c"></script>
+<script src="curtain.js?v=20261225c"></script>
+<script src="ticket.js?v=20261225c"></script>
+<script src="logbook.js?v=20261225c"></script>
+<script src="opening.js?v=20261225c"></script>
+<script src="goodnight.js?v=20261225c"></script>
+<script src="pass.js?v=20261225c"></script>
 </body>
 </html>
