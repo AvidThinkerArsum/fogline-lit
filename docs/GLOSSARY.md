@@ -12,3 +12,4 @@ Words used across the code and docs.
 - **Your shop**: the lit shop in the middle, which carries the visitor's name.
 - **Landing**: the one-page plan.
 - **Flagship**: the bigger plan with more sections and a custom illustration.
+- **Care**: the monthly plan that keeps a page up to date.
