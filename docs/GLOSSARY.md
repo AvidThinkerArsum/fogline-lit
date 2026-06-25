@@ -13,3 +13,4 @@ Words used across the code and docs.
 - **Landing**: the one-page plan.
 - **Flagship**: the bigger plan with more sections and a custom illustration.
 - **Care**: the monthly plan that keeps a page up to date.
+- **`--s`**: the scale of the stage box: its width divided by 1536.
