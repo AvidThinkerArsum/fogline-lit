@@ -76,6 +76,16 @@
   // scale for things drawn on the picture (1 = the picture at its own size)
   new ResizeObserver(() => boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4))).observe(boxEl);
 
+  /* ---------- step 1: the call. A card of notes slides out beside the tea ---------- */
+  const notes = document.createElement('div');
+  notes.className = 'bench-notes'; notes.setAttribute('aria-hidden', 'true'); notes.style.cssText = pct(118, 688, 196, 96);
+  const fillNotes = () => {
+    notes.innerHTML = `<b>${name ? `Call · ${esc(name)}` : 'Our call'}</b><i>what you sell</i><i>who comes in, and why</i><i>photos: on your phone</i>`;
+  };
+  fillNotes();
+  boxEl.append(notes);
+  document.addEventListener('fogline-name', fillNotes);
+
   /* ---------- the five steps, one per stretch of scroll ----------
      Each step is a state, so scrolling back up takes the drawing back too. */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
