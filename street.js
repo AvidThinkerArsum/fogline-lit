@@ -25,28 +25,54 @@
     ],
   });
 
-  /* ---------- arrival: the fog is thickest, then the evening sun burns it back ---------- */
+  /* ---------- arrival: thick fog, then the evening sun slowly burns it back ----------
+     A veil fixed to the screen thickens over the end of the beam's pass. The street settles into place
+     behind it unseen; only once it is there does the fog lift: the veil over ~6 s, the drifting fog over ~8 s. */
   const lens = document.querySelector('.pass-lens');
+  const veil = document.querySelector('.arrival-veil');
   const THICK = 2.2, CLEAR = .22;
-  let weather = 'thick', clearTimer = 0;
+  let weather = 'thick', timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const thicken = () => {
-    weather = 'thick'; clearTimeout(clearTimer);
+    weather = 'thick'; timers.forEach(clearTimeout); timers = [];
     fog.density(THICK, 0);
+    veil.classList.remove('lift');
     section.classList.remove('clearing', 'cleared');
   };
-  const clearUp = () => {
-    if (weather !== 'thick') return;
+  const clearUp = (now) => {
     weather = 'clearing';
+    veil.classList.toggle('lift', !now);
+    veil.style.opacity = '0';
     section.classList.add('clearing');
-    fog.density(CLEAR, 3.4);
-    sound.play('whoosh', { gain: .3, delay: .2 });
-    clearTimer = setTimeout(() => { weather = 'clear'; section.classList.add('cleared'); }, 1900);
+    fog.density(CLEAR, now ? 0 : 8);
+    if (now) { weather = 'clear'; section.classList.add('cleared'); veil.style.visibility = 'hidden'; return; }
+    sound.play('whoosh', { gain: .25, delay: .4 });
+    later(() => section.classList.add('cleared'), 4200);   // the headline, once the street is mostly clear
+    later(() => { weather = 'clear'; veil.style.visibility = 'hidden'; }, 6200);
   };
-  if (reduced || !lens) { fog.density(CLEAR, 0); section.classList.add('clearing', 'cleared'); weather = 'clear'; }
+  if (reduced || !lens || !veil) { fog.density(CLEAR, 0); section.classList.add('clearing', 'cleared'); weather = 'clear'; }
   else {
+    let raf = 0, first = true;
+    const check = () => {
+      raf = 0;
+      const lr = lens.getBoundingClientRect(), p = Math.min(1, Math.max(0, -lr.top / ((lens.offsetHeight - innerHeight) || 1)));
+      const sr = section.getBoundingClientRect();
+      if (sr.top > 1) {
+        // not on the street yet: the fog follows the scroll (back up past the street, it rolls in again)
+        if (weather !== 'thick') thicken();
+        const o = Math.min(1, Math.max(0, (p - .88) / .04));
+        veil.style.opacity = o.toFixed(3); veil.style.visibility = o > 0 ? 'visible' : 'hidden';
+      } else if (weather === 'thick') {
+        // the street is in place: lift the fog (at once if the page opened further down)
+        clearUp(first || sr.bottom < innerHeight * .5);
+      }
+      first = false;
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(check); };
     thicken();
-    // the mist of the beam's pass lifts off the street at the very end; back up past .9 and the fog rolls in again
-    lens.addEventListener('pass', (e) => { if (e.detail < .9) { if (weather !== 'thick') thicken(); } else if (e.detail >= .995) clearUp(); });
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    check();
   }
 
   /* ---------- the business name, from the lighthouse or written on the sign ---------- */
@@ -233,7 +259,6 @@
   let walked = -1;
   section.addEventListener('pass', (e) => {
     const p = e.detail;
-    if (p > .01) clearUp(); // already on the street (arrived from further down the page)
     if (p > .36 && !open && !drag) animateTo(1, () => openShop(true));
     // once the doorway has taken over, the street steps aside so the cabinet underneath shows through at the end
     stage.style.visibility = p > .93 ? 'hidden' : '';
