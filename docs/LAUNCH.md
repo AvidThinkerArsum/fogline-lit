@@ -5,3 +5,4 @@ What has to be true before Fogline Lit replaces the current site.
 ## Business
 
 - [ ] Care pricing settled.
+- [ ] The contact form's email service activated, and a test message received.
