@@ -83,3 +83,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Bulb**: 820, 280, 92 × 136
 - **The Keeper**: 955, 80, 165 × 300
 - **Lamp**: 1215, 0, 321 × 190
+
+## Scene 7 · The logbook
+
+- **Tab 1, AI?**: 956, 342, 84 × 56
