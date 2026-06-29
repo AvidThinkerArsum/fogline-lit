@@ -88,3 +88,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 
 - **Tab 1, AI?**: 956, 342, 84 × 56
 - **Tab 2, Time**: 982, 406, 84 × 56
+- **Tab 3, You**: 1008, 470, 84 × 56
