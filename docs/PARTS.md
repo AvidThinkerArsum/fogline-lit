@@ -92,3 +92,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Tab 4, Unsure**: 1034, 534, 84 × 56
 - **Tab 5, Own**: 1062, 598, 84 × 56
 - **Tab 6, Care**: 1088, 670, 84 × 56
+- **Quill**: 1120, 196, 236 × 380
