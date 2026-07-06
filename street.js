@@ -1,6 +1,7 @@
 /* Scene 2: Main Street.
-   Six identical grey shops that all say "Welcome to our website", and yours in the middle.
-   Pull its shutter up and the lights come on. */
+   Six identical grey shops that all say "Welcome to our website". In the middle, Wren Coffee, an example
+   café, starts just as grey. Scrolling fixes it in five steps, each one of the five things we change on a
+   page; scrolling back undoes them. Then the camera walks in through its door. */
 (() => {
   const section = document.getElementById('street');
   const stage = document.getElementById('streetStage');
@@ -8,13 +9,11 @@
   const boxEl = document.getElementById('streetBox');
   const hits = document.getElementById('streetHits');
   const bubble = document.getElementById('streetBubble');
-  const boardName = document.getElementById('boardName');
   const shutterWell = stage.querySelector('.shutter-well');
   const sound = window.FogSound || { play() {} };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
   const IW = 1536, IH = 1024;
   const pct = (x, y, w, h) => `left:${x / IW * 100}%;top:${y / IH * 100}%;width:${w / IW * 100}%;height:${h / IH * 100}%`;
-  const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   const fog = Fog(stage, {
     box: boxEl, before: hits, brush: 64, regrow: .12,
@@ -89,25 +88,10 @@
     check();
   }
 
-  /* ---------- the business name, from the lighthouse or written on the sign ---------- */
-  let name = '';
-  try { name = (localStorage.getItem('fogline-name') || '').trim(); } catch (e) {}
-  const fit = () => {
-    boardName.style.fontSize = '';
-    const max = boardName.parentElement.clientWidth * .9;
-    let fs = parseFloat(getComputedStyle(boardName).fontSize);
-    while (boardName.scrollWidth > max && fs > 6) { fs -= .5; boardName.style.fontSize = fs + 'px'; }
-  };
-  const paintName = () => {
-    boardName.textContent = name || 'Your shop';
-    fit();
-  };
-  document.addEventListener('fogline-name', (e) => { name = e.detail || ''; paintName(); });
-
   // scale for type that lives on the picture (1 = the picture at its own size)
   new ResizeObserver(() => {
     const s = (boxEl.clientWidth / IW).toFixed(4);
-    boxEl.style.setProperty('--s', s); hits.style.setProperty('--s', s); fit();
+    boxEl.style.setProperty('--s', s); hits.style.setProperty('--s', s);
   }).observe(boxEl);
 
   /* ---------- notes ---------- */
@@ -160,123 +144,100 @@
     hits.append(b);
   });
 
-  /* ---------- your shop: the shutter ---------- */
-  let open = false, lift = 0;
-  const setLift = (v) => { lift = v; shutterWell.style.setProperty('--lift', v.toFixed(3)); };
-  const shutterHit = document.createElement('button');
-  shutterHit.type = 'button'; shutterHit.className = 'shop-hit shutter-hit';
-  shutterHit.style.cssText = pct(650, 626, 152, 176);
-  shutterHit.setAttribute('aria-label', 'Your shop’s shutter: pull it up');
-  shutterHit.innerHTML = '<span class="shutter-hint">Drag up</span>';
-  hits.append(shutterHit);
-
-  const openShop = (quiet) => {
-    if (open) return;
-    open = true;
-    section.classList.add('open');
-    shutterWell.classList.remove('moving');
-    sound.play('clunk', { gain: .8 }); sound.play('chime', { delay: .25, gain: .6 });
-    const c = fog.at(770, 600);
-    fog.wipe(c.x, c.y, 260 * (boxEl.clientWidth / IW), .9);
-    const who = name ? `<b>${esc(name)}</b>` : 'Yours';
-    const tip = name ? '' : ' <span style="opacity:.7">Tap the sign to put your name on it.</span>';
-    if (!quiet) setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.${tip}`, 770, 520, tip ? 4600 : 3000), 500);
-    shutterHit.setAttribute('aria-label', 'Your shop');
+  /* ---------- Wren Coffee: the pieces the five steps change ---------- */
+  const make = (cls, box, html = '') => {
+    const el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = pct(...box); el.innerHTML = html; boxEl.append(el); return el;
   };
+  // before: the shop's own picture with the colour drained out of it, as grey as its neighbours
+  make('wren-grey', [600, 320, 345, 490]);
+  // 1 · the sign: "Welcome to our website" becomes the name and what it does
+  const sign = make('wren-sign', [705, 564, 135, 50],
+    '<p class="ws-old"><span>Welcome to</span><span>our website</span></p><p class="ws-new"><b>Wren Coffee</b><small>roasted here, daily</small></p>');
+  // 3 + 4 · the chalkboard on the cobbles: prices, then a customer's words
+  const board = make('wren-board', [540, 724, 134, 201],
+    '<img src="art/street-board.webp" alt="" loading="lazy"><div class="wb-slate">' +
+    '<p class="wb-prices"><b>Today</b><span>Latte <i></i> 5</span><span>Pour-over <i></i> 6</span><span>Beans <i></i> 18/lb</span></p>' +
+    '<p class="wb-proof"><b>★★★★★</b>“Best pour-over on the Eastside.”<small>Mara, Kirkland</small></p></div>');
+  // 5 · the door: lit, with one clear thing to do
+  const door = make('wren-door', [812, 620, 88, 190], '<span class="wd-order">Order ahead →</span>');
+
   const animateTo = (to, done) => {
-    if (reduced) { setLift(to); done?.(); return; }
-    const from = lift, t0 = performance.now(), dur = 380 + Math.abs(to - from) * 500;
-    const step = (now) => {
+    const from = +(shutterWell.style.getPropertyValue('--lift') || 0);
+    if (reduced) { shutterWell.style.setProperty('--lift', to); done?.(); return; }
+    const t0 = performance.now(), dur = 420 + Math.abs(to - from) * 600;
+    const tick = (now) => {
       const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
-      setLift(from + (to - from) * e);
-      if (t < 1) requestAnimationFrame(step); else done?.();
+      shutterWell.style.setProperty('--lift', (from + (to - from) * e).toFixed(3));
+      if (t < 1) requestAnimationFrame(tick); else done?.();
     };
-    requestAnimationFrame(step);
+    requestAnimationFrame(tick);
   };
-  // drag it up like a real roller shutter; a tap or a key press opens it too
-  let drag = null, lastTick = 0;
-  shutterHit.addEventListener('pointerdown', (e) => {
-    if (open) return;
-    drag = { y: e.clientY, from: lift, h: shutterHit.clientHeight * .72, moved: false };
-    try { shutterHit.setPointerCapture(e.pointerId); } catch (err) {}
-    shutterWell.classList.add('moving');
-  });
-  shutterHit.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const v = Math.max(0, Math.min(1, drag.from + (drag.y - e.clientY) / drag.h));
-    if (Math.abs(v - drag.from) > .03) drag.moved = true;
-    if (Math.abs(v - lastTick) > .1) { lastTick = v; sound.play('tick', { x: e.clientX, gain: .25 }); }
-    setLift(v);
-  });
-  const release = (e) => {
-    if (!drag) return;
-    const moved = drag.moved; drag = null;
-    if (!moved || lift > .3) animateTo(1, openShop);
-    else animateTo(0, () => shutterWell.classList.remove('moving'));
-    if (!moved) sound.play('tick', { x: e.clientX, gain: .3 });
-  };
-  shutterHit.addEventListener('pointerup', release);
-  shutterHit.addEventListener('pointercancel', release);
-  shutterHit.addEventListener('click', (e) => {
-    if (e.detail === 0 && !open) animateTo(1, openShop); // keyboard
-    else if (open) note(name ? `${esc(name)}, open for business. Lit from inside, the way a good page should be.` : 'Open for business. Tap the sign above the window to write your name on it.', 726, 640);
-  });
 
-  /* ---------- your sign: tap it and write your own name in chalk ---------- */
-  const tidy = (v) => v.replace(/\s+/g, ' ').trim().slice(0, 28);
-  const chalk = document.createElement('input');
-  Object.assign(chalk, { type: 'text', className: 'board-input', maxLength: 28, placeholder: 'Your shop’s name', autocomplete: 'organization', enterKeyHint: 'done', spellcheck: false, hidden: true });
-  chalk.setAttribute('aria-label', 'Your business name, for the sign');
-  // centred on the board; it may grow wider than the board so a long name still fits while typing
-  chalk.style.cssText = `left:${(705 + 67.5) / IW * 100}%;top:${560 / IH * 100}%;height:${52 / IH * 100}%`;
-  hits.append(chalk);
-  const editSign = () => {
+  /* ---------- the five steps, one per stretch of scroll ---------- */
+  const STEPS = [.07, .14, .21, .28, .35];
+  const items = [...document.querySelectorAll('#fixSteps li')];
+  const count = document.getElementById('fixCount');
+  const flash = (el) => { el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl'); };
+  let step = -1;
+  const setStep = (n) => {
+    if (n === step) return;
+    const prev = step; step = n;
+    section.dataset.step = n;
+    count.textContent = `${n} / 5`;
+    items.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n - 1); });
+    // 2 · the shutter goes up on the real place, lit from inside (and down again going back)
+    if (n >= 2 && prev < 2) {
+      section.classList.add('open'); shutterWell.classList.add('moving');
+      animateTo(1, () => shutterWell.classList.remove('moving'));
+      if (prev >= 0) { const c = fog.at(770, 600); fog.wipe(c.x, c.y, 260 * (boxEl.clientWidth / IW), .9); }
+    } else if (n < 2 && prev >= 2) {
+      section.classList.remove('open'); animateTo(0);
+    }
+    if (prev < 0 || n < prev) return; // first paint or going back: no fanfare
     bubble.hidden = true;
-    chalk.value = name; chalk.hidden = false;
-    chalk.focus({ preventScroll: true }); chalk.select();
+    const fx = [
+      () => { flash(sign); sound.play('page', { gain: .7 }); },
+      () => { sound.play('clunk', { gain: .8 }); sound.play('chime', { delay: .25, gain: .6 }); },
+      () => { flash(board); sound.play('tick', { gain: .4 }); },
+      () => { flash(board); sound.play('tick', { gain: .4 }); },
+      () => { flash(door); sound.play('bell', { gain: .45 }); },
+    ];
+    for (let k = prev; k < n; k++) fx[k]?.();
   };
-  const saveSign = (keep = true) => {
-    if (chalk.hidden) return;
-    chalk.hidden = true; // (hiding it blurs it, which lands back here and stops at the line above)
-    const v = tidy(chalk.value);
-    if (!keep || v === name) return;
-    // the lighthouse keeps the name and tells every scene; see scene.js
-    document.dispatchEvent(new CustomEvent('fogline-name-set', { detail: v }));
-    sound.play('chime', { gain: .5 });
-    note(v ? `<b>${esc(v)}</b>, hand-lettered in chalk. It goes on every sign from here on.` : 'Sign wiped clean. Tap it to write a name.', 772, 586, 4200);
-  };
-  chalk.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); saveSign(); }
-    else if (e.key === 'Escape') { e.preventDefault(); saveSign(false); }
-  });
-  chalk.addEventListener('blur', () => saveSign());
+  // a caption takes you to its step
+  items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => {
+    const run = section.offsetHeight - innerHeight;
+    scrollTo({ top: section.getBoundingClientRect().top + scrollY + run * (STEPS[i] + .025), behavior: 'smooth' });
+  }));
 
-  /* ---------- the other things on your shop ---------- */
+  /* ---------- the parts you can click ---------- */
   const extra = [
-    { b: [700, 552, 145, 66], label: 'Your sign: write your business name on it', edit: true, snd: 'page' },
-    { b: [818, 626, 76, 178], label: 'Door', say: () => open ? 'Come in and see the work. Keep scrolling, or <a href="#cabinet">step inside →</a>' : 'Locked. Pull the shutter up first.', snd: 'creak', ms: 6500 },
-    { b: [722, 168, 92, 154], label: 'The Keeper', say: () => open ? 'Told you. That’s the one people remember.' : 'This one’s yours. I’ve kept it warm for you.', snd: 'hoot' },
+    { b: [705, 552, 135, 66], label: 'Wren Coffee’s sign', snd: 'page', say: () => step >= 1 ? 'The name, and what it does. You know it’s a café before you’ve read a word of it.' : '“Welcome to our website.” Just like the six next door.' },
+    { b: [650, 626, 152, 176], label: 'The shop window', snd: 'tick', say: () => step >= 2 ? 'The real place, lit from inside. Not two strangers shaking hands.' : 'Shutter down. From out here you can’t tell what they do.' },
+    { b: [540, 724, 134, 201], label: 'The chalkboard', snd: 'tick', say: () => step >= 4 ? 'Prices you don’t have to ask for, and a customer saying it for them.' : step >= 3 ? 'Prices, out in the open.' : 'Nothing here yet. Keep scrolling.' },
+    { b: [818, 626, 76, 178], label: 'Door', snd: 'creak', ms: 6500, say: () => step >= 5 ? 'One clear thing to do: order ahead. Keep scrolling and we’ll step inside, or <a href="#cabinet">skip to the work →</a>' : 'Nothing to do here yet. The door is the last thing we fix.' },
+    { b: [722, 168, 92, 154], label: 'The Keeper', snd: 'hoot', say: () => step >= 5 ? 'Same building as before. Now you know what it is.' : 'Keep scrolling. I’ll fix it one thing at a time.' },
   ];
   extra.forEach((p) => {
     const [x, y, w, h] = p.b;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'shop-hit'; b.style.cssText = pct(x, y, w, h); b.setAttribute('aria-label', p.label);
-    b.addEventListener('click', (e) => {
-      sound.play(p.snd, { x: e.clientX });
-      if (p.edit) editSign(); else note(p.say(), x + w / 2, y + h / 2, p.ms);
-    });
+    b.addEventListener('click', (e) => { sound.play(p.snd, { x: e.clientX }); note(p.say(), x + w / 2, y + h / 2, p.ms); });
     hits.append(b);
   });
 
-  /* ---------- scrolling on: the shutter goes up by itself, and the camera walks to your door ---------- */
+  /* ---------- scrolling on: five steps, then the camera walks to the door ---------- */
   const DOOR = [855, 712];
   let walked = -1;
+  if (reduced) setStep(5);
+  else setStep(0);
   section.addEventListener('pass', (e) => {
     const p = e.detail;
-    if (p > .36 && !open && !drag) animateTo(1, () => openShop(true));
+    setStep(STEPS.filter((t) => p >= t).length);
     // once the doorway has taken over, the street steps aside so the cabinet underneath shows through at the end
-    stage.style.visibility = p > .93 ? 'hidden' : '';
-    const u = Math.min(1, Math.max(0, (p - .47) / (.74 - .47))), z = Math.pow(5, u * u * (3 - 2 * u));
+    stage.style.visibility = p > .955 ? 'hidden' : '';
+    const u = Math.min(1, Math.max(0, (p - .659) / (.833 - .659))), z = Math.pow(5, u * u * (3 - 2 * u));
     if (Math.abs(z - walked) < .001) return;
     walked = z;
     if (z <= 1.0005) { stage.style.transform = ''; return; }
@@ -285,6 +246,4 @@
     stage.style.transformOrigin = `${ox}px ${oy}px`;
     stage.style.transform = `scale(${z.toFixed(4)})`;
   });
-
-  paintName();
 })();
