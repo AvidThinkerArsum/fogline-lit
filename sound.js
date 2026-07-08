@@ -341,7 +341,7 @@
     get state() { return ctx ? ctx.state : 'not started'; },
     set(v) {
       on = v;
-      if (v) { boot(); ctx && ctx.resume(); ambience(); rain(); api.ambience(api._amb ?? 1); api.rain(api._rain ?? 0); api.workshop(shopWant.bench ?? 0, 'bench'); }
+      if (v) { boot(); ctx && ctx.resume(); ambience(); rain(); api.ambience(api._amb ?? 1); api.rain(api._rain ?? 0); api.workshop(shopWant.bench ?? 0, 'bench'); api.booth(api._booth ?? 0); }
       else if (ctx) {
         if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
         if (rainBed) rainBed.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
