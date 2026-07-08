@@ -52,9 +52,10 @@
       ['rule'], ['total', 'Total', p.price], ['note', 'Every line is real work. Thank you for checking.'],
     ];
   };
-  const render = (fresh = -1) => {
+  const total = () => rows().length;
+  function render(fresh = -1) {
     const r = rows().slice(0, printed);
-    if (!r.length) { ticket.innerHTML = '<p class="tm-empty">Your ticket prints here. Turn the crank.</p>'; }
+    if (!r.length) ticket.innerHTML = '<p class="tm-empty">Your ticket prints here. Turn the crank.</p>';
     else {
       ticket.innerHTML = r.map(([c, a, b], i) => { const n = i === fresh ? ' new' : ''; return c === 'rule' ? `<div class="tm-row rule${n}"></div>`
         : `<p class="tm-row ${c}${n}">${b ? `<span>${esc(a)}</span><span>${esc(b)}</span>` : esc(a)}</p>`; }).join('')
