@@ -81,24 +81,39 @@
     clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, ms);
   };
 
-  /* ---------- printing ---------- */
+  /* ---------- printing, Care, the stamp ---------- */
   let printTimer = 0;
-  const printLine = (x) => {
-    const total = rows().length;
-    if (printed >= total) return false;
-    printed++;
-    section.classList.add('printing', 'cranked');
-    clearTimeout(printTimer); printTimer = setTimeout(() => section.classList.remove('printing'), 500);
-    sound.play('tick', { x, gain: .5 });
-    render(printed - 1);
-    if (printed === total) {
-      sound.play('chime', { x, delay: .2, gain: .45 });
-      note(`${PLANS[plan].title}: ${PLANS[plan].price}, all of it on the ticket. Drop a coin in for Care, or stamp it.`, 1155, 330);
-    }
-    return true;
+  const setPrinted = (n, x) => {
+    n = clamp(Math.round(n), 0, total());
+    if (n === printed) return;
+    const more = n > printed;
+    printed = n;
+    render(more ? n - 1 : -1);
+    if (!more) return;
+    section.classList.add('printing');
+    clearTimeout(printTimer); printTimer = setTimeout(() => section.classList.remove('printing'), 450);
+    sound.play('tick', { x, gain: .4 });
+    if (n === total()) sound.play('chime', { x, delay: .2, gain: .4 });
+  };
+  const setCare = (on, loud) => {
+    if (care === on) return;
+    care = on;
+    section.classList.toggle('coined', on);
+    if (on && loud) { sound.play('clink', { delay: .62, gain: .55 }); sound.play('clink', { delay: .74, gain: .3 }); sound.play('bell', { delay: .95, gain: .18 }); }
+    render();
+  };
+  const setStamp = (on, loud) => {
+    if (stamped === on) return;
+    stamped = on;
+    ink.textContent = 'RESERVED';
+    ink.classList.toggle('on', on);
+    section.classList.toggle('stamped', on);
+    cta.hidden = !on;
+    if (on && loud) sound.play('clunk', { gain: .8 });
+    render();
   };
 
-  /* ---------- the dial ---------- */
+  /* ---------- the plan ---------- */
   const paintDial = () => {
     section.classList.toggle('flagship', plan === 'flagship');
     document.getElementById('dialL').classList.toggle('on', plan === 'landing');
