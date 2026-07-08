@@ -1,7 +1,11 @@
-/* Scene 6: the ticket machine.
-   The dial picks a plan (Landing or Flagship). Turning the crank (drag it round, or click it) prints
-   the price one line at a time, onto the paper strip and onto the readable ticket beside it.
-   The coin slot adds Care, the stamp reserves the ticket in the visitor's name. */
+/* Scene 7: the box office.
+   Pinned like the stage, and the scroll runs it: the crank turns as you scroll, one turn for every line the
+   ticket prints, each line with its own price. Then a coin drops in for Care, and the stamp reserves it.
+   The dial on the machine, or the two tabs on the ticket, pick the plan. Dragging the crank round scrolls the
+   page, so turning it yourself and scrolling are the same thing.
+   On phones (and with reduced motion) nothing is pinned: the ticket prints by itself when the machine comes into view.
+   Arriving, the live box office is held still under the velvet; leaving, it slides away to the logbook while the
+   ticket is torn off and carried over. */
 (() => {
   const section = document.getElementById('ticket');
   if (!section) return;
