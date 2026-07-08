@@ -89,9 +89,11 @@
   }
 
   // scale for type that lives on the picture (1 = the picture at its own size)
+  // and --sky: how far down the screen the rooftops start, so the words above can size themselves to stay in the sky
   new ResizeObserver(() => {
     const s = (boxEl.clientWidth / IW).toFixed(4);
     boxEl.style.setProperty('--s', s); hits.style.setProperty('--s', s);
+    section.style.setProperty('--sky', Math.round(boxEl.offsetTop + 400 * s) + 'px');
   }).observe(boxEl);
 
   /* ---------- notes ---------- */
@@ -157,8 +159,8 @@
   // 3 + 4 · the chalkboard on the cobbles: prices, then a customer's words
   const board = make('wren-board', [540, 724, 134, 201],
     '<img src="art/street-board.webp" alt="" loading="lazy"><div class="wb-slate">' +
-    '<p class="wb-prices"><b>Today</b><span>Latte <i></i> 5</span><span>Pour-over <i></i> 6</span><span>Beans <i></i> 18/lb</span></p>' +
-    '<p class="wb-proof"><b>★★★★★</b>“Best pour-over on the Eastside.”<small>Mara, Kirkland</small></p></div>');
+    '<p class="wb-prices"><b>Today</b><span>Latte <i></i> $5</span><span>Pour-over <i></i> $6</span><span>Beans <i></i> $18</span></p>' +
+    '<p class="wb-proof"><b>★★★★★</b>“Best pour-over on the Eastside.”<small>Mara</small></p></div>');
   // 5 · the door: lit, with one clear thing to do
   const door = make('wren-door', [812, 620, 88, 190], '<span class="wd-order">Order ahead →</span>');
 
@@ -178,6 +180,7 @@
   const STEPS = [.07, .14, .21, .28, .35];
   const items = [...document.querySelectorAll('#fixSteps li')];
   const count = document.getElementById('fixCount');
+  const now = document.getElementById('fixNow');
   const flash = (el) => { el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl'); };
   let step = -1;
   const setStep = (n) => {
@@ -186,6 +189,8 @@
     section.dataset.step = n;
     count.textContent = `${n} / 5`;
     items.forEach((li, i) => { li.classList.toggle('done', i < n); li.classList.toggle('now', i === n - 1); });
+    // the step you're on, written out under the dots
+    now.innerHTML = n ? items[n - 1].querySelector('button').innerHTML : '<b>Scroll to fix it.</b><span>Five changes, one at a time.</span>';
     // 2 · the shutter goes up on the real place, lit from inside (and down again going back)
     if (n >= 2 && prev < 2) {
       section.classList.add('open'); shutterWell.classList.add('moving');
