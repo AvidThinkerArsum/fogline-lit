@@ -345,7 +345,7 @@
     note(`Stamped${name ? ` for <b>${esc(name)}</b>` : ''}. Nothing is charged until you’ve seen your page and love it.`, cx, cy);
   });
   add('', 'Card slot', [926, 398, 162, 34], (e, cx, cy) => {
-    sound.play('page', { x: e.clientX });
+    sound.play('clink', { x: e.clientX, gain: .4 });
     note('Different budget? Slip us your number. We’d rather scope something smart together than lose a good business over a figure. <a href="#start">Tell us →</a>', cx, cy);
   });
   add('', 'Bulb', [820, 280, 92, 136], (e, cx, cy) => { sound.play('hum', { x: e.clientX, gain: .5 }); note('It lights up while it prints. No hidden lines, no surprise fees.', cx, cy); });
