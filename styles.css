@@ -578,17 +578,57 @@ a { color: inherit; }
 
 /* Scene 6: the stage. Its styles are further down, under "The stage". */
 
-/* Scene 6: the ticket machine. The dial picks a plan, the crank prints the price line by line. */
-.tm { position: relative; display: grid; grid-template-columns: minmax(0, 44%) 1fr; grid-template-rows: auto 1fr; background: #0f1a14; }
-.tm-stage { grid-column: 1 / -1; grid-row: 1 / 3; width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 620px; --ax: .62; --ay: .5; background: #0f1a14; }
+/* Scene 7: the box office. Pinned like the stage: the scroll turns the crank, the ticket prints line by line,
+   a coin drops in for Care, the stamp comes down. The words and the ticket sit on the dark wall to the left. */
+.tm { position: relative; height: 460svh; background: transparent; color: var(--fog); }
+.tm-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0f1a14; }
+.tm-pin.held { position: fixed; top: 0; left: 0; width: 100%; } /* under the velvet as it arrives, and as it slides away to the logbook */
+.tm-stage { position: absolute; inset: 0; width: 100%; height: 100%; --ax: .62; --ay: .5; background: #0f1a14; }
 .tm-stage .stage-box > * { position: absolute; }
-.tm-head { grid-column: 1; grid-row: 1; z-index: 3; padding: clamp(3rem, 7vh, 5rem) 0 1.4rem clamp(1.5rem, 6vw, 6rem); }
-.tm-head .display { font-size: clamp(2.2rem, 3.8vw, 3.8rem); }
-.tm-how { color: var(--mist); line-height: 1.55; margin: 1rem 0 0; max-width: 30rem; }
-.tm-receipt { grid-column: 1; grid-row: 2; z-index: 3; align-self: start; padding: 0 0 2rem clamp(1.5rem, 6vw, 6rem); }
+.tm-col { position: absolute; z-index: 3; left: max(1.5rem, (100vw - 1240px) / 2); top: clamp(5.2rem, 11vh, 7rem); width: min(27vw, 23rem); }
+.tm-head { position: relative; text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+.tm-head::before { content: ""; position: absolute; inset: -12% -25% -8% -20%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(8, 12, 10, .6), rgba(8, 12, 10, 0)); }
+.tm-head .display { font-size: clamp(2rem, 3vw, 2.9rem); }
+.tm-how { color: var(--mist); line-height: 1.5; margin: .6rem 0 0; font-size: .95rem; }
+.tm-steps { margin-top: .7rem; gap: .1rem; }
+.tm-steps button { padding: .2rem 0; }
+.tm-steps li:not(.now) span { display: none; }
+.tm-receipt { margin-top: .8rem; }
+/* the plan, as two tabs on top of the ticket (the dial on the machine says the same) */
+.tm-plans { display: flex; gap: .3rem; margin: 0 0 0 .5rem; position: relative; z-index: 1; transform: rotate(-1.2deg); transform-origin: 0 100%; }
+.tm-plans button { all: unset; cursor: pointer; font: 400 .64rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .5rem .7rem .5rem; border-radius: 6px 6px 0 0;
+  color: rgba(233, 235, 230, .7); background: rgba(244, 231, 207, .1); transition: background .3s, color .3s; }
+.tm-plans button span { opacity: .7; margin-left: .25rem; }
+.tm-plans button[aria-pressed="true"] { background: #f4e7cf; color: #2b2116; }
+.tm-plans button:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 2px; }
+.tm-after { margin: .9rem 0 0; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+.tm-more { font-size: .85rem; color: var(--mist); text-decoration: underline; text-underline-offset: 3px; }
+.tm-more:hover { color: var(--fog); }
+.tm-hint { position: absolute; z-index: 3; left: 50%; bottom: 1.2rem; transform: translateX(-50%); margin: 0; font: 400 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(233, 235, 230, .55); transition: opacity .4s; pointer-events: none; }
+.tm:not([data-step="1"]) .tm-hint { opacity: 0; }
+/* the room keeps living: the lamp breathes, the Keeper's lantern flickers */
+.tm-glow { pointer-events: none; border-radius: 50%; mix-blend-mode: screen; }
+.tm-lamp { left: 76.8%; top: 11.7%; width: 17%; height: 20%; background: radial-gradient(closest-side, rgba(255, 190, 120, .42), rgba(255, 160, 80, .12) 55%, transparent); animation: cur-lamp 6s ease-in-out infinite; }
+.tm-owl-light { left: 64.4%; top: 27.8%; width: 4.6%; height: 6.8%; background: radial-gradient(closest-side, rgba(255, 205, 120, .75), rgba(255, 170, 70, .2) 55%, transparent); animation: owl-flicker 2.6s steps(12) infinite; }
+.tm.lamp-off .tm-lamp { opacity: 0; animation: none; }
+/* the crank and its handle, drawn here while they turn */
+.tm-move { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; filter: saturate(.82) hue-rotate(-10deg) brightness(.94); }
+.tm.lamp-off .tm-move { filter: saturate(.82) hue-rotate(-10deg) brightness(.42); }
+/* the coin for Care: it drops into the slot on top of the machine */
+.tm-slot { left: 72.27%; top: 32.23%; width: 3.91%; height: 10.74%; overflow: hidden; pointer-events: none; }
+.tm-coin { position: absolute; left: 50%; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 36% 32%, #fff3c4, #e5bb5c 38%, #a87c28 72%, #6d4c14); box-shadow: inset 0 0 0 1.5px rgba(110, 70, 20, .6);
+  transform: translate(-50%, -150%) rotate(-24deg) scaleX(.42); }
+.tm.coined .tm-coin { animation: coin-in .9s cubic-bezier(.5, 0, .8, .6) both; }
+@keyframes coin-in {
+  0% { opacity: 0; transform: translate(-50%, -190%) rotate(-24deg) scaleX(.42); }
+  18% { opacity: 1; }
+  78% { opacity: 1; transform: translate(-50%, -12%) rotate(-24deg) scaleX(.42); }
+  100% { opacity: 1; transform: translate(-50%, 120%) rotate(-24deg) scaleX(.42); } }
 .tm-ticket {
-  width: min(100%, 22rem); background: #f4e7cf; color: #2b2116; border-radius: 3px; padding: 1.1rem 1.2rem 1.3rem; position: relative;
-  font: 400 .8rem/1.5 var(--mono); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); transform: rotate(-1.2deg);
+  width: 100%; box-sizing: border-box; background: #f4e7cf; color: #2b2116; border-radius: 3px; padding: .95rem 1.1rem 1.15rem; position: relative;
+  font: 400 .72rem/1.45 var(--mono); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); transform: rotate(-1.2deg);
   -webkit-mask: radial-gradient(circle 5px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x;
           mask: radial-gradient(circle 5px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x;
 }
