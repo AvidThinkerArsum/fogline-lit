@@ -26,12 +26,13 @@
   const TABS = [[962, 346], [988, 410], [1014, 474], [1040, 538], [1068, 602], [1094, 674]];
 
   const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const write = (l, r) => {
+  const write = (l, r, loud = true) => {
     left.innerHTML = l; right.innerHTML = r;
-    sound.play('page', { gain: .7 }); sound.play('page', { delay: .5, gain: .5 }); sound.play('page', { delay: 1.4, gain: .5 });
+    // quiet typing for as long as the words take to appear: the question (from .5 s), then the answer (to about 2.7 s)
+    if (loud) sound.play('softtype', { delay: .45, dur: 2.2 });
   };
   write('<p class="no write">The Keeper’s log</p><p class="q write d2">Questions people ask before they trust us.</p>',
-    '<p class="a write d3">Pick a tab on the right edge. Each one is a question someone really asked, and the answer we gave them.</p>');
+    '<p class="a write d3">Pick a tab on the right edge. Each one is a question someone really asked, and the answer we gave them.</p>', false);
 
   /* ---------- notes ---------- */
   let timer = 0;
