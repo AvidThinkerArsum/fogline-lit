@@ -1740,3 +1740,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .film-still .drape, .film-still .lantern-glow.on, .film-still .cur-lamp, .film-still .cur-owl-light, .film-still .set-stars { animation: none; }
 .film-still .letter, .film-still .letter > div, .film-still .letter-mark { transition: none; animation: none; }
 .film-still .cur-hint { display: none; } /* nothing to scroll through with reduced motion */
+
+/* the stamped ticket, torn off and carried from the box office to the logbook (a copy of the one you printed) */
+.pfly-ticket { width: 17rem; height: auto; aspect-ratio: auto; margin: 0; translate: -50% -50%; background: none; box-shadow: none; border-radius: 0; overflow: visible;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .45)); }
+.pfly-ticket .tm-ticket { transform: none; font-size: .66rem; }
+.pfly-ticket .tm-row.new { animation: none; }
