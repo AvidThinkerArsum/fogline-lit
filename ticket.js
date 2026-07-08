@@ -304,9 +304,7 @@
     return el;
   };
   add('', 'Dial · pick a plan', [878, 484, 188, 188], (e, cx, cy) => {
-    plan = plan === 'landing' ? 'flagship' : 'landing';
-    paintDial(); reset();
-    sound.play('clunk', { x: e.clientX, gain: .5 });
+    setPlan(plan === 'landing' ? 'flagship' : 'landing', e.clientX);
     note(plan === 'flagship' ? 'Flagship: up to five pages and an interactive centerpiece, like the scenes on this site.' : 'Landing: one page that makes you the obvious choice.', cx, cy);
   });
 
