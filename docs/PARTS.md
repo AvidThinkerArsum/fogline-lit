@@ -96,3 +96,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **The Keeper**: 1252, 322, 214 × 352
 - **Lamp**: 96, 20, 470 × 340
 - **Window**: 1100, 0, 436 × 200
+- **Old logbooks**: 0, 96, 200 × 226
