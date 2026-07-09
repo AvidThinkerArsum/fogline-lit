@@ -95,3 +95,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Quill**: 1120, 196, 236 × 380
 - **The Keeper**: 1252, 322, 214 × 352
 - **Lamp**: 96, 20, 470 × 340
+- **Window**: 1100, 0, 436 × 200
