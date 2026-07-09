@@ -45,12 +45,23 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Going on to the box office, the velvet falls over the live stage, never a picture of it.
 - [ ] On a phone: headline, current step and the theatre fit on one screen; the address field comes after the show.
 
+## The box office
+
+- [ ] Arriving, the velvet lifts off the live box office; nothing behind it moves or jumps.
+- [ ] Scrolling: plan, printing (the crank turns once per line), Care (a coin drops in), stamp. Scrolling back runs it backwards.
+- [ ] The crank looks right all the way round: no thin spikes at the hub.
+- [ ] Both plan tabs work at any step; the ticket and the column fit a 900px-tall screen with Flagship.
+- [ ] Leaving, the strip is torn off in the machine, the ticket flies to the logbook's left page, and the two live scenes slide as one.
+- [ ] On a phone it prints by itself once in view, then adds Care and stamps.
+
 ## Scene 7 · The logbook
 
 - [ ] All six tabs write their question and answer, and the answer fits the page.
 - [ ] The quill's question lands in the form's message box.
 - [ ] On a phone, both pages and all six tabs are in view.
 - [ ] The lamp dims and comes back.
+- [ ] Changing question types softly; arriving on the page is silent.
+- [ ] Leaving for opening night, the logbook stays still under its own picture while it fades in.
 
 ## Scene 8 · Opening night
 
