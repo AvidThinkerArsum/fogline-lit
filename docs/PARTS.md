@@ -83,6 +83,9 @@ The moving tools are cut along outlines kept in `bench.js` (`TOOL`), in the same
 - **Bulb**: 820, 280, 92 × 136
 - **The Keeper**: 955, 80, 165 × 300
 - **Lamp**: 1215, 0, 321 × 190
+- **Bell**: 495, 700, 118 × 130
+
+The crank turns on a pivot at 1240, 572; the handle's tip rests at 1281, 668. The arm and the handle are cut out of the picture as two polygons (`THROW` and `HANDLE` in ticket.js); the turn is drawn in the slanted plane of the machine's side (x squashed to 0.45, sheared 0.43), and the arm shortens as it swings toward you. The coin falls into a window at 72.27%, 32.23%, 3.91 × 10.74% of the picture.
 
 ## Scene 7 · The logbook
 
