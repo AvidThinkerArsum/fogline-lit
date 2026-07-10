@@ -97,3 +97,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Lamp**: 96, 20, 470 × 340
 - **Window**: 1100, 0, 436 × 200
 - **Old logbooks**: 0, 96, 200 × 226
+
+## Scene 8 · Opening night
+
+- **Grey shop 1**: 20, 330, 190 × 480
