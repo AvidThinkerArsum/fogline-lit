@@ -101,3 +101,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 ## Scene 8 · Opening night
 
 - **Grey shop 1**: 20, 330, 190 × 480
+- **Grey shop 2**: 215, 330, 195 × 480
