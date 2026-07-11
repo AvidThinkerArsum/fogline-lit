@@ -60,6 +60,8 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Rust paint**: 674, 760, 66 × 76
 - **Blue paint**: 744, 760, 66 × 76
 - **Green paint**: 814, 760, 66 × 76
+
+The moving tools are cut along outlines kept in `bench.js` (`TOOL`), in the same picture pixels: the cup with a hole for its handle, the pencil, the bulb (glass and base), each paint jar, the tray, and each scissor blade turning on the pivot at 1184, 812.
 - **Bulb**: 922, 766, 122 × 86
 - **Scissors**: 1058, 766, 400 × 96
 
