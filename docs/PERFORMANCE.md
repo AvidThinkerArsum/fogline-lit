@@ -15,6 +15,7 @@
 - Splashes are capped at a few hundred at once and reuse the drops.
 - Steam, the lamp and the lighthouse beam are CSS animations on transform and opacity.
 - The workshop music is scheduled in short batches and stops scheduling once you leave the bench.
+- The workbench tools are cut out once, when the bench comes near, from a plain copy of the full picture. Their canvas draws only while a tool is moving and is cleared after, so a still bench costs nothing.
 
 ## The last three scenes
 
