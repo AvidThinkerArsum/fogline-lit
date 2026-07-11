@@ -225,6 +225,68 @@
   };
   const patch = (pa) => mx.drawImage(pa.c, pa.x, pa.y, pa.w, pa.h);
 
+  // the five movements (t runs 0 → 1)
+  const JAR = { rust: 705, blue: 775, green: 845.5 };
+  const MOVE = {
+    // tea: picked up, a sip, set back down on its saucer
+    tea: [2.1, (t) => {
+      const up = ez(t / .26), down = ez((t - .7) / .22);
+      let L = 40 * (up - down);
+      if (t > .92) L += 2.5 * Math.sin((t - .92) / .08 * Math.PI);
+      const sip = t > .26 && t < .7 ? -3 * Math.sin((t - .26) / .44 * Math.PI) : 0;
+      if (L > .3) {
+        patch(PATCH.cup);
+        const gr = mx.createRadialGradient(434, 660, 4, 434, 660, 66);
+        gr.addColorStop(0, '#cdb49b'); gr.addColorStop(.75, '#c2a58a'); gr.addColorStop(1, 'rgba(176, 146, 118, 0)');
+        mx.fillStyle = gr; mx.beginPath(); mx.ellipse(434, 661, 66, 11, 0, 0, 6.283); mx.fill(); // the saucer under where the cup stood
+      }
+      put(SP.cup, { dy: -L, rot: -10 * (up - down) + sip, px: 434, py: 668, lift: L });
+    }],
+    // pencil: up off the bench, over to the drawing, writes along the sign, and back
+    pencil: [3.3, (t) => {
+      const C = [311, 820], T = [134, 1], W = 32, S = [792, 463], E = [892, 463];
+      const at = (th, tip) => { const r = th * Math.PI / 180; return [tip[0] - (T[0] * Math.cos(r) - T[1] * Math.sin(r)), tip[1] - (T[0] * Math.sin(r) + T[1] * Math.cos(r))]; };
+      const ws = at(W, S), we = at(W, E), rest = [C[0], C[1] - 16];
+      let c, rot, lift;
+      if (t < .12) { const u = ez(t / .12); c = [C[0], C[1] - 16 * u]; rot = 0; lift = 16 * u; }
+      else if (t < .38) { const u = ez((t - .12) / .26); c = [rest[0] + (ws[0] - rest[0]) * u, rest[1] + (ws[1] - rest[1]) * u - 40 * Math.sin(u * Math.PI)]; rot = W * u; lift = 16 + 10 * Math.sin(u * Math.PI); }
+      else if (t < .72) {
+        const v = (t - .38) / .34, w = Math.sin(v * Math.PI * 11);
+        c = at(W + 1.5 * w, [S[0] + (E[0] - S[0]) * v, S[1] + 3 * w]); rot = W + 1.5 * w; lift = 5;
+      } else if (t < .92) { const u = ez((t - .72) / .2); c = [we[0] + (rest[0] - we[0]) * u, we[1] + (rest[1] - we[1]) * u - 40 * Math.sin(u * Math.PI)]; rot = W * (1 - u); lift = 16 + 10 * Math.sin(u * Math.PI); }
+      else { const u = ez((t - .92) / .08); c = [C[0], C[1] - 16 * (1 - u)]; rot = 0; lift = 16 * (1 - u); }
+      patch(PATCH.pencil);
+      put(SP.pencil, { dx: c[0] - C[0], dy: c[1] - C[1], rot, px: C[0], py: C[1], lift });
+    }],
+    // the bulb rocks on the bench as it's switched
+    bulb: [1.4, (t) => put(SP.bulb, { rot: 7 * Math.sin(t * Math.PI * 4) * (1 - t), px: 975, py: 846 })],
+    // the scissors snip twice
+    snip: [1.1, (t) => {
+      const a = 11 * Math.abs(Math.sin(t * Math.PI * 2));
+      patch(PATCH.blades);
+      put(SP.bladeUp, { rot: a, px: 1184, py: 812 });
+      put(SP.bladeDown, { rot: -a, px: 1184, py: 812 });
+    }],
+  };
+  // paint: the jar rocks in the tray and three drops arc over onto the awning
+  const paintMove = (key) => [2, (t) => {
+    const cx = JAR[key], col = paints[key];
+    put(SP[key], { rot: t < .7 ? 7 * Math.sin(t * Math.PI * 6) * Math.pow(1 - t / .7, 1.3) : 0, px: cx, py: 800 });
+    put(SP.tray);
+    for (let i = 0; i < 3; i++) {
+      const u = (t - (.1 + i * .11)) / .3; if (u < 0) continue;
+      const to = [735 + i * 105, 508 + (i % 2) * 10];
+      mx.fillStyle = col;
+      if (u < 1) {
+        const x = cx + (to[0] - cx) * u, y = 765 + (to[1] - 765) * u - 120 * Math.sin(u * Math.PI);
+        mx.beginPath(); mx.ellipse(x, y, 4.5, 5.5, 0, 0, 6.283); mx.fill();
+      } else {
+        const v = Math.min(1, (u - 1) / .9); mx.globalAlpha = 1 - v;
+        mx.beginPath(); mx.ellipse(to[0], to[1], 4 + 9 * v, 2.5 + 4 * v, 0, 0, 6.283); mx.fill(); mx.globalAlpha = 1;
+      }
+    }
+  }];
+
   /* ---------- the five steps, one per stretch of scroll ----------
      Each step is a state, so scrolling back up takes the drawing back too. */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
