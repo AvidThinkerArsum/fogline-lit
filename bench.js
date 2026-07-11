@@ -291,6 +291,12 @@
     if (runs.size) mraf = requestAnimationFrame(loop);
     else { mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mover.width, mover.height); mraf = 0; }
   };
+  // scrolled away mid-movement: stop, and leave the bench as the picture has it
+  new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting) || !runs.size) return;
+    runs.clear(); tellMoving(); cancelAnimationFrame(mraf); mraf = 0;
+    mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mover.width, mover.height);
+  }).observe(section);
   const motion = (key, spec, x = null) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     prep(); if (!SP.cup) return;
