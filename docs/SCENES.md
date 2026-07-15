@@ -81,7 +81,8 @@ Scrolling runs it in four steps: pick a plan, watch it print (the crank turns on
 - **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
 - **Crank**: drag it round to move through the printing (one turn, one line). A click goes to the next step.
 - **Bell**: a note linking to the logbook, for questions before buying.
-- **Paper strip**: grows out of the slot as the ticket prints, with faint lines of type on it. It is cut from the picture itself so the colour matches.
+- **Paper strip**: the picture's own curl of paper, carried on as the ticket prints: along the counter, over its edge and down its front, in shadow there, with faint lines of type and the stamp near its end.
+- **Leaving**: the stamped ticket rises out of the column and stays in front of the machine; the box office slides away with it, and the logbook comes in.
 - **Ticket**: the readable copy beside the machine, line for line the same as the pricing section.
 - **Bulb**: glows while the machine prints.
 - **Coin slot**: adds or removes Care, $54 a month; the coin drops in.
@@ -94,7 +95,7 @@ On phones and with reduced motion the scene isn't pinned: it prints by itself on
 
 ## Scene 7 · The logbook
 
-Six paper tabs stick out of the right-hand page. Each is one question; clicking it writes the question on the left page and the answer on the right, a line at a time, as if by quill.
+Six paper tabs stick out of the right-hand page. Each is one question; clicking it types the question on the left page and then the answer on the right, a line at a time, left to right; the longer answer types quicker.
 - **AI?**: "Made with AI. Won't it look generic?"
 - **Time**: how long it takes.
 - **You**: what the business needs to give us.
