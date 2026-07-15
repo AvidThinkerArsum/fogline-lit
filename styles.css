@@ -668,8 +668,7 @@ a { color: inherit; }
   border: calc(var(--s, 1) * 2px) solid #a8332a; border-radius: 4px; padding: .2em .1em; opacity: 0; mix-blend-mode: multiply; transition: opacity .2s; }
 .tm-stamp-ink.on { opacity: .8; }
 /* torn off as you leave for the logbook: the strip in the machine is short again */
-.tm.torn .tm-paper { height: 12.7% !important; }
-.tm.torn .tm-paper::before, .tm.torn .tm-stamp-ink { opacity: 0; }
+.tm.torn .tm-stamp-ink { opacity: 0; }
 .tm-ticket, .tm-plans { transition: opacity .4s; }
 .tm.torn .tm-ticket, .tm.torn .tm-plans { opacity: 0; } /* it's the one in the air now */
 .tm-dim { inset: 0; background: rgba(4, 6, 4, .55); opacity: 0; transition: opacity .35s; pointer-events: none; }
