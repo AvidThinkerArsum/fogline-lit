@@ -14,7 +14,6 @@
   const boxEl = document.getElementById('tmBox');
   const bubble = document.getElementById('tmBubble');
   const ticket = document.getElementById('tmTicket');
-  const paper = document.getElementById('tmPaper');
   const ink = document.getElementById('tmInk');
   const cta = document.getElementById('tmCta');
   const mover = document.getElementById('tmMove');
