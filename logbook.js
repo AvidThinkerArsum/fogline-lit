@@ -26,10 +26,38 @@
   const TABS = [[962, 346], [988, 410], [1014, 474], [1040, 538], [1068, 602], [1094, 674]];
 
   const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // each paragraph is typed a line at a time, left to right: the question at a steady pace, the longer answer
+  // on the right-hand page quicker. The lines are found after layout, so they break exactly where the page does.
+  const lineUp = (p) => {
+    const words = p.textContent.trim().split(/\s+/);
+    p.innerHTML = words.map((w) => `<span class="wd">${esc(w)}</span>`).join(' ');
+    const lines = [];
+    let top = null;
+    p.querySelectorAll('.wd').forEach((s) => {
+      if (top === null || Math.abs(s.offsetTop - top) > 2) { lines.push([]); top = s.offsetTop; }
+      lines[lines.length - 1].push(s.textContent);
+    });
+    p.innerHTML = lines.map((l) => `<span class="ln">${esc(l.join(' '))}</span>`).join('');
+    return [...p.querySelectorAll('.ln')];
+  };
+  const typeOut = (page, start, perChar, min) => {
+    let t = start;
+    page.querySelectorAll('.write').forEach((p) => {
+      lineUp(p).forEach((ln) => {
+        const d = Math.max(min, ln.textContent.length * perChar);
+        ln.style.animation = `write ${d.toFixed(2)}s linear ${t.toFixed(2)}s forwards`;
+        t += d + .06;
+      });
+      t += .12;
+    });
+    return t;
+  };
   const write = (l, r, loud = true) => {
     left.innerHTML = l; right.innerHTML = r;
-    // quiet typing for as long as the words take to appear: the question (from .5 s), then the answer (to about 2.7 s)
-    if (loud) sound.play('softtype', { delay: .45, dur: 2.2 });
+    const mid = typeOut(left, .15, .035, .28);
+    const end = typeOut(right, mid + .1, .02, .22);
+    // quiet typing for exactly as long as the words take to appear
+    if (loud) sound.play('softtype', { delay: .1, dur: end - .1 });
   };
   write('<p class="no write">The Keeper’s log</p><p class="q write d2">Questions people ask before they trust us.</p>',
     '<p class="a write d3">Pick a tab on the right edge. Each one is a question someone really asked, and the answer we gave them.</p>', false);
