@@ -108,3 +108,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Grey shop 6**: 1330, 330, 190 × 480
 - **The sign**: 690, 548, 168 × 84
 - **Upstairs window**: 684, 392, 158 × 134
+- **Lamppost**: 474, 506, 80 × 360
