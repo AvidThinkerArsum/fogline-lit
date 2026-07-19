@@ -106,3 +106,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **Grey shop 4**: 935, 330, 195 × 480
 - **Grey shop 5**: 1135, 330, 190 × 480
 - **Grey shop 6**: 1330, 330, 190 × 480
+- **The sign**: 690, 548, 168 × 84
