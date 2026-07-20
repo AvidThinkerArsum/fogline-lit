@@ -1185,6 +1185,8 @@ html[data-motion="off"] .card::after { display: none; }
 
 /* Main Street: one pinned scene. The stage fills the screen; the camera walks in through your door. */
 .pass.street { pointer-events: auto; z-index: 2; background: transparent; padding: 0; }
+.pass.street.passed { pointer-events: none; }
+.street-pin > .bubble { position: absolute; z-index: 8; }
 .street .street-stage { position: absolute; inset: 0; width: auto; height: auto; max-height: none; min-height: 0; aspect-ratio: auto; margin: 0; transform-origin: 0 0; }
 .street .pl { z-index: 6; }
 .street-head { position: absolute; z-index: 5; left: max(1.5rem, (100vw - 1240px) / 2); top: 5.4rem; max-width: min(38rem, 42vw); pointer-events: none; text-shadow: 0 2px 22px rgba(4, 9, 14, .75); }

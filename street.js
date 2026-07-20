@@ -9,6 +9,8 @@
   const boxEl = document.getElementById('streetBox');
   const hits = document.getElementById('streetHits');
   const bubble = document.getElementById('streetBubble');
+  // notes sit above the headline and the step panel, not underneath them (the stage fills the pin, so positions hold)
+  section.querySelector('.street-pin').append(bubble);
   const shutterWell = stage.querySelector('.shutter-well');
   const sound = window.FogSound || { play() {} };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
@@ -242,6 +244,8 @@
     setStep(STEPS.filter((t) => p >= t).length);
     // once the doorway has taken over, the street steps aside so the cabinet underneath shows through at the end
     stage.style.visibility = p > .955 ? 'hidden' : '';
+    // ...and stops taking clicks, or its last frame would sit invisibly over the cabinet
+    section.classList.toggle('passed', p > .955);
     const u = Math.min(1, Math.max(0, (p - .659) / (.833 - .659))), z = Math.pow(5, u * u * (3 - 2 * u));
     if (Math.abs(z - walked) < .001) return;
     walked = z;
