@@ -109,3 +109,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **The sign**: 690, 548, 168 × 84
 - **Upstairs window**: 684, 392, 158 × 134
 - **Lamppost**: 474, 506, 80 × 360
+- **The Keeper**: 930, 684, 96 × 152
