@@ -112,3 +112,7 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 - **The Keeper**: 930, 684, 96 × 152
 - **The lighthouse**: 1250, 80, 90 × 90
 - **Your door**: 826, 626, 74 × 178
+
+## Scene 9 · Goodnight
+
+- **The Keeper, asleep**: 466, 110, 440 × 420
