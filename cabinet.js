@@ -1,6 +1,8 @@
-/* Scene 3: the cabinet.
+/* Scene 4: the cabinet.
    Eight glass domes over one picture. Seven hold pages we built: click one and the view leans in,
-   then the live page opens. The eighth is empty, with a card that takes the visitor's name. */
+   then the live page opens. The eighth is empty, with a card that takes the visitor's name.
+   Scrolling gives the tour without a click: one dome's real first screen rises out of its glass,
+   the other six light up, then the empty one. */
 (() => {
   const section = document.getElementById('cabinet');
   const stage = document.getElementById('cabStage');
@@ -38,6 +40,8 @@
   /* ---------- the empty dome's card ---------- */
   const paintCard = () => {
     cardName.textContent = name ? `${name}, next` : '';
+    const fly = document.getElementById('flyName'); // the same card, flying to the workbench
+    if (fly) fly.textContent = name;
     card.classList.toggle('on', !!name);
   };
   document.addEventListener('fogline-name', (e) => { name = e.detail || ''; paintCard(); });
@@ -56,11 +60,12 @@
   ];
   let zoomed = false;
   const zoomTo = (ix, iy) => {
+    boxEl.style.transform = '';
     boxEl.style.transformOrigin = `${ix / IW * 100}% ${iy / IH * 100}%`;
     section.classList.add('zoomed'); zoomed = true;
     bubble.hidden = true;
   };
-  const zoomOut = () => { section.classList.remove('zoomed'); zoomed = false; };
+  const zoomOut = () => { section.classList.remove('zoomed'); zoomed = false; requestAnimationFrame(() => window.dispatchEvent(new Event('scroll'))); };
   const modal = document.getElementById('modal');
   modal?.addEventListener('close', () => setTimeout(zoomOut, 150));
 
@@ -94,6 +99,84 @@
     wrap.append(b, plaque);
     boxEl.append(wrap);
   });
+
+  /* ---------- the tour: scrolling leans into one dome, then lights the rest ---------- */
+  // Ondine's real first screen, in a small browser frame that rises out of its glass
+  const first = domes[0];
+  const screen = document.createElement('a');
+  screen.className = 'dome-screen'; screen.href = `https://avidthinkerarsum.github.io/${first.slug}/`;
+  screen.target = '_blank'; screen.rel = 'noopener'; screen.tabIndex = -1; screen.setAttribute('aria-hidden', 'true');
+  screen.style.cssText = pct(first.b[0] + first.b[2] / 2 - 160, first.b[1] + 40, 320, 214);
+  screen.innerHTML = `<span class="ds-bar"><i></i><i></i><i></i><b>${first.slug}</b></span><img src="art/work/${first.slug}.webp" alt="" loading="lazy">`;
+  screen.addEventListener('click', (e) => { e.preventDefault(); sound.play('whoosh', { gain: .6 }); window.FogPreview?.(first.name, screen.href); });
+  boxEl.append(screen);
+  const wraps = [...boxEl.querySelectorAll('.dome-wrap')];
+  const now = document.getElementById('cabNow');
+  const lines = [
+    'Scroll to look closer, or click a dome.',
+    `${first.name}, a watchmaker. A live page, not a mock-up. <a href="#" data-open="0">Step inside →</a>`,
+    'Six more, each for a different trade. Click any of them. They all work.',
+  ];
+  let phase = -1, litCount = -1;
+  const setPhase = (n) => {
+    if (n === phase) return; phase = n;
+    section.dataset.tour = n;
+    if (n < 3) now.innerHTML = lines[n];
+    else now.innerHTML = name ? `The eighth dome already has <b>${esc(name)}</b> on its card. <a href="#start">Claim it →</a>` : 'The eighth dome is empty. It’s for you. <a href="#start">Claim it →</a>';
+  };
+  // while the camera is in close, the words move under the page that rose
+  const cap = document.createElement('p');
+  cap.className = 'cab-cap'; cap.innerHTML = lines[1];
+  section.querySelector('.cab-pin').append(cap);
+  [now, cap].forEach((el) => el.addEventListener('click', (e) => { if (e.target.dataset.open) { e.preventDefault(); screen.click(); } }));
+  setPhase(0);
+
+  const ease = (t) => t * t * (3 - 2 * t);
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const tour = () => {
+    if (reduced || zoomed) return;
+    const r = section.getBoundingClientRect(), run = section.offsetHeight - innerHeight;
+    if (run < 10) return;
+    const p = clamp(-r.top / run);
+    // lean in (.1 → .22), hold while the page rises (.2 → .34), lean out (.42 → .52).
+    // Phones show the cabinet small already: no lean, and the page rises in the middle of the screen instead
+    const narrow = innerWidth <= 760 || innerWidth / innerHeight < 1.2;
+    const z = narrow ? 0 : ease(clamp((p - .1) / .12)) * (1 - ease(clamp((p - .42) / .1)));
+    if (narrow) {
+      const br = boxEl.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      const w = sr.width * .88, h = w * 214 / 320;
+      screen.style.left = ((sr.left + (sr.width - w) / 2 - br.left) / br.width * 100) + '%';
+      screen.style.top = ((sr.top + sr.height * .42 - h / 2 - br.top) / br.height * 100) + '%';
+      screen.style.width = (w / br.width * 100) + '%'; screen.style.height = (h / br.height * 100) + '%';
+      screen.dataset.placed = 1;
+    } else if (screen.dataset.placed) { screen.style.cssText = pct(first.b[0] + first.b[2] / 2 - 160, first.b[1] + 40, 320, 214); delete screen.dataset.placed; }
+    const sc = 1 + z * 1.5, [x, y, w, h] = first.b;
+    boxEl.style.transformOrigin = `${(x + w / 2) / IW * 100}% ${(y + h / 2) / IH * 100}%`;
+    boxEl.style.transform = z > .001 ? `scale(${sc.toFixed(4)})` : '';
+    const rise = ease(clamp((p - .2) / .12)) * (1 - ease(clamp((p - .4) / .06)));
+    screen.style.opacity = rise.toFixed(3);
+    screen.style.transform = `translateY(${((1 - rise) * 30).toFixed(1)}%) scale(${(.35 + rise * .65).toFixed(3)})`;
+    screen.style.pointerEvents = rise > .9 ? 'auto' : 'none';
+    if (rise > .5 && !screen.dataset.rang) { screen.dataset.rang = 1; sound.play('chime', { gain: .35 }); }
+    if (rise < .1) delete screen.dataset.rang;
+    // the other six light up one at a time (.54 → .78), then the empty dome (.84)
+    const lit = p < .54 ? 0 : Math.min(6, 1 + Math.floor((p - .54) / .04));
+    if (lit !== litCount) {
+      if (lit > litCount && litCount >= 0 && lit > 0) sound.play('chime', { gain: .14 });
+      litCount = lit;
+      wraps.forEach((wr, i) => wr.classList.toggle('lit', lit > 0 && i <= lit && i < 7));
+    }
+    const last = p >= .84;
+    wraps[7]?.classList.toggle('lit', last);
+    if (last && phase !== 3) sound.play('bell', { gain: .35 });
+    setPhase(last ? 3 : p >= .54 ? 2 : p >= .2 && p < .5 ? 1 : 0);
+    section.classList.toggle('leaning', z > .05);
+    section.classList.toggle('showing', rise > .6);
+  };
+  let rq = 0;
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; tour(); }); }, { passive: true });
+  addEventListener('resize', tour);
+  tour();
 
   /* ---------- the rest of the cabinet ---------- */
   let lights = true;
