@@ -166,6 +166,13 @@
   // 5 · the door: lit, with one clear thing to do
   const door = make('wren-door', [812, 620, 88, 190], '<span class="wd-order">Order ahead →</span>');
 
+  // the way in: the door itself, cut out so it can swing open (hinged on the right, outward, like a real shop door),
+  // with the lit room behind it and its light spilling onto the cobbles
+  const entry = make('wren-entry', [820, 622, 74, 184],
+    '<div class="we-inside"></div><div class="we-leaf"></div>');
+  const spill = make('wren-spill', [760, 790, 200, 90]);
+  const leaf = entry.querySelector('.we-leaf'), inside = entry.querySelector('.we-inside');
+
   const animateTo = (to, done) => {
     const from = +(shutterWell.style.getPropertyValue('--lift') || 0);
     if (reduced) { shutterWell.style.setProperty('--lift', to); done?.(); return; }
@@ -234,19 +241,29 @@
     hits.append(b);
   });
 
-  /* ---------- scrolling on: five steps, then the camera walks to the door ---------- */
-  const DOOR = [855, 712];
-  let walked = -1;
+  /* ---------- scrolling on: five steps, then the door opens and the camera walks through it ---------- */
+  const DOOR = [857, 716];
+  const ease = (t) => t * t * (3 - 2 * t);
+  let walked = -1, opened = false;
   if (reduced) setStep(5);
   else setStep(0);
   section.addEventListener('pass', (e) => {
     const p = e.detail;
     setStep(STEPS.filter((t) => p >= t).length);
     // once the doorway has taken over, the street steps aside so the cabinet underneath shows through at the end
-    stage.style.visibility = p > .955 ? 'hidden' : '';
+    stage.style.visibility = p > .93 ? 'hidden' : '';
     // ...and stops taking clicks, or its last frame would sit invisibly over the cabinet
-    section.classList.toggle('passed', p > .955);
-    const u = Math.min(1, Math.max(0, (p - .659) / (.833 - .659))), z = Math.pow(5, u * u * (3 - 2 * u));
+    section.classList.toggle('passed', p > .93);
+    // the door swings open (.58 → .68), with a creak and the shop bell the first time
+    const o = ease(Math.min(1, Math.max(0, (p - .58) / .1)));
+    leaf.style.transform = `rotateY(${(o * 78).toFixed(2)}deg)`;
+    leaf.style.filter = `brightness(${(1 - o * .45).toFixed(3)})`;
+    inside.style.opacity = spill.style.opacity = Math.min(1, o * 1.6).toFixed(3);
+    section.classList.toggle('entering', o > 0);
+    if (o > .05 && !opened) { opened = true; sound.play('creak', { gain: .7 }); sound.play('bell', { delay: .35, gain: .35 }); }
+    else if (o === 0) opened = false;
+    // then the camera walks to the doorway and through it (.64 → .9)
+    const u = Math.min(1, Math.max(0, (p - .64) / (.9 - .64))), z = Math.pow(9, ease(u));
     if (Math.abs(z - walked) < .001) return;
     walked = z;
     if (z <= 1.0005) { stage.style.transform = ''; return; }
