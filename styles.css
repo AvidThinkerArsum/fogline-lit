@@ -258,10 +258,16 @@ a { color: inherit; }
      a shadow along the top of each groove and a faint catch of light on its lower lip */
   font: 700 calc(var(--s, 1) * 11.5px) / 1.08 "Cinzel", "Trajan Pro", "Times New Roman", serif;
   letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; align-content: center; gap: calc(var(--s, 1) * 1.5px);
-  color: #c3c6d2;
-  text-shadow: 0 calc(var(--s, 1) * -1px) 0 rgba(8, 10, 18, .85), 0 calc(var(--s, 1) * 1px) 0 rgba(255, 255, 255, .16), 0 0 calc(var(--s, 1) * 2px) rgba(8, 10, 18, .35);
 }
-.sign span { display: block; justify-self: center; }
+/* each line is cut into the plaque: the groove is in shadow at the top and catches a little
+   light toward the bottom, and the lower lip of the cut shines (a lighter copy set 1px lower, behind) */
+.sign span { display: block; justify-self: center; position: relative; isolation: isolate;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(180deg, #14161e 0%, #1d2029 38%, #343848 78%, #4a4f63 100%); }
+.sign span::before { content: attr(data-t); position: absolute; inset: 0; z-index: -1;
+  color: rgba(206, 211, 226, .58); transform: translateY(calc(var(--s, 1) * 1px)); filter: blur(calc(var(--s, 1) * .25px)); }
+.sign span::after { content: attr(data-t); position: absolute; inset: 0; z-index: -1;
+  color: rgba(6, 8, 14, .7); transform: translateY(calc(var(--s, 1) * -.7px)); }
 .sign.knock { animation: knock .4s; }
 @keyframes knock { 30% { transform: translateX(-2px); } 60% { transform: translateX(2px); } }
 .shop-hit { position: absolute; pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
