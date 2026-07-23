@@ -134,7 +134,7 @@
   }));
 
   // Submissions are delivered to the studio inbox by FormSubmit (formsubmit.co).
-  const ENDPOINT = 'https://formsubmit.co/ajax/egabanez@hotmail.com';
+  const ENDPOINT = 'https://formsubmit.co/ajax/arsumnadeemch16203@gmail.com';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
