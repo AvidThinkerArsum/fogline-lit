@@ -108,7 +108,7 @@
   shutterHit.innerHTML = '<span class="shutter-hint">Drag up</span>';
   hits.append(shutterHit);
 
-  const openShop = () => {
+  const openShop = (quiet) => {
     if (open) return;
     open = true;
     section.classList.add('open');
@@ -117,7 +117,7 @@
     const c = fog.at(770, 600);
     fog.wipe(c.x, c.y, 260 * (boxEl.clientWidth / IW), .9);
     const who = name ? `<b>${esc(name)}</b>` : 'Yours';
-    setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.`, 770, 520), 500);
+    if (!quiet) setTimeout(() => note(`There it is. ${who}: warm, specific, and impossible to mistake for the shop next door.`, 770, 520), 500);
     memoryBtn.hidden = false;
     shutterHit.setAttribute('aria-label', 'Your shop');
   };
@@ -163,7 +163,7 @@
   /* ---------- the other things on your shop ---------- */
   const extra = [
     { b: [700, 552, 145, 66], label: 'Your sign', say: () => name ? `<b>${esc(name)}</b>, in hand-lettered chalk. Not “Welcome to our website”.` : 'A blank sign, waiting for your name. Type it at the top of the page.', snd: 'page' },
-    { b: [818, 626, 76, 178], label: 'Door', say: () => open ? 'Come in and see the work. <a href="#work">Open it →</a>' : 'Locked. Pull the shutter up first.', snd: 'creak', ms: 6500 },
+    { b: [818, 626, 76, 178], label: 'Door', say: () => open ? 'Come in and see the work. Keep scrolling, or <a href="#cabinet">step inside →</a>' : 'Locked. Pull the shutter up first.', snd: 'creak', ms: 6500 },
     { b: [722, 168, 92, 154], label: 'The Keeper', say: () => open ? 'Told you. That’s the one people remember.' : 'This one’s yours. I’ve kept it warm for you.', snd: 'hoot' },
   ];
   extra.forEach((p) => {
@@ -221,6 +221,25 @@
     setTimeout(startTest, 500);
   });
   memoryBtn.addEventListener('click', startTest);
+
+  /* ---------- scrolling on: the shutter goes up by itself, and the camera walks to your door ---------- */
+  const DOOR = [855, 712];
+  let walked = -1;
+  section.addEventListener('pass', (e) => {
+    const p = e.detail;
+    if (p > .36 && !open && !drag) animateTo(1, () => openShop(true));
+    // once the doorway has taken over, the street steps aside so the cabinet underneath shows through at the end
+    stage.style.visibility = p > .93 ? 'hidden' : '';
+    memoryBtn.style.visibility = p > .45 ? 'hidden' : '';
+    const u = Math.min(1, Math.max(0, (p - .47) / (.74 - .47))), z = Math.pow(5, u * u * (3 - 2 * u));
+    if (Math.abs(z - walked) < .001) return;
+    walked = z;
+    if (z <= 1.0005) { stage.style.transform = ''; return; }
+    bubble.hidden = true;
+    const ox = boxEl.offsetLeft + DOOR[0] / IW * boxEl.offsetWidth, oy = boxEl.offsetTop + DOOR[1] / IH * boxEl.offsetHeight;
+    stage.style.transformOrigin = `${ox}px ${oy}px`;
+    stage.style.transform = `scale(${z.toFixed(4)})`;
+  });
 
   paintName();
 })();
