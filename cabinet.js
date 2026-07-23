@@ -45,13 +45,13 @@
 
   /* ---------- the domes ---------- */
   const domes = [
-    { name: 'Ondine', what: 'Watchmaker', b: [628, 378, 175, 228] },
-    { name: 'Vauclère', what: 'Automaker', b: [826, 378, 186, 228] },
-    { name: 'Vesper', what: 'Cascades retreat', b: [1030, 378, 190, 228] },
-    { name: 'Longlight', what: 'Wedding barn', b: [1236, 378, 184, 228] },
-    { name: 'Thornfield', what: 'Wedding venue', b: [626, 645, 182, 247] },
-    { name: 'Halden', what: 'Landscaper', b: [826, 645, 186, 247] },
-    { name: 'Fernwright', what: 'Remodeler', b: [1030, 645, 190, 247] },
+    { name: 'Ondine', slug: 'ondine', what: 'Watchmaker', b: [628, 378, 175, 228] },
+    { name: 'Vauclère', slug: 'vauclere', what: 'Automaker', b: [826, 378, 186, 228] },
+    { name: 'Vesper', slug: 'vesper', what: 'Cascades retreat', b: [1030, 378, 190, 228] },
+    { name: 'Longlight', slug: 'longlight', what: 'Wedding barn', b: [1236, 378, 184, 228] },
+    { name: 'Thornfield', slug: 'thornfield', what: 'Wedding venue', b: [626, 645, 182, 247] },
+    { name: 'Halden', slug: 'halden', what: 'Landscaper', b: [826, 645, 186, 247] },
+    { name: 'Fernwright', slug: 'fernwright', what: 'Remodeler', b: [1030, 645, 190, 247] },
     { name: null, what: 'Yours, next', b: [1234, 645, 186, 247] },
   ];
   let zoomed = false;
@@ -85,12 +85,11 @@
       }
       b.classList.add('seen');
       sound.play('whoosh', { x: e.clientX, gain: .6 });
-      const target = document.querySelector(`.card-hit[data-name="${d.name}"]`);
+      const url = `https://avidthinkerarsum.github.io/${d.slug}/`, show = () => window.FogPreview?.(d.name, url);
       // phones open the page in a new tab, which must happen straight from the tap
-      if (innerWidth < 760 || !modal?.showModal) { target?.click(); return; }
-      if (reduced) { target?.click(); return; }
+      if (innerWidth < 760 || !modal?.showModal || reduced) { show(); return; }
       zoomTo(x + w / 2, y + h / 2);
-      setTimeout(() => target?.click(), 850);
+      setTimeout(show, 850);
     });
     wrap.append(b, plaque);
     boxEl.append(wrap);

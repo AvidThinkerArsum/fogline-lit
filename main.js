@@ -61,66 +61,21 @@
   setTimeout(() => document.querySelector('.hero .eyebrow')?.classList.add('in'), 60);
   setTimeout(() => document.querySelectorAll('.hero .reveal').forEach((el) => el.classList.add('in')), reduced ? 60 : 1700);
 
-  /* ---------- Work filter tabs ---------- */
-  const tabs = document.querySelectorAll('.tabs [role=tab]');
-  const cards = document.querySelectorAll('.card');
-  tabs.forEach((tab) => tab.addEventListener('click', () => {
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-    const f = tab.dataset.filter;
-    cards.forEach((c) => {
-      const show = f === 'all' || c.dataset.cat === f || c.dataset.cat === 'yours';
-      c.classList.toggle('hide', !show);
-    });
-  }));
-
-  /* ---------- Demo cards: 3D tilt ---------- */
-  if (!reduced && matchMedia('(hover: hover)').matches) {
-    cards.forEach((c) => {
-      c.addEventListener('pointermove', (e) => {
-        const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.classList.add('tilting');
-        c.style.transform = `rotateX(${(.5 - y) * 9}deg) rotateY(${(x - .5) * 11}deg) translateY(-4px)`;
-        c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
-      });
-      c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.transform = ''; });
-    });
-  }
-
   /* ---------- Live preview modal ---------- */
   const modal = document.getElementById('modal');
   const frameEl = document.getElementById('modalFrame');
-  document.querySelectorAll('.card-hit[data-url]').forEach((b) => b.addEventListener('click', () => {
-    const url = b.dataset.url;
+  // a live page in a window over this one (phones get a new tab, opened straight from the tap)
+  window.FogPreview = (name, url) => {
     if (innerWidth < 760 || !modal.showModal) { open(url, '_blank', 'noopener'); return; }
-    document.getElementById('modalTitle').textContent = b.dataset.name + ' — live';
+    document.getElementById('modalTitle').textContent = name + ' — live';
     document.getElementById('modalOpen').href = url;
     frameEl.src = url;
     modal.showModal();
-  }));
+  };
   const closeModal = () => { modal.close(); };
   document.getElementById('modalClose').addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   modal.addEventListener('close', () => { frameEl.src = 'about:blank'; });
-
-  /* ---------- Process: stacked cards recede as the next one arrives ---------- */
-  const steps = [...document.querySelectorAll('.step')];
-  const onStack = () => {
-    if (reduced) return;
-    steps.forEach((card, i) => {
-      const next = steps[i + 1];
-      if (!next) { card.style.transform = ''; card.style.filter = ''; return; }
-      const top = card.getBoundingClientRect().top;
-      const nTop = next.getBoundingClientRect().top;
-      // 0 when the next card is a full screen away, 1 when it has landed on top
-      const p = Math.min(1, Math.max(0, 1 - (nTop - top) / innerHeight));
-      card.style.transform = `scale(${1 - p * 0.06}) translateY(${-p * 18}px)`;
-      card.style.filter = `brightness(${1 - p * 0.45}) saturate(${1 - p * 0.3})`;
-    });
-  };
-  let stackRaf = 0;
-  addEventListener('scroll', () => { if (!stackRaf) stackRaf = requestAnimationFrame(() => { stackRaf = 0; onStack(); }); }, { passive: true });
-  addEventListener('resize', onStack); onStack();
 
   /* ---------- Contact form ---------- */
   const form = document.getElementById('form');
@@ -169,46 +124,6 @@
     }
   });
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-
-  /* ---------- Show the math: the receipt prints line by line, total counts up ---------- */
-  document.querySelectorAll('.math').forEach((d) => {
-    const wrap = d.querySelector('.receipt-wrap');
-    const paper = wrap && wrap.firstElementChild;
-    if (!paper) return;
-    let job = 0;
-    d.addEventListener('toggle', async () => {
-      const mine = ++job;
-      if (!d.open || reduced) { wrap.style.height = ''; return; }
-      const lines = [...paper.querySelectorAll('.r-head, .r-meta, .r-sub, dl > div, .r-foot')];
-      const totalDd = paper.querySelector('.total dd');
-      const final = totalDd ? totalDd.textContent : '';
-      const target = +final.replace(/[^0-9]/g, '');
-      wrap.style.height = '0px';
-      await new Promise((r) => setTimeout(r, 120));
-      for (const line of lines) {
-        if (mine !== job) return;
-        const bottom = line.getBoundingClientRect().bottom - paper.getBoundingClientRect().top + 8;
-        wrap.style.height = bottom + 'px';
-        if (line.classList.contains('total') && totalDd && target) {
-          const t0 = performance.now();
-          await new Promise((done) => {
-            const tick = () => {
-              const k = Math.min(1, (performance.now() - t0) / 650);
-              totalDd.textContent = '$' + Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
-              k < 1 && mine === job ? setTimeout(tick, 16) : done();
-            };
-            tick();
-          });
-          totalDd.textContent = final;
-        } else {
-          await new Promise((r) => setTimeout(r, line.matches('dl > div') ? 170 : 110));
-        }
-      }
-      if (mine !== job) return;
-      wrap.style.height = paper.offsetHeight + 'px';
-      setTimeout(() => { if (mine === job) wrap.style.height = ''; }, 200);
-    });
-  });
 
   /* ---------- Pause motion: a switch for people who'd rather the page sat still ---------- */
   const motion = document.getElementById('motion');
