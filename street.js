@@ -76,7 +76,7 @@
   ];
   let li = 0, knocks = 0;
   const signEls = signs.map(([x, w]) => {
-    const p = document.createElement('p'); p.className = 'sign'; p.innerHTML = '<span>Welcome to</span><span>our website</span>';
+    const p = document.createElement('p'); p.className = 'sign'; p.innerHTML = '<span data-t="Welcome to">Welcome to</span><span data-t="our website">our website</span>';
     p.setAttribute('aria-hidden', 'true'); p.style.cssText = pct(x, 576, w, 32); boxEl.append(p); return p;
   });
   shops.forEach(([x, w], i) => {
