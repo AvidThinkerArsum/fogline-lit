@@ -1277,3 +1277,5 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .pw-word > span.on { text-shadow: 0 0 14px rgba(255, 196, 110, .28); animation: ignite .5s ease-out; }
 .pw-answer .pw-word > span.on { text-shadow: 0 0 16px rgba(255, 206, 130, .4); }
 @keyframes ignite { from { color: #fffaf0; } }
+/* the gold flash is a glow, not a card: the same size as the screen, fading to nothing before its edges */
+.pf-bloom { inset: 0; background: radial-gradient(circle 78vmax at 50% 50%, #fff6e0 0%, #ffd690 26%, #e9a24f 52%, rgba(201, 128, 62, .85) 74%, rgba(58, 36, 20, 0) 100%); }
