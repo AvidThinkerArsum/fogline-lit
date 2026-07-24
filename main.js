@@ -162,7 +162,9 @@
     } catch (err) {
       btn.disabled = false; btn.querySelector('.label').textContent = 'Send it to Fogline';
       status.className = 'form-status err';
-      status.innerHTML = 'That didn’t go through. Please try again, or call or text <a href="tel:+12066054813">(206) 605-4813</a>.';
+      // FormSubmit's own reason (e.g. the inbox hasn't activated the form yet) is worth showing as-is
+      if (/activat/i.test(err.message)) { status.textContent = err.message; return; }
+      status.innerHTML = 'That didn’t go through. Please try again, or call or text <a href="tel:+18402056625">(840) 205-6625</a>.';
     }
   });
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
