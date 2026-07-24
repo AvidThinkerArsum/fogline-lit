@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222a">
+<link rel="stylesheet" href="styles.css?v=20261222h">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -146,7 +146,7 @@
       <div class="bubble" id="streetBubble" role="status" aria-live="polite" hidden><p></p></div>
     </div>
     <div class="street-ray" aria-hidden="true"></div>
-    <div class="street-head" data-k="0 1 1, .614 1 1, .659 1 0">
+    <div class="street-head" data-k="0 1 1, .55 1 1, .59 1 0">
       <div class="arrive">
         <p class="eyebrow">Main Street, 6:40 pm</p>
         <h2 class="display" id="street-title">Six shops say<br> <em>“Welcome to our website.”</em></h2>
@@ -154,7 +154,7 @@
         <p class="street-how mono">Scroll to fix it. Knock on the grey shops.</p>
       </div>
     </div>
-    <div class="fix" id="fix" data-k="0 1 1, .614 1 1, .659 1 0">
+    <div class="fix" id="fix" data-k="0 1 1, .55 1 1, .59 1 0">
       <div class="arrive">
         <p class="fix-eyebrow mono">How we fix it <span class="fix-count" id="fixCount">0 / 5</span></p>
         <ol class="fix-steps" id="fixSteps">
@@ -168,20 +168,23 @@
         <p class="fix-done">Same street. Same building. <em>Now everyone knows what it is.</em></p>
       </div>
     </div>
-    <div class="pl" data-img="art/doorway.webp" data-fx="950" data-fy="650"
-         data-k=".769 1 0 0, .82 1 0 1, .936 3 1 1, .968 3.6 1 0"></div>
+    <!-- through the door: the light inside fills the screen, then the cabinet is there in it -->
+    <div class="pf door-light" aria-hidden="true" data-k=".8 1.2 0, .87 1 1, .93 1 1, .975 1 0"></div>
     <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-ay=".2" data-nax=".93" data-nay=".5"
-         data-k=".923 1 0 0, .968 1 0 1, .984 1 0 1, 1 1 0 0" data-kn=".923 1 0 0, .955 1 0 1, .994 1 0 0"></div>
+         data-k=".9 1.08 0 0, .95 1 0 1, .984 1 0 1, 1 1 0 0" data-kn=".9 1.08 0 0, .945 1 0 1, .994 1 0 0"></div>
   </div>
 </section>
 
-<!-- SCENE 3: the cabinet. Seven live pages under glass, and one empty dome. -->
+<!-- SCENE 4: the cabinet. Seven live pages under glass, and one empty dome.
+     Scrolling leans into one dome and its real first screen rises out of the glass; then the other six light up,
+     and the empty one last. Every dome can be clicked at any point. -->
 <section class="cabinet film-next" id="cabinet" aria-labelledby="cabinet-title">
+ <div class="cab-pin">
   <div class="cabinet-copy wrap arrive">
     <p class="eyebrow">The cabinet</p>
-    <h2 class="display" id="cabinet-title">Seven pages we built. <em>One dome left.</em></h2>
+    <h2 class="display" id="cabinet-title">Seven pages we built. <em>Step inside any of them.</em></h2>
     <p class="cabinet-how">Every brand here is imaginary. Every page is real.</p>
-    <p class="cabinet-how mono">Click a dome to step inside a live page. The empty one is yours.</p>
+    <p class="cabinet-how mono" id="cabNow">Scroll to look closer, or click a dome.</p>
   </div>
   <div class="stage cabinet-stage" id="cabStage">
     <div class="stage-box" id="cabBox">
@@ -192,6 +195,7 @@
     </div>
     <div class="bubble" id="cabBubble" role="status" aria-live="polite" hidden><p></p></div>
   </div>
+ </div>
 </section>
 
 <!-- 3 → 4: the blank card lifts out of the empty dome and the camera follows it to the workbench -->
@@ -203,6 +207,7 @@
          data-k=".3 1 0 0 1.1 0, .33 1 0 1 1 0, .78 1 0 1 0 0, .97 1 0 1 0 0, 1 1 0 0 0 0"></div>
     <div class="pfly" data-a="0 1323 815 91" data-b="1 835 542 414" data-k=".04 A 0 A A -3, .08 A 1 A A -3, .22 .34 1 30 14 -8, .5 .7 1 12 -4 4, .74 B 1 B B 0, .8 B 0 B B 0">
       <i class="pfly-sketch" style="--from:.42"></i>
+      <b class="pfly-name" id="flyName"></b>
     </div>
   </div>
 </section>
@@ -596,18 +601,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261222a"></script>
-<script src="main.js?v=20261222a"></script>
-<script src="scene.js?v=20261222a"></script>
-<script src="fog.js?v=20261222a"></script>
-<script src="street.js?v=20261222a"></script>
-<script src="cabinet.js?v=20261222a"></script>
-<script src="bench.js?v=20261222a"></script>
-<script src="curtain.js?v=20261222a"></script>
-<script src="ticket.js?v=20261222a"></script>
-<script src="logbook.js?v=20261222a"></script>
-<script src="opening.js?v=20261222a"></script>
-<script src="goodnight.js?v=20261222a"></script>
-<script src="pass.js?v=20261222a"></script>
+<script src="sound.js?v=20261222h"></script>
+<script src="main.js?v=20261222h"></script>
+<script src="scene.js?v=20261222h"></script>
+<script src="fog.js?v=20261222h"></script>
+<script src="street.js?v=20261222h"></script>
+<script src="cabinet.js?v=20261222h"></script>
+<script src="bench.js?v=20261222h"></script>
+<script src="curtain.js?v=20261222h"></script>
+<script src="ticket.js?v=20261222h"></script>
+<script src="logbook.js?v=20261222h"></script>
+<script src="opening.js?v=20261222h"></script>
+<script src="goodnight.js?v=20261222h"></script>
+<script src="pass.js?v=20261222h"></script>
 </body>
 </html>
