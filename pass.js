@@ -130,7 +130,10 @@
       const lo = Math.min(lit, Wr.lit), hi = Math.max(lit, Wr.lit);
       for (let i = lo; i < hi; i++) Wr.chars[i].classList.toggle('on', i < lit);
       Wr.el.classList.toggle('writing', lit > 0 && lit < n);
-      if (Wr.lit === 0 && lit > 0) window.FogSound?.play('tick', { gain: .25 });
+      if (Wr.lit === 0 && lit > 0) {
+        if (Wr.el.dataset.sound) window.FogSound?.play(Wr.el.dataset.sound, { gain: .9 });
+        else window.FogSound?.play('tick', { gain: .25 });
+      }
       Wr.lit = lit;
     });
     P.sec.style.setProperty('--p', p.toFixed(4));

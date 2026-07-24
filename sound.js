@@ -86,6 +86,14 @@
       });
     },
     chime(t, r, g) { S.bell(t, r, g * .7, 1320); S.bell(t + .14, r, g * .5, 1760); },
+    impact(t, r, g) {
+      const o = out(1 * g, S.pan); const end = env(o, t, .006, .08, 2.4);
+      const s = osc('sine', 72 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(34 * r, t + 1.2);
+      const o2 = out(.5 * g, S.pan); const e2 = env(o2, t, .004, .03, .5);
+      nsrc(filt('lowpass', 260 * r, .8, o2), t, e2, brown());
+      S.bell(t + .02, r, g * .32, 220);
+      S.bell(t + .02, r, g * .16, 330);
+    },
     foghorn(t, r, g) {
       const o = out(.5 * g, S.pan); const end = env(o, t, .3, 1.1, .8);
       const lp = filt('lowpass', 380, 1.5, o);
