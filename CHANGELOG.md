@@ -51,3 +51,4 @@ What changed in Fogline Lit, oldest first.
 - 03-11: The Keeper's head turns toward the cursor.
 - 03-12: The Keeper's eyes sit exactly on the real ones, in the picture's colours.
 - 03-12: The grey shops' signs are carved in stone.
+- 07-23: The grey shops' sign letters are cut into the plaque, not written on it.
