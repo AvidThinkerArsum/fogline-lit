@@ -21,7 +21,22 @@
 
   /* ---------- where the picture sits on screen ---------- */
   let box = { x: 0, y: 0, s: 1 }, sw = 0, sh = 0;
+  // keep the header buttons in the open sky: if they'd sit over the weathervane (picture x 1133-1258,
+  // y 15-110), move the picture just enough that the vane sits left of them
+  const clearVane = () => {
+    const be = scene.querySelector('.scene-box'), end = document.querySelector('.nav-end'), nav = document.getElementById('nav');
+    be.style.setProperty('--hz', '1'); be.style.setProperty('--hx', '0px');
+    if (!end || innerWidth <= 760) return; // on phones the picture starts below the header instead
+    const b = be.getBoundingClientRect(), k = b.width / IW, e = end.getBoundingClientRect();
+    if (b.top + 15 * k > nav.getBoundingClientRect().bottom) return;
+    const vane = b.left + 1258 * k, over = vane - (e.left - 16);
+    if (over <= 0) return;
+    // where the picture runs past the screen's right edge, slide it; otherwise zoom from the right
+    if (b.right - innerWidth >= over) be.style.setProperty('--hx', -over + 'px');
+    else be.style.setProperty('--hz', String(Math.min((b.right - (e.left - 16)) / (b.right - vane), 1.3)));
+  };
   const measure = () => {
+    clearVane();
     const sr = scene.getBoundingClientRect(), br = scene.querySelector('.scene-box').getBoundingClientRect();
     sw = sr.width; sh = sr.height;
     box = { x: br.left - sr.left, y: br.top - sr.top, s: br.width / IW };
@@ -171,7 +186,15 @@
   renderFound();
 
   /* ---------- sound switch ---------- */
-  const paintSound = () => { soundBtn.textContent = sound.on ? 'Sound on' : 'Sound off'; soundBtn.setAttribute('aria-pressed', String(sound.on)); };
+  const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>';
+  const paintSound = () => {
+    soundBtn.innerHTML = SPK + (sound.on
+      ? '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+      : '<path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>');
+    soundBtn.setAttribute('aria-label', sound.on ? 'Sound on. Turn sound off' : 'Sound off. Turn sound on');
+    soundBtn.title = sound.on ? 'Sound on' : 'Sound off';
+    soundBtn.setAttribute('aria-pressed', String(sound.on));
+  };
   soundBtn.addEventListener('click', () => { sound.set(!sound.on); paintSound(); if (sound.on) sound.play('chime', { gain: .5 }); });
   paintSound();
 
@@ -321,6 +344,8 @@
   const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
   size();
   new ResizeObserver(() => { size(); if (reduced) draw(0, 0); }).observe(scene);
+  // the header's width settles once its fonts load; re-check the weathervane then
+  if (document.fonts) document.fonts.ready.then(() => { size(); if (reduced) draw(0, 0); });
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     sound.ambience(visible ? 1 : .15);
