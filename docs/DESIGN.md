@@ -42,3 +42,5 @@ The goodnight words sit under the picture, centred, as the last lines before the
 The Keeper's eyes are drawn at the size of the real eyes in the picture, about 13 pixels across, with the iris colours sampled from it. They pass through the same tone filter as the picture, so they never look brighter than the face.
 
 The grey shops' signs use Cinzel, after Roman inscriptions: carved, a little ancient, and still easy to read.
+
+The letters are cut, not painted: each is a groove, dark where the top wall is in shadow and lighter toward the bottom, with a thin bright line under it where the lower lip of the cut catches the light.
