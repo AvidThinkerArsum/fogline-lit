@@ -1122,3 +1122,100 @@ html[data-motion="off"] .card::after { display: none; }
   color: var(--mist); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(169, 180, 174, .35); text-underline-offset: 4px;
 }
 .motion-toggle:hover { color: var(--fog); }
+
+/* ---------- The film: every scene fills the screen and each pass rolls over the edge between two ----------
+   On wide screens a pass starts on top of the last screen of the scene before it (its pictures fade in over
+   the live scene) and the next scene starts underneath its last screen, so nothing is ever shown twice. */
+.pass .pl, .pass .pf, .pass .pt, .pfly, .pvelvet, .pbeam2 { pointer-events: none; }
+/* each scene is its own layer, so its buttons and panels never show through a pass rolling over it */
+.cabinet, .bench, .curtain-scene, .tm, .pricing, .logbook, .opening, .goodnight { position: relative; z-index: 1; isolation: isolate; }
+.pfly, .pvelvet, .pbeam2 { position: absolute; visibility: hidden; opacity: 0; will-change: transform, opacity; }
+.pass-lens { z-index: 4; background: transparent; }
+.pf-night { inset: 0; background: radial-gradient(ellipse at 50% 120%, #16232c, #070c10 70%); }
+.pf-mist { inset: 0; background: radial-gradient(ellipse 120% 80% at 50% 60%, rgba(196, 210, 222, .94), rgba(118, 138, 156, .9) 60%, rgba(52, 66, 80, .95)); }
+.pf-spring { inset: -10%; background: radial-gradient(circle at 50% 45%, #fffaf0, #ffe9c4 30%, #f3c7c9 60%, #6d6a8e 100%); }
+.pf-dusk { inset: 0; background: radial-gradient(ellipse 30% 36% at 50% 52%, rgba(8, 12, 30, 0), rgba(8, 12, 30, .6) 55%, rgba(5, 8, 22, .96) 100%); }
+/* the lamp's beam, swinging slowly while it writes */
+.pass-lens .pbeam { inset: -30% -10%; transform-origin: 0 50%; mix-blend-mode: screen; background:
+  radial-gradient(ellipse 60% 20% at 34% 50%, rgba(255, 214, 150, .2), rgba(255, 214, 150, 0) 70%),
+  linear-gradient(95deg, rgba(255, 220, 160, 0) 4%, rgba(255, 220, 160, .12) 36%, rgba(255, 220, 160, .04) 70%, rgba(255, 220, 160, 0) 92%); }
+/* and the same beam crossing the water to Main Street */
+.pbeam2 { inset: 0; mix-blend-mode: screen; background: linear-gradient(104deg, rgba(255, 224, 168, 0) 22%, rgba(255, 224, 168, .32) 44%, rgba(255, 224, 168, 0) 62%); }
+
+/* words written by light: each letter catches fire, then settles to gold */
+.pt-words { gap: 0; }
+.pt-words .pw { font-family: var(--serif); font-size: clamp(1.9rem, 4.4vw, 3.9rem); line-height: 1.12; letter-spacing: -.005em; max-width: 22ch; margin: 0 0 .55em; text-wrap: balance; }
+.pw-word { display: inline-block; white-space: nowrap; }
+.pw-word > span { color: rgba(233, 235, 230, .06); transition: color .5s, text-shadow .9s; }
+.pw-word > span.on { color: #f1d6a0; text-shadow: 0 0 26px rgba(255, 196, 110, .32); animation: ignite .7s ease-out; }
+.pw-ask .pw-word > span.on { color: #f4ad78; }
+@keyframes ignite { from { color: #fffaf0; text-shadow: 0 0 14px #ffe6b8, 0 0 38px rgba(255, 190, 100, .85); } }
+.pt-words .pt-src { margin-top: 1.2rem; }
+
+/* Main Street: one pinned scene. The stage fills the screen; the camera walks in through your door. */
+.pass.street { pointer-events: auto; z-index: 2; background: transparent; padding: 0; }
+.street .street-stage, .street .street-stage.fogged { position: absolute; inset: 0; width: auto; height: auto; max-height: none; min-height: 0; aspect-ratio: auto; margin: 0; transform-origin: 0 0; }
+.street .pl { z-index: 6; }
+.street-head { position: absolute; z-index: 5; left: max(1.5rem, (100vw - 1240px) / 2); top: clamp(5.5rem, 13vh, 8rem); max-width: min(34rem, 44vw); pointer-events: none; text-shadow: 0 2px 22px rgba(4, 9, 14, .75); }
+.street-head::before { content: ""; position: absolute; inset: -35% -45% -35% -35%; z-index: -1; background: radial-gradient(closest-side, rgba(6, 12, 18, .5), rgba(6, 12, 18, 0)); }
+.street-head .display { font-size: clamp(2.2rem, 4.3vw, 4.1rem); max-width: 15ch; }
+.street-sub { color: var(--fog); font-size: clamp(1.05rem, 1.4vw, 1.25rem); margin: 1.1rem 0 0; }
+.street-head .street-how { margin: .7rem 0 0; }
+.street-memory { position: absolute; z-index: 5; left: 0; right: 0; bottom: clamp(1.5rem, 5vh, 3rem); margin: 0 auto; width: max-content; }
+.street-memory[hidden] { display: none; }
+
+/* a scene that arrives underneath a pass shows its words once the pass has gone */
+.film-next .arrive { transition: opacity .8s ease .1s; }
+.film-next:not(.here) .arrive { opacity: 0; }
+
+/* the blank card from the empty dome, carried from scene to scene */
+.pfly { left: 50%; top: 50%; width: 26vw; aspect-ratio: 414 / 356; margin: calc(-26vw * 356 / 414 / 2) 0 0 -13vw; background: #efe6d4; border-radius: 3px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(60, 40, 20, .12); }
+.pfly i { position: absolute; inset: 0; }
+.pfly-sketch { background: url(art/bench-sketch.webp) center / cover; opacity: clamp(0, (var(--p, 0) - var(--from)) * 5, 1); }
+.pfly-paint { background: url(art/street-lit-shop.webp) 50% 40% / cover; opacity: clamp(0, (var(--p, 0) - .1) * 4, 1); }
+/* the curtain coming down between the stage and the box office */
+.pvelvet { inset: 0; background:
+  linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, .4)),
+  repeating-linear-gradient(90deg, #4a0b12 0, #7e1a22 2.4vw, #b3363c 3.6vw, #8a1d25 5vw, #4a0b12 7vw);
+  box-shadow: inset 0 -1.6rem 0 -.8rem #c9a24a, inset 0 -2.2rem 2rem -1.4rem rgba(0, 0, 0, .5); }
+
+/* the guestbook, beside the door on opening night */
+.guestbook { position: relative; padding: clamp(4rem, 8vw, 6rem) 0; background: radial-gradient(80% 60% at 10% 0%, rgba(208, 112, 63, .14), transparent 60%), #0b1124; }
+.guestbook-page { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.guestbook .form { background: rgba(241, 207, 134, .035); border-color: rgba(241, 207, 134, .18); }
+.guestbook .eyebrow { color: #f1cf86; }
+
+/* the stage: the free first screen and the Founding Five */
+.curtain-pull { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 1rem; }
+.curtain-founding { margin: 1.2rem 0 0; color: var(--paper-mute); font-size: .95rem; line-height: 1.5; }
+.curtain-founding .mono { display: inline-block; margin-left: .3rem; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: #a24d22; }
+.curtain-free { margin-top: 1.1rem; }
+.cabinet-copy .cabinet-how:not(.mono) { color: var(--fog); font-size: 1.05rem; }
+.pricing .eyebrow { margin-bottom: 2rem; }
+
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) {
+  .film-next, .pass-chain { margin-top: -100svh; }
+  .pass-chain { background: transparent; }
+  .cabinet-stage, .bench-stage, .curtain-stage, .tm-stage, .log-stage, .on-stage, .gn-stage { height: 100svh; aspect-ratio: auto; max-height: none; min-height: 0; }
+  .bench, .logbook, .opening { padding-top: 0; }
+  .bench-head, .log-head, .on-head { position: absolute; z-index: 4; top: clamp(5.5rem, 13vh, 8rem); left: max(1.5rem, (100vw - 1240px) / 2); width: auto; max-width: min(30rem, 38vw); margin: 0; pointer-events: none; text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+  .bench-head .display, .log-head .display, .on-head .display { font-size: clamp(2.2rem, 3.9vw, 3.8rem); }
+  .bench-head::before, .log-head::before, .on-head::before { content: ""; position: absolute; inset: -30% -40% -30% -30%; z-index: -1; background: radial-gradient(closest-side, rgba(10, 8, 6, .55), rgba(10, 8, 6, 0)); }
+  .bench-panel { left: auto; right: clamp(1rem, 3vw, 2.5rem); top: clamp(5.5rem, 13vh, 8rem); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .pass-chain { display: none; }
+  .street-head { left: 1.25rem; right: 1.25rem; top: 5.2rem; max-width: none; }
+  .street-head .display { font-size: clamp(2rem, 8.4vw, 2.8rem); }
+  .street-head .street-how { display: none; }
+  .guestbook-page { grid-template-columns: 1fr; width: auto; padding: 0 1.5rem; }
+}
+/* reduced motion: no camera; scenes simply follow each other */
+.film-still .film-next, .film-still .pass-chain, .film-still .chap-hero > .pass { margin-top: 0; }
+.film-still .chap-hero > .hero { position: relative; }
+.film-still .pass-chain { display: none; }
+.film-still .arrive { opacity: 1 !important; }
+.pass.street.still { height: auto; }
+.pass.street.still .pass-pin { position: relative; height: 100svh; display: block; padding: 0; }
+.pass.still .pfly, .pass.still .pvelvet, .pass.still .pbeam2 { display: none; }
