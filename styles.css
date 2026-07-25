@@ -256,8 +256,8 @@ a { color: inherit; }
   margin: 0; display: grid; place-items: center; text-align: center; overflow: hidden;
   /* chiselled into the slate: Roman inscription capitals, the cut showing pale stone,
      a shadow along the top of each groove and a faint catch of light on its lower lip */
-  font: 700 calc(var(--s, 1) * 11.5px) / 1.08 "Cinzel", "Trajan Pro", "Times New Roman", serif;
-  letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; align-content: center; gap: calc(var(--s, 1) * 1.5px);
+  font: 700 calc(var(--s, 1) * 9.6px) / 1 "Cinzel", "Trajan Pro", "Times New Roman", serif;
+  letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; align-content: center; gap: calc(var(--s, 1) * 1.8px);
 }
 /* each line is cut into the plaque: the groove is in shadow at the top and catches a little
    light toward the bottom, and the lower lip of the cut shines (a lighter copy set 1px lower, behind) */
@@ -269,6 +269,11 @@ a { color: inherit; }
 .sign span::after { content: attr(data-t); position: absolute; inset: 0; z-index: -1;
   color: rgba(6, 8, 14, .7); transform: translateY(calc(var(--s, 1) * -.7px)); }
 .sign.knock { animation: knock .4s; }
+.lamp-front { position: absolute; pointer-events: none;
+  background: url(art/street.webp) no-repeat; background-size: 2194.286% 2133.333%;
+  background-position: 32.4693% 57.9918%;
+  filter: saturate(.82) hue-rotate(-10deg) brightness(.94); clip-path: polygon(7.1% 2.1%, 92.9% 2.1%, 92.9% 16.7%, 77.1% 91.7%, 72.9% 100.0%, 31.4% 100.0%, 25.7% 91.7%, 8.6% 16.7%); }
+
 @keyframes knock { 30% { transform: translateX(-2px); } 60% { transform: translateX(2px); } }
 .shop-hit { position: absolute; pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .shop-hit:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: -4px; border-radius: 8px; }

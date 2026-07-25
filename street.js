@@ -77,8 +77,13 @@
   let li = 0, knocks = 0;
   const signEls = signs.map(([x, w]) => {
     const p = document.createElement('p'); p.className = 'sign'; p.innerHTML = '<span data-t="Welcome to">Welcome to</span><span data-t="our website">our website</span>';
-    p.setAttribute('aria-hidden', 'true'); p.style.cssText = pct(x, 576, w, 32); boxEl.append(p); return p;
+    // the text sits inside the plaque's inner panel, not on its frame
+    p.setAttribute('aria-hidden', 'true'); p.style.cssText = pct(x + 6, 580, w - 12, 24); boxEl.append(p); return p;
   });
+  // the lamppost stands in front of the third shop's sign: a piece of the picture laid back over it
+  const lampFront = document.createElement('div');
+  lampFront.className = 'lamp-front'; lampFront.setAttribute('aria-hidden', 'true');
+  lampFront.style.cssText = pct(476, 566, 70, 48); boxEl.append(lampFront);
   shops.forEach(([x, w], i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'shop-hit'; b.style.cssText = pct(x, 330, w, 480);
