@@ -1219,3 +1219,31 @@ html[data-motion="off"] .card::after { display: none; }
 .pass.street.still { height: auto; }
 .pass.street.still .pass-pin { position: relative; height: 100svh; display: block; padding: 0; }
 .pass.still .pfly, .pass.still .pvelvet, .pass.still .pbeam2 { display: none; }
+
+/* the stage now sits in a dark corner of the workshop: light words on warm dark */
+.curtain-scene, .curtain-stage { background: #1a120c; color: var(--fog); }
+.curtain-copy { text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+.curtain-copy::before { content: ""; position: absolute; inset: -12% -30% -12% -20%; z-index: -1; background: radial-gradient(closest-side, rgba(14, 9, 6, .6), rgba(14, 9, 6, 0)); }
+.curtain-copy .display { color: var(--fog); }
+.curtain-copy .eyebrow { color: var(--cedar-soft); }
+.curtain-how, .curtain-founding { color: #d6c9b8; }
+.curtain-list li { color: rgba(233, 235, 230, .45); }
+.curtain-list li::before { border-color: rgba(233, 235, 230, .25); }
+.curtain-list li.on { color: var(--fog); }
+.curtain-founding .mono, .curtain-done a { color: var(--cedar-soft); }
+.cur-hit.tassel::after { color: #e8c48a; }
+.pfly-paint { background-position: 50% 64%; }
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) {
+  .tm-head { padding-top: clamp(5.5rem, 13vh, 8rem); position: relative; text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+  .tm-head::before { content: ""; position: absolute; inset: 0 -20% -10% 0; z-index: -1; background: radial-gradient(closest-side, rgba(8, 12, 10, .55), rgba(8, 12, 10, 0)); }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) {
+  /* the logbook is reached by plain scrolling, so its heading sits above the picture, clear of the book */
+  .logbook { padding-top: clamp(5rem, 10vw, 7rem); }
+  .log-head { position: static; width: var(--wrap); max-width: none; margin: 0 auto 2rem; text-shadow: none; pointer-events: auto; }
+  .log-head::before { display: none; }
+  .log-head .display { max-width: 20ch; }
+  /* opening night: the heading stays in the evening sky */
+  .on-head { max-width: min(42rem, 50vw); }
+  .on-head .display { font-size: clamp(2rem, 3.2vw, 3.2rem); }
+}
