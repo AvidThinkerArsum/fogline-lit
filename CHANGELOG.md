@@ -52,3 +52,4 @@ What changed in Fogline Lit, oldest first.
 - 03-12: The Keeper's eyes sit exactly on the real ones, in the picture's colours.
 - 03-12: The grey shops' signs are carved in stone.
 - 07-23: The grey shops' sign letters are cut into the plaque, not written on it.
+- 07-25: The lamppost stands in front of the third shop's sign, and the sign text sits inside the plaque's inner panel with room around it.
