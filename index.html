@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218d">
+<link rel="stylesheet" href="styles.css?v=20261220b">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -25,10 +25,10 @@
     <span>Fogline</span>
   </a>
   <nav class="nav-links glass" aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#process">Process</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#faq">Questions</a>
+    <a href="#cabinet">Work</a>
+    <a href="#bench">Process</a>
+    <a href="#ticket">Pricing</a>
+    <a href="#logbook">Questions</a>
   </nav>
   <div class="nav-end">
     <a class="btn btn-small" href="#start">Start your page</a>
@@ -101,98 +101,72 @@
   </div>
   <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><p></p></div>
 </section>
-  <section class="pass pass-lens" style="--len:6" aria-label="Into the lens">
+  <section class="pass pass-lens" style="--len:7" aria-label="The beam">
     <div class="pass-pin">
+      <div class="pf pf-night" data-k="0 1 0, .05 1 1, .97 1 1, 1 1 0"></div>
       <div class="pl" data-img="art/lighthouse.webp" data-small="art/lighthouse-1024.webp" data-fx="1175" data-fy="270" data-ax=".9" data-ay=".15"
-           data-k="0 1 0 0, .03 1 0 0, .07 1 0 1, .27 5.5 1 1, .33 7 1 0"></div>
-      <div class="pl" data-img="art/film-lens.webp" data-fx="766" data-fy="520"
-           data-k=".22 1.8 1 0, .3 1.2 1 1, .44 4.2 1 1, .5 7 1 0"></div>
-      <div class="pf" data-k=".4 1 0, .47 1 1, .56 1 0"></div>
-      <div class="pbeam" data-k=".44 1 0, .5 1 1, .8 1 1, .86 1 0"></div>
-      <div class="pt" data-k=".5 .9 0, .56 1 1, .65 1.06 1, .69 1.5 0">
-        <p class="pt-big">People decide whether to trust you in about <em>fifty milliseconds.</em></p>
-        <p class="pt-small">Faster than they can read your name.</p>
-        <p class="pt-src mono">Lindgaard et al., Behaviour &amp; Information Technology, 2006</p>
+           data-k="0 1 0 0, .03 1 0 0, .06 1 0 1, .24 6.5 1 1, .29 8 1 0" data-kn="0 1.15 .3 1, .24 6.5 1 1, .29 8 1 0"></div>
+      <div class="pf pf-bloom" data-k=".14 .7 0, .23 1 1, .3 1.15 1, .38 1.3 0"></div>
+      <div class="pbeam" data-k=".3 1 0 0 0 -7, .36 1 1 0 0 -5, .68 1 1 0 0 5, .74 1 0 0 0 7"></div>
+      <div class="pt pt-words" data-k=".3 1 0, .33 1 1, .7 1 1, .76 1.03 0">
+        <p class="pw" data-w=".34 .42">Tonight, someone near you needs exactly what you do.</p>
+        <p class="pw" data-w=".45 .53">They'll judge your website in fifty milliseconds.</p>
+        <p class="pw pw-ask" data-w=".57 .64">Will they call you, or the next one?</p>
+        <p class="pt-src mono" data-k=".5 1 0, .54 1 1">Lindgaard et al., Behaviour &amp; Information Technology, 2006</p>
       </div>
-      <div class="pt" data-k=".67 .9 0, .72 1 1, .8 1.05 1, .85 1.5 0">
-        <ol class="pt-three">
-          <li><span class="mono">01</span> Your page is your first handshake.</li>
-          <li><span class="mono">02</span> Great used to be expensive.</li>
-          <li><span class="mono">03</span> <em>That math just changed.</em></li>
-        </ol>
-        <p class="pt-small">We use frontier AI to do in a day what took a studio months, and spend the time we save on taste.</p>
-      </div>
-      <div class="pl" data-img="art/film-harbour.webp" data-small="art/film-harbour-1024.webp" data-fx="1010" data-fy="470"
-           data-k=".8 1.2 0 0, .87 1 0 1, .97 2.2 1 1, 1 2.3 1 1"></div>
-      <div class="pcard" data-k=".86 1 0, .9 1 1, .98 1 1, 1 1 0">
-        <p class="mono">Chapter II</p><p class="pcard-t">The Forgotten Street</p>
-      </div>
+      <div class="pl" data-img="art/street.webp" data-small="art/street-1024.webp" data-ay=".62" data-nay=".72"
+           data-k=".74 1 0 0, .82 1 0 1, .97 1 0 1, 1 1 0 0"></div>
+      <div class="pf pf-mist" data-k=".74 1 0, .8 1 1, .95 1.1 0"></div>
+      <div class="pbeam2" data-k=".78 1 0 -70 0, .84 1 1 -35 0, .95 1 .7 0 0, 1 1 0 0 0"></div>
     </div>
   </section>
 </div>
 
-<!-- SCENE 2: Main Street. Six shops with the same forgettable website, and yours. -->
-<section class="street" id="street" aria-labelledby="street-title">
-  <div class="wrap street-head">
-    <p class="eyebrow">Main Street, 6:40 pm</p>
-    <h2 class="display reveal" id="street-title">Seven shops. <em>Six websites nobody remembers.</em></h2>
-    <p class="street-how mono">Wipe the fog. Knock on the grey shops. Then pull up the shutter in the middle.</p>
-  </div>
-  <div class="stage street-stage" id="streetStage">
-    <div class="stage-box" id="streetBox">
-      <img class="stage-img" src="art/street.webp" srcset="art/street-1024.webp 1024w, art/street.webp 1536w" sizes="(max-width: 760px) 200vw, 100vw" width="1536" height="1024" loading="lazy" alt="A miniature main street at dusk: six identical plain grey shops, and in the middle one charming shop with ivy, its shutter down, and the owl on its roof.">
-      <img class="street-lit" src="art/street-lit-shop.webp" alt="" aria-hidden="true" loading="lazy" style="left:39.0625%;top:28.3203%;width:22.1354%;height:51.2695%">
-      <div class="shutter-well" style="left:42.5781%;top:61.6211%;width:9.4401%;height:12.3047%" aria-hidden="true">
-        <img src="art/street-window.webp" alt="" loading="lazy">
-        <div class="shutter"></div>
+<!-- SCENE 2: Main Street. Six shops with the same forgettable website, and yours.
+     One pinned scene: play with it, then scroll and the camera walks in through your door. -->
+<section class="pass street film-next" id="street" style="--len:4.6" aria-labelledby="street-title">
+  <div class="pass-pin street-pin">
+    <div class="stage street-stage" id="streetStage">
+      <div class="stage-box" id="streetBox">
+        <img class="stage-img" src="art/street.webp" srcset="art/street-1024.webp 1024w, art/street.webp 1536w" sizes="(max-width: 760px) 200vw, 100vw" width="1536" height="1024" loading="lazy" alt="A miniature main street on a rainy autumn evening: six identical plain grey shops, and in the middle one charming shop with red ivy, its shutter down, and the owl on its roof. Maple leaves lie on the wet cobbles.">
+        <img class="street-lit" src="art/street-lit-shop.webp" alt="" aria-hidden="true" loading="lazy" style="left:39.0625%;top:28.3203%;width:22.1354%;height:51.2695%">
+        <div class="shutter-well" style="left:42.5781%;top:61.6211%;width:9.4401%;height:12.3047%" aria-hidden="true">
+          <img src="art/street-window.webp" alt="" loading="lazy">
+          <div class="shutter"></div>
+        </div>
+        <p class="board" style="left:45.9%;top:54.69%;width:8.79%;height:5.08%"><span id="boardName">Your shop</span></p>
       </div>
-      <p class="board" style="left:45.9%;top:54.69%;width:8.79%;height:5.08%"><span id="boardName">Your shop</span></p>
+      <div class="stage-box hits" id="streetHits"></div>
+      <div class="bubble" id="streetBubble" role="status" aria-live="polite" hidden><p></p></div>
+      <div class="memory" id="memory" hidden>
+        <p class="mono">The fog rolled back in.</p>
+        <h3 class="memory-q">Which shop was <span class="biz-q">yours</span>?</h3>
+        <div class="cards" id="cards"></div>
+        <p class="memory-result" id="memoryResult" aria-live="polite"></p>
+      </div>
     </div>
-    <div class="stage-box hits" id="streetHits"></div>
-    <div class="bubble" id="streetBubble" role="status" aria-live="polite" hidden><p></p></div>
-    <div class="memory" id="memory" hidden>
-      <p class="mono">The fog rolled back in.</p>
-      <h3 class="memory-q">Which shop was <span class="biz-q">yours</span>?</h3>
-      <div class="cards" id="cards"></div>
-      <p class="memory-result" id="memoryResult" aria-live="polite"></p>
+    <div class="street-head" data-k="0 1 1, .4 1 1, .47 1 0">
+      <div class="arrive">
+        <p class="eyebrow">Main Street, 6:40 pm</p>
+        <h2 class="display" id="street-title">Seven shops. <em>Six websites nobody remembers.</em></h2>
+        <p class="street-sub">Pull up the shutter in the middle. That one's yours.</p>
+        <p class="street-how mono">Wipe the fog. Knock on the grey shops.</p>
+      </div>
     </div>
-  </div>
-  <div class="wrap street-foot">
-    <button class="btn" id="memoryBtn" type="button" hidden>Take the memory test</button>
+    <button class="btn street-memory" id="memoryBtn" type="button" hidden>Take the memory test</button>
+    <div class="pl" data-img="art/doorway.webp" data-fx="950" data-fy="650"
+         data-k=".64 1 0 0, .72 1 0 1, .9 3 1 1, .95 3.6 1 0"></div>
+    <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-ay=".2" data-nax=".93" data-nay=".5"
+         data-k=".88 1 0 0, .95 1 0 1, .975 1 0 1, 1 1 0 0" data-kn=".88 1 0 0, .93 1 0 1, .99 1 0 0"></div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<section class="marquee" aria-label="Industries we build for">
-  <div class="marquee-track">
-    <span>Watchmakers</span><i>✦</i><span>Wedding barns</span><i>✦</i><span>Remodelers</span><i>✦</i><span>Landscapers</span><i>✦</i><span>Mountain retreats</span><i>✦</i><span>Automakers</span><i>✦</i><span>Dentists</span><i>✦</i><span>Wineries</span><i>✦</i><span>Law firms</span><i>✦</i><span>Coffee roasters</span><i>✦</i><span>And yours</span><i>✦</i>
-    <span aria-hidden="true">Watchmakers</span><i aria-hidden="true">✦</i><span aria-hidden="true">Wedding barns</span><i aria-hidden="true">✦</i><span aria-hidden="true">Remodelers</span><i aria-hidden="true">✦</i><span aria-hidden="true">Landscapers</span><i aria-hidden="true">✦</i><span aria-hidden="true">Mountain retreats</span><i aria-hidden="true">✦</i><span aria-hidden="true">Automakers</span><i aria-hidden="true">✦</i><span aria-hidden="true">Dentists</span><i aria-hidden="true">✦</i><span aria-hidden="true">Wineries</span><i aria-hidden="true">✦</i><span aria-hidden="true">Law firms</span><i aria-hidden="true">✦</i><span aria-hidden="true">Coffee roasters</span><i aria-hidden="true">✦</i><span aria-hidden="true">And yours</span><i aria-hidden="true">✦</i>
-  </div>
-</section>
-
-<!-- THESIS -->
-
-<!-- WORK -->
 <!-- SCENE 3: the cabinet. Seven live pages under glass, and one empty dome. -->
-<section class="pass pass-door" style="--len:4" aria-label="Through the open door">
-  <div class="pass-pin">
-    <div class="pl" data-img="art/street.webp" data-small="art/street-1024.webp" data-fx="725" data-fy="690" data-ay=".62"
-         data-k="0 1 0 1, .3 2.6 1 1, .38 3.2 1 0"></div>
-    <div class="pl" data-img="art/film-doorway.webp" data-small="art/film-doorway-1024.webp" data-fx="770" data-fy="700"
-         data-k=".28 1.35 1 0, .38 1 1 1, .5 1 1 1, .78 4.5 1 1, .85 5.5 1 0"></div>
-    <div class="pcard" data-k=".42 1 0, .47 1 1, .6 1 1, .66 1 0">
-      <p class="mono">Chapter III</p><p class="pcard-t">The Window</p>
-      <p class="pcard-s">One shop on the street has its light on. Step inside.</p>
-    </div>
-    <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-fx="768" data-fy="560"
-         data-k=".76 1.4 1 0, .87 1 0 1, 1 1 0 1"></div>
-  </div>
-</section>
-
-<section class="cabinet" id="cabinet" aria-labelledby="cabinet-title">
-  <div class="cabinet-copy wrap">
+<section class="cabinet film-next" id="cabinet" aria-labelledby="cabinet-title">
+  <div class="cabinet-copy wrap arrive">
     <p class="eyebrow">The cabinet</p>
     <h2 class="display" id="cabinet-title">Seven pages we built. <em>One dome left.</em></h2>
+    <p class="cabinet-how">Every brand here is imaginary. Every page is real.</p>
     <p class="cabinet-how mono">Click a dome to step inside a live page. The empty one is yours.</p>
   </div>
   <div class="stage cabinet-stage" id="cabStage">
@@ -206,132 +180,26 @@
   </div>
 </section>
 
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">The work</p>
-        <h2 class="display reveal">Every brand here is imaginary.<br><em>Every page is real.</em> Open one.</h2>
-      </div>
-      <p class="section-note reveal">We build these studies to push what a small business page can be. Tap any of them — on your phone, too. We work in any industry; these are just where we've been lately.</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Filter work by industry">
-      <button role="tab" aria-selected="true" data-filter="all">All</button>
-      <button role="tab" aria-selected="false" data-filter="luxury">Luxury &amp; product</button>
-      <button role="tab" aria-selected="false" data-filter="hospitality">Hospitality &amp; travel</button>
-      <button role="tab" aria-selected="false" data-filter="events">Weddings &amp; events</button>
-      <button role="tab" aria-selected="false" data-filter="home">Home services</button>
-      <button role="tab" aria-selected="false" data-filter="yours">Your industry</button>
-    </div>
-
-    <div class="grid" id="grid">
-      <article class="card" data-cat="luxury" style="--c1:#1c2421;--c2:#3b4a44">
-        <button class="card-hit" data-url="https://avidthinkerarsum.github.io/ondine/" data-name="Ondine" aria-label="Preview Ondine"></button>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><circle cx="100" cy="70" r="38" /><circle cx="100" cy="70" r="30" class="thin"/><g class="ticks"><path d="M100 34v6M100 100v6M64 70h6M130 70h6"/></g><path d="M100 70 L100 46 M100 70 L118 78" class="hand"/><circle cx="148" cy="38" r="9" class="thin drift"/><circle cx="52" cy="104" r="6" class="thin drift2"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Luxury · Watchmaker</span>
-          <h3>Ondine</h3>
-          <p>A watch that comes apart, gear by gear, as you scroll — then reassembles. Prices, lead times and a private enquiry, without breaking the spell.</p>
-        </div>
-      </article>
-
-      <article class="card" data-cat="luxury" style="--c1:#231b17;--c2:#55392b">
-        <button class="card-hit" data-url="https://avidthinkerarsum.github.io/vauclere/" data-name="Vauclère" aria-label="Preview Vauclère"></button>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><path d="M30 88 C48 70 70 62 96 60 C122 58 146 64 170 84 L172 92 L28 92 Z"/><circle cx="62" cy="94" r="11" class="thin"/><circle cx="140" cy="94" r="11" class="thin"/><path d="M76 60 L90 46 L130 46 L146 62" class="thin drift"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Luxury · Automaker</span>
-          <h3>Vauclère</h3>
-          <p>A two-car atelier. One sports car explodes from above and rebuilds itself as the other.</p>
-        </div>
-      </article>
-
-      <article class="card" data-cat="hospitality" style="--c1:#141c22;--c2:#3a4a55">
-        <button class="card-hit" data-url="https://avidthinkerarsum.github.io/vesper/" data-name="Vesper" aria-label="Preview Vesper"></button>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><path d="M10 110 L52 58 L74 80 L108 36 L150 86 L168 70 L190 110"/><path d="M10 96 C60 88 120 100 190 90" class="thin drift"/><circle cx="150" cy="34" r="8" class="thin"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Hospitality · Cascades retreat</span>
-          <h3>Vesper</h3>
-          <p>A photographers' retreat in the Cascades that develops like film as you scroll — and ends in stays, prices and a booking request.</p>
-        </div>
-      </article>
-
-      <article class="card" data-cat="events" style="--c1:#211d18;--c2:#5a4a37">
-        <button class="card-hit" data-url="https://avidthinkerarsum.github.io/longlight/" data-name="Longlight" aria-label="Preview Longlight"></button>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><path d="M56 110 V64 L100 32 L144 64 V110 Z"/><path d="M86 110 V80 H114 V110" class="thin"/><path d="M40 52 Q100 20 160 52" class="thin drift"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Events · Woodinville venue</span>
-          <h3>Longlight</h3>
-          <p>A wedding barn that plays a whole wedding day — morning light to last dance — as you scroll.</p>
-        </div>
-      </article>
-
-      <article class="card" data-cat="events" style="--c1:#1f1a1c;--c2:#56404a">
-        <button class="card-hit" data-url="https://avidthinkerarsum.github.io/thornfield/" data-name="Thornfield" aria-label="Preview Thornfield"></button>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><circle cx="86" cy="70" r="26"/><circle cx="114" cy="70" r="26" class="thin"/><path d="M30 112 H170" class="thin drift"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Events · Woodinville venue</span>
-          <h3>Thornfield</h3>
-          <p>A Woodinville barn told through one couple's wedding day, scene by scene — with its own packages and a date check at the end.</p>
-        </div>
-      </article>
-
-      <article class="card" data-cat="home" style="--c1:#18201a;--c2:#3f5544">
-        <button class="card-hit" data-url="https://avidthinkerarsum.github.io/halden/" data-name="Halden" aria-label="Preview Halden"></button>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><path d="M100 112 V58"/><path d="M100 80 C80 72 72 56 76 40 C92 46 100 60 100 80" class="thin"/><path d="M100 70 C118 62 128 46 124 30 C108 38 100 52 100 70" class="thin drift"/><path d="M40 112 H160"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Home services · Landscape</span>
-          <h3>Halden</h3>
-          <p>A garden that's drawn, built and lit at dusk as you scroll — the design-build process, felt instead of explained.</p>
-        </div>
-      </article>
-
-      <article class="card" data-cat="home" style="--c1:#1d1d1b;--c2:#4c4a44">
-        <button class="card-hit" data-url="https://avidthinkerarsum.github.io/fernwright/" data-name="Fernwright" aria-label="Preview Fernwright"></button>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><rect x="40" y="56" width="120" height="54"/><path d="M40 76 H160 M80 56 V110 M120 56 V110" class="thin"/><path d="M20 40 H180" class="laser drift"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Home services · Remodeler</span>
-          <h3>Fernwright</h3>
-          <p>A pencil drawing becomes a finished kitchen under a rising laser line — then real prices and a two-minute project brief.</p>
-        </div>
-      </article>
-
-      <article class="card card-yours" data-cat="yours">
-        <a class="card-hit" href="#start" aria-label="Start a page for your industry"></a>
-        <div class="card-art" aria-hidden="true">
-          <svg viewBox="0 0 200 140"><rect x="50" y="30" width="100" height="80" rx="4" class="dash"/><path d="M100 54 V86 M84 70 H116"/></svg>
-        </div>
-        <div class="card-meta">
-          <span class="tag mono">Any industry</span>
-          <h3>Yours, next.</h3>
-          <p>Dentist, winery, law firm, food truck. If people need to trust you before they buy, we can build it.</p>
-        </div>
-      </article>
+<!-- 3 → 4: the blank card lifts out of the empty dome and the camera follows it to the workbench -->
+<section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
+  <div class="pass-pin">
+    <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-ay=".2"
+         data-k="0 1 0 0, .05 1 0 1, .3 1 0 1 0 0, .78 1 0 1 -1 0, .8 1 0 0 -1 0"></div>
+    <div class="pl" data-img="art/workbench.webp" data-small="art/workbench-1024.webp" data-ay=".55"
+         data-k=".3 1 0 0 1.1 0, .33 1 0 1 1 0, .78 1 0 1 0 0, .97 1 0 1 0 0, 1 1 0 0 0 0"></div>
+    <div class="pfly" data-a="0 1323 815 91" data-b="1 835 542 414" data-k=".04 A 0 A A -3, .08 A 1 A A -3, .22 .34 1 30 14 -8, .5 .7 1 12 -4 4, .74 B 1 B B 0, .8 B 0 B B 0">
+      <i class="pfly-sketch" style="--from:.42"></i>
     </div>
   </div>
 </section>
 
-<!-- PROCESS (stacked cards) -->
+
 <!-- SCENE 4: the workbench. Five tools, five steps of how we build. -->
-<section class="bench" id="bench" aria-labelledby="bench-title">
-  <div class="bench-head wrap">
+<section class="bench film-next" id="bench" aria-labelledby="bench-title">
+  <div class="bench-head wrap arrive">
     <p class="eyebrow">How it works</p>
-    <h2 class="display" id="bench-title">Five tools on the bench. <em>You only pick up the first.</em></h2>
-    <p class="bench-how mono">Use each tool on the drawing. Any order. Click the paint as often as you like.</p>
+    <h2 class="display" id="bench-title">You give us 30 minutes. <em>We do the rest.</em></h2>
+    <p class="bench-how mono">Each tool is one step. Use them on the drawing, in any order.</p>
   </div>
   <div class="stage bench-stage" id="benchStage">
     <div class="stage-box" id="benchBox">
@@ -383,52 +251,27 @@
   </div>
 </section>
 
-<section class="process" id="process">
-  <div class="process-head wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 class="display">Five steps. <em>You only do the first one.</em></h2>
-  </div>
-  <div class="stack wrap" id="stack">
-      <article class="step g1" style="--i:0">
-        <div class="step-body"><span class="step-num">01</span>
-        <h3>We listen</h3>
-        <p>A 30-minute call and a short questionnaire. Your offer, your customers, the questions they always ask, the photos on your phone. That's all we need from you.</p>
-        </div><span class="step-time mono" data-of="01 / 05">Day 1</span>
-      </article>
-      <article class="step g2" style="--i:1">
-        <div class="step-body"><span class="step-num">02</span>
-        <h3>We draft — for real</h3>
-        <p>Not a mood board, not a PDF. A working page on a private link, with real copy written for your customers. You'll see your business the way the best version of it should look.</p>
-        </div><span class="step-time mono" data-of="02 / 05">Often the same day</span>
-      </article>
-      <article class="step g3" style="--i:2">
-        <div class="step-body"><span class="step-num">03</span>
-        <h3>We refine, without limit</h3>
-        <p>Change a word, a color, a whole section. Unlimited rounds until you'd be proud to send it to your toughest customer. AI makes revisions fast, so we never ration them.</p>
-        </div><span class="step-time mono" data-of="03 / 05">Until you love it</span>
-      </article>
-      <article class="step g4" style="--i:3">
-        <div class="step-body"><span class="step-num">04</span>
-        <h3>We launch</h3>
-        <p>Your domain, lightning-fast loading, search-engine basics, analytics, and a contact form that lands in your inbox. Tested on every phone your customers carry.</p>
-        </div><span class="step-time mono" data-of="04 / 05">Launch day</span>
-      </article>
-      <article class="step g5" style="--i:4">
-        <div class="step-body"><span class="step-num">05</span>
-        <h3>We keep it sharp</h3>
-        <p>New prices, seasonal hours, a fresh photo, a new service. Text us, it's done. Your page keeps working while you run your business.</p>
-        </div><span class="step-time mono" data-of="05 / 05">Every month after</span>
-      </article>
+<!-- 4 → 5: the drawing fills with colour and is carried across the workshop to the little theatre -->
+<section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
+  <div class="pass-pin">
+    <div class="pl" data-img="art/workbench.webp" data-small="art/workbench-1024.webp" data-ay=".55"
+         data-k="0 1 0 0, .05 1 0 1, .3 1 0 1 0 0, .78 1 0 1 -1 0, .8 1 0 0 -1 0"></div>
+    <div class="pl" data-img="art/curtain.webp" data-small="art/curtain-1024.webp" data-ax=".75"
+         data-k=".3 1 0 0 1.1 0, .33 1 0 1 1 0, .78 1 0 1 0 0, .97 1 0 1 0 0, 1 1 0 0 0 0"></div>
+    <div class="pfly" data-a="0 835 542 414" data-b="1 910 479 421" data-k=".04 A 0 A A 0, .08 A 1 A A 0, .3 .9 1 8 -6 -5, .55 .95 1 12 -8 3, .74 B 1 B B 0, .8 B 0 B B 0">
+      <i class="pfly-sketch" style="--from:-1"></i><i class="pfly-paint"></i>
+    </div>
   </div>
 </section>
 
-<!-- PROOF -->
+
 <!-- SCENE 5: the curtain. Pull the tassel, then light five lanterns to put a page on stage. -->
-<section class="curtain-scene" id="curtain" aria-labelledby="curtain-title">
-  <div class="curtain-copy">
-    <p class="eyebrow">Opening night</p>
-    <h2 class="display" id="curtain-title">Pull the cord. <em>Light the stage.</em></h2>
-    <p class="curtain-how" id="curHow">Every page we build has five things in it. Pull the gold tassel to open the curtain, then light the lanterns one at a time.</p>
+<section class="curtain-scene film-next" id="curtain" aria-labelledby="curtain-title">
+  <div class="curtain-copy arrive">
+    <p class="eyebrow">The preview</p>
+    <h2 class="display" id="curtain-title">See your page <em>before you pay.</em></h2>
+    <p class="curtain-how">Send us your web address. In 72 hours we'll send back your new first screen, free. You pay the balance only once you've seen the page live and said yes.</p>
+    <p class="curtain-how curtain-pull mono" id="curHow">Pull the gold tassel, then light the five lanterns.</p>
     <ol class="curtain-list" id="curList">
       <li>A headline that says who you are</li>
       <li>Your own photos, not stock</li>
@@ -436,11 +279,13 @@
       <li>Proof from real customers</li>
       <li>One clear button</li>
     </ol>
+    <p class="curtain-founding">Our first five clients get a year of Care, free. In return, we tell your story with real numbers. <span class="mono">5 of 5 open</span></p>
+    <a class="btn curtain-free" href="#start" data-preset="free">Get my free first screen <span aria-hidden="true">→</span></a>
     <p class="curtain-done" id="curDone" hidden>That’s a page that makes them stick. <a href="#start">Your opening night →</a></p>
   </div>
   <div class="stage curtain-stage" id="curStage">
     <div class="stage-box" id="curBox">
-      <img class="stage-img" src="art/curtain.webp" srcset="art/curtain-1024.webp 1024w, art/curtain.webp 1536w" sizes="(max-width: 760px) 175vw, 100vw" width="1536" height="1024" loading="lazy" alt="A small green puppet theatre with a velvet curtain, a gold tassel on a cord, and five brass lanterns along its base. The owl stands beside it holding its own lantern.">
+      <img class="stage-img" src="art/curtain.webp" srcset="art/curtain-1024.webp 1024w, art/curtain.webp 1536w" sizes="(max-width: 760px) 175vw, 100vw" width="1536" height="1024" loading="lazy" alt="A little green theatre in a dark corner of the workshop, with a velvet curtain, a gold tassel on a cord, and five brass lanterns along its base. The owl stands beside it holding its own lantern.">
       <div class="mini" id="mini" aria-hidden="true">
         <div class="mini-nav"><b id="miniName1">Your business</b><i></i><i></i><i></i></div>
         <div class="mini-part mini-head" data-part="0"><h4 id="miniName2">Your business</h4><p>The one people remember on the drive home.</p></div>
@@ -457,51 +302,29 @@
   </div>
 </section>
 
-<section class="proof paper" id="proof">
-  <div class="wrap">
-    <p class="eyebrow">Proof</p>
-    <h2 class="display reveal">We don't ask you to take our word for it. <em>We'd rather show you.</em></h2>
-    <div class="proof-grid">
-      <div class="proof-card proof-feature reveal">
-        <span class="mono proof-label">Free · No call needed</span>
-        <h3>Send us your current site. We'll send back your new first screen — free.</h3>
-        <p>Give us your web address. Within 72 hours you'll get a link to a redesigned version of the first thing your customers see. Keep it, show it around, decide later. No pitch attached.</p>
-        <a class="btn" href="#start" data-preset="free">Get my free first screen <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="proof-card reveal">
-        <span class="mono proof-label">See before you pay in full</span>
-        <h3>You see a working draft before you pay the balance.</h3>
-        <p>A small deposit starts the work. The rest is due only once you've seen your page live on a private link and said yes.</p>
-      </div>
-      <div class="proof-card reveal">
-        <span class="mono proof-label">The Founding Five</span>
-        <h3>Our first five clients get a year of Care, free.</h3>
-        <p>In return, we ask to tell your story — before and after, with real numbers. We're building our reputation on your results, so we're very motivated to get them.</p>
-        <div class="seats" aria-label="Five founding seats available">
-          <span></span><span></span><span></span><span></span><span></span>
-          <em class="mono">5 of 5 open</em>
-        </div>
-      </div>
-      <div class="proof-card reveal">
-        <span class="mono proof-label">You're looking at it</span>
-        <h3>This page is the pitch.</h3>
-        <p>The fog you scrolled through is drawn live by your device, not a video. If we'll do this for ourselves, imagine what we'll do for you.</p>
-      </div>
-    </div>
+<!-- 5 → 6: the curtain falls, and when it slides away the camera is at the box-office window -->
+<section class="pass pass-chain" style="--len:2.4" aria-hidden="true">
+  <div class="pass-pin">
+    <div class="pl" data-img="art/curtain.webp" data-small="art/curtain-1024.webp" data-ax=".75"
+         data-k="0 1 0 0, .05 1 0 1, .5 1 0 1, .52 1 0 0"></div>
+    <div class="pl" data-img="art/ticket-machine.webp" data-small="art/ticket-machine-1024.webp" data-ax=".62"
+         data-k=".44 1 0 0, .46 1 0 1, .97 1 0 1, 1 1 0 0"></div>
+    <div class="pvelvet" data-k=".06 1 1 0 -100, .34 1 1 0 0, .6 1 1 0 0, .9 1 1 -100 0"></div>
   </div>
 </section>
 
-<!-- PRICING -->
+
 <!-- SCENE 6: the ticket machine. Pick a plan on the dial, turn the crank, read every line. -->
-<section class="tm" id="ticket" aria-labelledby="tm-title">
-  <div class="tm-head">
-    <p class="eyebrow">The ticket machine</p>
-    <h2 class="display" id="tm-title">Turn the crank. <em>Read every line.</em></h2>
-    <p class="tm-how">Pick a plan on the dial, then turn the handle to print the price, itemized. Drop a coin in for Care. Stamp it when you like what you see.</p>
+<section class="tm film-next" id="ticket" aria-labelledby="tm-title">
+  <div class="tm-head arrive">
+    <p class="eyebrow">The box office</p>
+    <h2 class="display" id="tm-title">Two prices. <em>Every line itemized.</em></h2>
+    <p class="tm-how">Great used to be expensive. That math just changed.</p>
+    <p class="tm-how mono">Pick a plan on the dial, turn the crank, read every line.</p>
   </div>
   <div class="stage tm-stage" id="tmStage">
     <div class="stage-box" id="tmBox">
-      <img class="stage-img" src="art/ticket-machine.webp" srcset="art/ticket-machine-1024.webp 1024w, art/ticket-machine.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="A green and brass ticket machine on a worn desk under a lamp. It has a round dial, a hand crank, a coin slot, a rubber stamp and a small bulb; a paper ticket curls out of its slot. The owl sits on top with its lantern.">
+      <img class="stage-img" src="art/ticket-machine.webp" srcset="art/ticket-machine-1024.webp 1024w, art/ticket-machine.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="A green and brass ticket machine at a box-office window framed in green and gold. It has a round dial, a hand crank, a coin slot, a rubber stamp and a small bulb; a paper ticket curls out of its slot. The owl sits on top with its lantern.">
       <div class="tm-dim" aria-hidden="true"></div>
       <svg class="tm-fx" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -530,16 +353,9 @@
   </div>
 </section>
 
-<section class="pricing" id="pricing">
+<section class="pricing" id="pricing" aria-label="What each plan includes">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Pricing</p>
-        <h2 class="display reveal">Two prices. <em>Both itemized.</em></h2>
-      </div>
-      <p class="section-note reveal">Every figure below is the sum of real work. Open the math and check it. For context, a custom site from a traditional agency commonly runs well into five figures and takes months.</p>
-    </div>
-
+    <p class="eyebrow">What each ticket includes</p>
     <div class="plans">
       <article class="plan reveal">
         <header>
@@ -559,24 +375,6 @@
           <li>Unlimited revisions before launch</li>
           <li>Can be live within a day</li>
         </ul>
-        <details class="math">
-          <summary>Show the math</summary>
-          <div class="receipt-slot" aria-hidden="true"></div>
-          <div class="receipt-wrap"><div class="receipt">
-            <p class="r-head" aria-hidden="true">FOGLINE STUDIO<br><span>Seattle · Bellevue · Redmond</span></p>
-            <p class="r-meta" aria-hidden="true"><span>Landing</span><span>No. 0001</span></p>
-            <p class="r-sub" aria-hidden="true">One page · built to convert</p>
-            <dl>
-            <div><dt>Discovery &amp; positioning</dt><dd>$480</dd></div>
-            <div><dt>Copywriting</dt><dd>$860</dd></div>
-            <div><dt>Art direction &amp; imagery</dt><dd>$1,140</dd></div>
-            <div><dt>Build, motion &amp; mobile</dt><dd>$690</dd></div>
-            <div><dt>Launch, search &amp; analytics</dt><dd>$200</dd></div>
-            <div class="total"><dt>Total</dt><dd>$3,370</dd></div>
-          </dl>
-            <p class="r-foot" aria-hidden="true">Every line is real work.<br>Thank you for checking.</p>
-          </div></div>
-        </details>
         <a class="btn btn-block" href="#start" data-preset="landing">Start with Landing</a>
       </article>
 
@@ -598,25 +396,6 @@
           <li>Hook-ups to your booking, payments or CRM</li>
           <li>Priority line to the team, before and after launch</li>
         </ul>
-        <details class="math">
-          <summary>Show the math</summary>
-          <div class="receipt-slot" aria-hidden="true"></div>
-          <div class="receipt-wrap"><div class="receipt">
-            <p class="r-head" aria-hidden="true">FOGLINE STUDIO<br><span>Seattle · Bellevue · Redmond</span></p>
-            <p class="r-meta" aria-hidden="true"><span>Flagship</span><span>No. 0002</span></p>
-            <p class="r-sub" aria-hidden="true">Up to five pages · interactive centerpiece</p>
-            <dl>
-            <div><dt>Discovery &amp; brand positioning</dt><dd>$920</dd></div>
-            <div><dt>Long-form copy, 5 pages</dt><dd>$1,640</dd></div>
-            <div><dt>Identity, art direction &amp; imagery</dt><dd>$2,380</dd></div>
-            <div><dt>Interactive centerpiece &amp; build</dt><dd>$2,160</dd></div>
-            <div><dt>Integrations &amp; conversion setup</dt><dd>$540</dd></div>
-            <div><dt>Launch, search &amp; analytics</dt><dd>$500</dd></div>
-            <div class="total"><dt>Total</dt><dd>$8,140</dd></div>
-          </dl>
-            <p class="r-foot" aria-hidden="true">Every line is real work.<br>Thank you for checking.</p>
-          </div></div>
-        </details>
         <a class="btn btn-block" href="#start" data-preset="flagship">Start with Flagship</a>
       </article>
     </div>
@@ -640,10 +419,10 @@
 <!-- FAQ -->
 <!-- SCENE 7: the logbook. Six tabs, six questions, written in by quill. -->
 <section class="logbook" id="logbook" aria-labelledby="log-title">
-  <div class="log-head">
+  <div class="log-head arrive">
     <p class="eyebrow">The logbook</p>
     <h2 class="display" id="log-title">Fair questions. <em>Written down.</em></h2>
-    <p class="log-how">Every question we get goes in the Keeper's log. Pick a tab. Or take the quill and write your own.</p>
+    <p class="log-how">Every question we get goes in the Keeper's log. Pick a tab, or take the quill and write your own. We're on the Eastside, and we work with businesses anywhere.</p>
   </div>
   <div class="stage log-stage" id="logStage">
     <div class="stage-box" id="logBox">
@@ -656,71 +435,28 @@
   </div>
 </section>
 
-<section class="faq paper" id="faq">
-  <div class="wrap faq-wrap">
-    <div>
-      <p class="eyebrow">Questions</p>
-      <h2 class="display">Fair questions, <em>straight answers.</em></h2>
-    </div>
-    <div class="faq-list">
-      <details>
-        <summary>"Made with AI" — won't it look generic?</summary>
-        <p>The opposite. Generic comes from templates. AI lets us draw, write and build things custom that used to be too expensive to do by hand — like every illustration in our demos. People with taste make every decision; AI does the heavy lifting.</p>
-      </details>
-      <details>
-        <summary>How long does it take?</summary>
-        <p>Fast. You'll often see a working first draft the same day we talk. A Landing page can go live within a day or two; a Flagship site takes a little longer. The real limit is how quickly we trade feedback.</p>
-      </details>
-      <details>
-        <summary>What do I need to give you?</summary>
-        <p>A 30-minute call, answers to a short questionnaire, and any photos or logos you already have. No logo? No photos? That's fine — we make them.</p>
-      </details>
-      <details>
-        <summary>What if I don't like it?</summary>
-        <p>Then we keep going. Revisions before launch are unlimited, and you don't pay the balance until you've seen the page live and said yes.</p>
-      </details>
-      <details>
-        <summary>Do I own it?</summary>
-        <p>Yes. Your words, your images, your domain, your site. If you ever leave Care, we hand you everything.</p>
-      </details>
-      <details>
-        <summary>What does "any update" in Care really cover?</summary>
-        <p>Anything a reasonable business needs month to month: text, prices, photos, hours, a new offer, a new section. A complete redesign or a brand-new page is a separate, quoted project.</p>
-      </details>
-      <details>
-        <summary>Do you only work in the Seattle area?</summary>
-        <p>We're based here and love meeting in person around Seattle, Bellevue, Redmond and Woodinville, but we work with businesses anywhere.</p>
-      </details>
-    </div>
+<!-- 7 → 8: up through the logbook's window, out into a spring evening on Main Street -->
+<section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
+  <div class="pass-pin">
+    <div class="pl" data-img="art/logbook.webp" data-small="art/logbook-1024.webp" data-ay=".6" data-fx="1420" data-fy="90"
+         data-k="0 1 0 0, .05 1 0 1, .5 3.4 1 1, .6 4.4 1 0"></div>
+    <div class="pf pf-spring" data-k=".42 .9 0, .56 1 1, .7 1.1 0"></div>
+    <div class="pl" data-img="art/opening-night.webp" data-small="art/opening-night-1024.webp" data-ay=".35"
+         data-k=".55 1 0 0, .66 1 0 1, .97 1 0 1, 1 1 0 0"></div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <!-- SCENE 8: opening night. The street at night; everyone walks into yours. -->
-<section class="pass pass-window" style="--len:4" aria-label="Out through the window">
-  <div class="pass-pin">
-    <div class="pl" data-img="art/logbook.webp" data-small="art/logbook-1024.webp"
-         data-k="0 1 0 1, .18 1.12 0 1, .26 1.18 0 0"></div>
-    <div class="pl" data-img="art/film-window.webp" data-small="art/film-window-1024.webp" data-fx="760" data-fy="436"
-         data-k=".18 1.12 0 0, .28 1 0 1, .42 1 0 1, .78 3.2 1 1, .86 4 1 0"></div>
-    <div class="pcard" data-k=".38 1 0, .43 1 1, .58 1 1, .64 1 0">
-      <p class="mono">Chapter VIII</p><p class="pcard-t">Opening Night</p>
-      <p class="pcard-s">From up here you can see who's walking in.</p>
-    </div>
-    <div class="pl" data-img="art/opening-night.webp" data-small="art/opening-night-1024.webp" data-ay=".35"
-         data-k=".76 1.4 0 0, .88 1 0 1, 1 1 0 1"></div>
-  </div>
-</section>
-
-<section class="opening" id="opening" aria-labelledby="on-title">
-  <div class="on-head">
+<section class="opening film-next" id="opening" aria-labelledby="on-title">
+  <div class="on-head arrive">
     <p class="eyebrow">Opening night</p>
     <h2 class="display" id="on-title">Seven shops on the street. <em>Everyone walks into yours.</em></h2>
-    <p class="on-how">This is what a page that makes them stick looks like from the street. Knock on the door when you're ready.</p>
+    <p class="on-how">This is what a page people remember looks like from the street. Sign the guestbook when you're ready.</p>
   </div>
   <div class="stage on-stage" id="onStage">
     <div class="stage-box" id="onBox">
-      <img class="stage-img" src="art/opening-night.webp" srcset="art/opening-night-1024.webp 1024w, art/opening-night.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="A miniature street at night. Six grey shops with blank signs sit dark on either side of one warm, ivy-covered shop with a lit window, a lamppost and the owl at its door. The lighthouse glows on the hill behind.">
+      <img class="stage-img" src="art/opening-night.webp" srcset="art/opening-night-1024.webp 1024w, art/opening-night.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="The same miniature street on a spring evening under cherry blossoms. Townspeople walk past the six plain shops toward one warm, ivy-covered shop with a lit window, where the owl waits at the door. The lighthouse glows on the hill behind.">
       <canvas class="on-walk" id="onWalk" aria-hidden="true"></canvas>
       <p class="on-sign" aria-hidden="true"><span id="onSign">Your shop</span></p>
       <div class="on-glow on-lamp" aria-hidden="true"></div>
@@ -730,12 +466,10 @@
     <p class="on-count mono" id="onCount" aria-live="polite">0 visitors tonight</p>
     <div class="bubble" id="onBubble" role="status" aria-live="polite" hidden><p></p></div>
   </div>
-</section>
-
-<section class="start" id="start">
-  <div class="wrap start-wrap">
+  <div class="guestbook" id="start">
+    <div class="guestbook-page">
     <div class="start-intro">
-      <p class="eyebrow">Start your page</p>
+      <p class="eyebrow">The guestbook</p>
       <h2 class="display">Tell us about your business. <em>We'll take it from here.</em></h2>
       <p>Two minutes. We reply within one business day — usually sooner.</p>
       <div class="direct">
@@ -771,13 +505,27 @@
       <button class="btn btn-block btn-submit" type="submit"><span class="label">Send it to Fogline</span> <span aria-hidden="true">→</span></button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
+    </div>
   </div>
 </section>
+
+<!-- 8 → 9: night falls on the street; only your shop stays lit, and the camera drifts in at its window -->
+<section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
+  <div class="pass-pin">
+    <div class="pl" data-img="art/opening-night.webp" data-small="art/opening-night-1024.webp" data-ay=".35" data-fx="760" data-fy="636"
+         data-k="0 1 0 0, .05 1 0 1, .72 3 1 1, .8 3.4 1 0"></div>
+    <div class="pf pf-dusk" data-k=".08 1 0, .45 1 .9, .72 1 .9, .8 1 0"></div>
+    <div class="pl" data-img="art/goodnight.webp" data-small="art/goodnight-1024.webp" data-ax=".62"
+         data-k=".7 1 0 0, .8 1 0 1, .97 1 0 1, 1 1 0 0"></div>
+  </div>
+</section>
+
+
 
 </main>
 
 <!-- SCENE 9: goodnight. The Keeper asleep; the light stays on. -->
-<section class="goodnight" id="goodnight" aria-labelledby="gn-title">
+<section class="goodnight film-next" id="goodnight" aria-labelledby="gn-title">
   <div class="stage gn-stage" id="gnStage">
     <div class="stage-box" id="gnBox">
       <img class="stage-img" src="art/goodnight.webp" srcset="art/goodnight-1024.webp 1024w, art/goodnight.webp 1536w" sizes="(max-width: 760px) 150vw, 100vw" width="1536" height="1024" loading="lazy" alt="The owl asleep in a small green velvet armchair under a knitted blanket, a brass lantern glowing on the side table beside it.">
@@ -805,7 +553,7 @@
     <div class="footer-cols">
       <div>
         <p class="mono">Studio</p>
-        <a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+        <a href="#cabinet">Work</a><a href="#bench">Process</a><a href="#ticket">Pricing</a><a href="#logbook">Questions</a>
       </div>
       <div>
         <p class="mono">Reach us</p>
@@ -834,18 +582,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261218d"></script>
-<script src="main.js?v=20261218d"></script>
-<script src="scene.js?v=20261218d"></script>
-<script src="fog.js?v=20261218d"></script>
-<script src="street.js?v=20261218d"></script>
-<script src="cabinet.js?v=20261218d"></script>
-<script src="bench.js?v=20261218d"></script>
-<script src="curtain.js?v=20261218d"></script>
-<script src="ticket.js?v=20261218d"></script>
-<script src="logbook.js?v=20261218d"></script>
-<script src="opening.js?v=20261218d"></script>
-<script src="goodnight.js?v=20261218d"></script>
-<script src="pass.js?v=20261218d"></script>
+<script src="sound.js?v=20261220b"></script>
+<script src="main.js?v=20261220b"></script>
+<script src="scene.js?v=20261220b"></script>
+<script src="fog.js?v=20261220b"></script>
+<script src="street.js?v=20261220b"></script>
+<script src="cabinet.js?v=20261220b"></script>
+<script src="bench.js?v=20261220b"></script>
+<script src="curtain.js?v=20261220b"></script>
+<script src="ticket.js?v=20261220b"></script>
+<script src="logbook.js?v=20261220b"></script>
+<script src="opening.js?v=20261220b"></script>
+<script src="goodnight.js?v=20261220b"></script>
+<script src="pass.js?v=20261220b"></script>
 </body>
 </html>
