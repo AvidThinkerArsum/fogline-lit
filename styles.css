@@ -204,7 +204,16 @@ a { color: inherit; }
 }
 .hero-foot > * { pointer-events: auto; }
 .found.all { color: var(--cedar-soft); }
-.sound-toggle { background: rgba(13, 20, 18, .5); color: var(--fog); border: 1px solid rgba(233, 235, 230, .2); border-radius: 99px; padding: .55rem .9rem; cursor: pointer; }
+.nav-end { display: flex; align-items: center; gap: .7rem; }
+/* in the header, so it's reachable from every scene */
+.sound-toggle { background: rgba(13, 20, 18, .45); color: var(--fog); border: 1px solid rgba(233, 235, 230, .22); border-radius: 99px; padding: .5rem .85rem; cursor: pointer; font-size: .68rem; white-space: nowrap; }
+.sound-toggle:hover { border-color: rgba(233, 235, 230, .45); }
+.nav-end .btn { white-space: nowrap; }
+@media (max-width: 760px) {
+  .nav-end { gap: .45rem; }
+  .nav-end .btn-small { padding: .55rem .8rem; font-size: .8rem; }
+  .sound-toggle { padding: .45rem .6rem; font-size: .6rem; }
+}
 .sound-toggle[aria-pressed="true"] { border-color: var(--cedar-soft); color: var(--cedar-soft); }
 
 /* the Keeper's note, next to the part you clicked */
