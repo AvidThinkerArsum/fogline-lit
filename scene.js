@@ -331,8 +331,9 @@
   new ResizeObserver(() => { size(); if (reduced) draw(0, 0); }).observe(scene);
   // the header's width settles once its fonts load; re-check the weathervane then
   if (document.fonts) document.fonts.ready.then(() => { size(); if (reduced) draw(0, 0); });
+  let covered = false; // true once the dive's gold light has covered the scene: nothing there to draw
   new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+    visible = e.isIntersecting && !covered;
     sound.ambience(visible ? 1 : .15);
     if (visible) start();
   }).observe(hero);
@@ -352,25 +353,31 @@
   if (lens && !reduced) lens.addEventListener('pass', (e) => {
     const q = wideQ.matches ? Math.min(1, e.detail / .2) : 0;
     const on = q > .002;
+    const cover = e.detail > .2;
+    if (cover !== covered) {
+      covered = cover;
+      hero.style.visibility = cover ? 'hidden' : '';
+      visible = !cover && hero.getBoundingClientRect().bottom > 0;
+      sound.ambience(visible ? 1 : .15);
+      if (visible) start();
+    }
     hero.classList.toggle('diving', on);
     if (!on) {
-      scene.style.transform = fogEl.style.transform = inner.style.opacity = inner.style.transform = inner.style.filter = foot.style.opacity = '';
-      scene.style.visibility = ''; vig.style.opacity = 0;
+      scene.style.transform = fogEl.style.transform = inner.style.opacity = inner.style.transform = foot.style.opacity = '';
+      vig.style.opacity = 0;
       return;
     }
     bubble.hidden = true;
     const ox = box.x + LX * box.s, oy = box.y + LY * box.s;
     const vw = hero.clientWidth, vh = hero.clientHeight;
     const f = q * q * (3 - 2 * q);
-    const z = Math.exp(Math.log(18) * Math.pow(q, 1.8));
+    const z = Math.exp(Math.log(7) * Math.pow(q, 1.6));
     scene.style.transformOrigin = fogEl.style.transformOrigin = `${ox}px ${oy}px`;
     scene.style.transform = `translate3d(${((vw / 2 - ox) * f).toFixed(1)}px,${((vh * .46 - oy) * f).toFixed(1)}px,0) scale(${z.toFixed(4)})`;
     fogEl.style.transform = `scale(${(1 + 1.4 * q * q).toFixed(4)})`;
-    scene.style.visibility = q >= 1 && e.detail > .24 ? 'hidden' : '';
     const t = Math.min(1, q / .35);
     inner.style.opacity = foot.style.opacity = (1 - t).toFixed(3);
     inner.style.transform = `translateY(${(-70 * t).toFixed(1)}px) scale(${(1 + .06 * t).toFixed(4)})`;
-    inner.style.filter = `blur(${(10 * t).toFixed(1)}px)`;
     vig.style.opacity = Math.min(1, q * 1.4).toFixed(3);
     hero.style.setProperty('--q', q.toFixed(3));
   });
