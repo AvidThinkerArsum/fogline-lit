@@ -133,8 +133,9 @@
     if (a.dataset.preset === 'free') setTimeout(() => form.website.focus({ preventScroll: true }), 700);
   }));
 
-  // Submissions are delivered to the studio inbox by FormSubmit (formsubmit.co).
-  const ENDPOINT = 'https://formsubmit.co/ajax/arsumnadeemch16203@gmail.com';
+  // Submissions are delivered to the studio inbox by FormSubmit (formsubmit.co). The address is the
+  // form's FormSubmit alias, so the inbox's email address never appears in the page.
+  const ENDPOINT = 'https://formsubmit.co/ajax/424bb0c8ddb4e46b3795e768ec0223ff';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
