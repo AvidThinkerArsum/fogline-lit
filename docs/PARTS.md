@@ -116,3 +116,4 @@ Every clickable part in every scene, with its box in the scene picture's own pix
 ## Scene 9 · Goodnight
 
 - **The Keeper, asleep**: 466, 110, 440 × 420
+- **Blanket**: 470, 500, 430 × 290
