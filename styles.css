@@ -1254,7 +1254,9 @@ html[data-motion="off"] .card::after { display: none; }
 .hit-r:hover::before, .hit-r:focus-visible::before { transform: translate(-50%, -50%); }
 .dive-vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
   background: radial-gradient(ellipse 55% 50% at 50% 46%, rgba(4, 8, 12, 0) 40%, rgba(4, 8, 12, .85) 100%); }
-.scene, .fog { will-change: transform; }
+.hero.diving .scene, .hero.diving .fog { will-change: transform; }
+/* blending is costly on a scene this large: plain glows while the camera moves */
+.hero.diving .scene-fx ellipse, .hero.diving .fx-town circle { mix-blend-mode: normal; }
 .hero.diving .hits, .hero.diving .bubble { display: none; }
 .hero.diving .fx-lens { opacity: 1; animation: none; transform-box: fill-box; transform-origin: center; transform: scale(calc(1 + var(--q, 0) * 1.6)); }
 .pt-words .pw-answer { color: inherit; }
@@ -1269,3 +1271,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .pt-words .pw { font-size: clamp(2.5rem, 7.4vw, 7.4rem); line-height: 1.04; letter-spacing: -.015em; max-width: 15ch; margin: 0 0 .3em; }
 .pt-words .pt-src { font-size: clamp(.7rem, .9vw, .85rem); }
 @media (max-width: 760px) { .pt-words .pw { font-size: 12.5vw; max-width: 11ch; } }
+/* lighter light: the beam layer is already dark underneath, so it needs no blending, and each letter keeps a small glow */
+.pass-lens .pbeam { mix-blend-mode: normal; }
+.pw-word > span { transition: color .45s; }
+.pw-word > span.on { text-shadow: 0 0 14px rgba(255, 196, 110, .28); animation: ignite .5s ease-out; }
+.pw-answer .pw-word > span.on { text-shadow: 0 0 16px rgba(255, 206, 130, .4); }
+@keyframes ignite { from { color: #fffaf0; } }
