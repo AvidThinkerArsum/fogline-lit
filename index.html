@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222h">
+<link rel="stylesheet" href="styles.css?v=20261222l">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -168,23 +168,21 @@
         <p class="fix-done">Same street. Same building. <em>Now everyone knows what it is.</em></p>
       </div>
     </div>
-    <!-- through the door: the light inside fills the screen, then the cabinet is there in it -->
-    <div class="pf door-light" aria-hidden="true" data-k=".8 1.2 0, .87 1 1, .93 1 1, .975 1 0"></div>
-    <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-ay=".2" data-nax=".93" data-nay=".5"
-         data-k=".9 1.08 0 0, .95 1 0 1, .984 1 0 1, 1 1 0 0" data-kn=".9 1.08 0 0, .945 1 0 1, .994 1 0 0"></div>
+        <!-- the light holds to the end; the cabinet scene underneath starts in the same light and clears it -->
+    <div class="pf door-light" aria-hidden="true" data-k=".8 1.2 0, .87 1 1, 1 1 1"></div>
   </div>
 </section>
 
 <!-- SCENE 4: the cabinet. Seven live pages under glass, and one empty dome.
-     Scrolling leans into one dome and its real first screen rises out of the glass; then the other six light up,
-     and the empty one last. Every dome can be clicked at any point. -->
+     You arrive out of the light from Wren's doorway; scrolling names the domes one at a time, the empty one last.
+     Every dome can be clicked at any point. -->
 <section class="cabinet film-next" id="cabinet" aria-labelledby="cabinet-title">
  <div class="cab-pin">
   <div class="cabinet-copy wrap arrive">
     <p class="eyebrow">The cabinet</p>
     <h2 class="display" id="cabinet-title">Seven pages we built. <em>Step inside any of them.</em></h2>
     <p class="cabinet-how">Every brand here is imaginary. Every page is real.</p>
-    <p class="cabinet-how mono" id="cabNow">Scroll to look closer, or click a dome.</p>
+    <p class="cabinet-how mono" id="cabNow">Scroll to meet them, or click a dome.</p>
   </div>
   <div class="stage cabinet-stage" id="cabStage">
     <div class="stage-box" id="cabBox">
@@ -601,18 +599,18 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261222h"></script>
-<script src="main.js?v=20261222h"></script>
-<script src="scene.js?v=20261222h"></script>
-<script src="fog.js?v=20261222h"></script>
-<script src="street.js?v=20261222h"></script>
-<script src="cabinet.js?v=20261222h"></script>
-<script src="bench.js?v=20261222h"></script>
-<script src="curtain.js?v=20261222h"></script>
-<script src="ticket.js?v=20261222h"></script>
-<script src="logbook.js?v=20261222h"></script>
-<script src="opening.js?v=20261222h"></script>
-<script src="goodnight.js?v=20261222h"></script>
-<script src="pass.js?v=20261222h"></script>
+<script src="sound.js?v=20261222l"></script>
+<script src="main.js?v=20261222l"></script>
+<script src="scene.js?v=20261222l"></script>
+<script src="fog.js?v=20261222l"></script>
+<script src="street.js?v=20261222l"></script>
+<script src="cabinet.js?v=20261222l"></script>
+<script src="bench.js?v=20261222l"></script>
+<script src="curtain.js?v=20261222l"></script>
+<script src="ticket.js?v=20261222l"></script>
+<script src="logbook.js?v=20261222l"></script>
+<script src="opening.js?v=20261222l"></script>
+<script src="goodnight.js?v=20261222l"></script>
+<script src="pass.js?v=20261222l"></script>
 </body>
 </html>
