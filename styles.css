@@ -402,35 +402,26 @@ a { color: inherit; }
 .cabinet-stage .stage-box > * { position: absolute; }
 .cabinet.zoomed .stage-box { transform: scale(2.4); }
 /* the tour: the cabinet holds still for three screens of scroll while the camera looks closer */
-.cabinet { height: 340svh; }
+.cabinet { height: 330svh; }
 .cab-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .cabinet-copy { position: absolute; z-index: 3; left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; transition: opacity .5s; }
 .cabinet-copy > * { max-width: min(30vw, 26rem); }
 .cabinet-copy .display { font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
 .cabinet-how { color: var(--mist); margin: 1.2rem 0 0; }
-.cabinet.zoomed .cabinet-copy, .cabinet.leaning .cabinet-copy { opacity: 0; }
-#cabNow a, .cab-cap a { pointer-events: auto; color: var(--cedar-soft); }
-.cab-cap { position: absolute; z-index: 4; left: 50%; bottom: clamp(1.5rem, 6vh, 3.5rem); transform: translate(-50%, .6rem); margin: 0; width: max-content; max-width: calc(100vw - 2rem);
-  padding: .7rem 1.1rem; border-radius: 99px; background: rgba(12, 10, 8, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  color: var(--fog); font-size: .98rem; text-align: center; opacity: 0; pointer-events: none; transition: opacity .5s, transform .5s var(--ease); }
-.cabinet.showing .cab-cap { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.cabinet.zoomed .cabinet-copy { opacity: 0; }
+/* arriving: the light from the doorway fills the screen and clears; the words come once it has */
+.cab-light { position: absolute; inset: -10%; z-index: 5; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff6e0 0%, #ffd690 30%, #e9a24f 58%, #3a2414 100%); }
+.cabinet:not(.arrived) .cabinet-copy { opacity: 0; }
+#cabNow a { pointer-events: auto; color: var(--cedar-soft); }
 #cabNow b { color: var(--fog); font-weight: 500; }
 .cabinet-copy #cabNow { min-height: 2.8em; }
 /* a dome lit by the tour: warm glass, its name showing */
 .dome-wrap.lit .dome::before { opacity: 1; }
-.dome-wrap.lit .dome::after { animation: glint-run .9s var(--ease); }
+.dome-wrap.shine .dome::after { animation: glint-run .9s var(--ease); }
+.dome-wrap.shine .dome::before { animation: glass-warm 1.2s ease-out; }
+@keyframes glass-warm { 30% { opacity: 1; } }
 .dome-wrap.lit .plaque { opacity: 1; transform: translate(-50%, -3px); }
 .dome-wrap.lit:not(:hover):not(:focus-within) .plaque i { display: none; } /* names only, so eight plaques fit side by side */
-/* the live first screen that rises out of the first dome */
-.pfly-name { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font: italic 400 clamp(.7rem, 1.1vw, 1rem)/1 var(--serif); color: #3b2a1c; }
-.pfly-name:empty { display: none; }
-.dome-screen { position: absolute; z-index: 6; opacity: 0; display: block; border-radius: calc(var(--s, 1) * 6px); overflow: hidden; background: #111;
-  transform-origin: 50% 100%; pointer-events: none; cursor: pointer;
-  box-shadow: 0 calc(var(--s, 1) * 10px) calc(var(--s, 1) * 30px) rgba(0, 0, 0, .6), 0 0 calc(var(--s, 1) * 40px) rgba(255, 200, 130, .35); }
-.dome-screen .ds-bar { display: flex; align-items: center; gap: calc(var(--s, 1) * 3px); height: 7%; padding: 0 calc(var(--s, 1) * 6px); background: #2a2622; }
-.dome-screen .ds-bar i { width: calc(var(--s, 1) * 5px); height: calc(var(--s, 1) * 5px); border-radius: 50%; background: rgba(255, 255, 255, .25); }
-.dome-screen .ds-bar b { margin-left: calc(var(--s, 1) * 6px); font: 400 calc(var(--s, 1) * 6px)/1 var(--mono); color: rgba(255, 255, 255, .55); letter-spacing: .05em; }
-.dome-screen img { display: block; width: 100%; height: 93%; object-fit: cover; object-position: top; }
 .cab-dark { left: 38.5%; top: 27.5%; width: 55.5%; height: 61%; background: rgba(4, 7, 6, .82); opacity: 0; transition: opacity .35s; pointer-events: none; }
 .cabinet.lights-out .cab-dark { opacity: 1; }
 .cab-lamp {
@@ -474,8 +465,7 @@ a { color: inherit; }
 
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .cabinet-stage { aspect-ratio: auto; height: calc(100vw * 1.08); min-height: 0; max-height: none; --ax: .93; --ay: .5; }
-  .cabinet { height: 300svh; }
-  .cab-cap { display: none; } /* the line under the headline says it already */
+  .cabinet { height: 330svh; }
   .cabinet-copy { position: relative; transform: none; top: auto; padding: 5rem 0 1rem; }
   .cabinet-copy > * { max-width: none; }
   .plaque { opacity: 1; font-size: .5rem; padding: .24rem .34rem; bottom: -1.2rem; }
@@ -1226,6 +1216,7 @@ html[data-motion="off"] .card::after { display: none; }
 /* Main Street: one pinned scene. The stage fills the screen; the camera walks in through your door. */
 .pass.street { pointer-events: auto; z-index: 2; background: transparent; padding: 0; }
 .pass.street.passed { pointer-events: none; }
+.pass.street.behind .street-pin { opacity: 0; } /* (opacity: the scroll engine sets its layers visible itself) */
 .street-pin > .bubble { position: absolute; z-index: 8; }
 .street .street-stage { position: absolute; inset: 0; width: auto; height: auto; max-height: none; min-height: 0; aspect-ratio: auto; margin: 0; transform-origin: 0 0; }
 .street .pl { z-index: 6; }
@@ -1309,6 +1300,7 @@ html[data-motion="off"] .card::after { display: none; }
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .pass-chain { display: none; }
   .pass.street { margin-top: -100svh; } /* phones too: the street waits underneath the mist, no seam */
+  .cabinet { margin-top: -100svh; } /* and the cabinet waits under the street's last light */
   .street-head { left: 1.25rem; right: 1.25rem; top: 5.2rem; max-width: none; }
   .street-head .display { font-size: clamp(1.9rem, 8vw, 2.6rem); }
   .street-head .display em { white-space: normal; }
