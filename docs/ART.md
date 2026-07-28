@@ -22,3 +22,4 @@ The logbook's writing sits on the pages through a CSS `matrix()` skew per page, 
 - `owl-sky.png`: the sky painted in behind the head, so the head can turn without showing the original underneath.
 
 The head was cut by colour: anything not sky blue, joined to the face, inside the box. The sky behind it is blended row by row from the sky on either side, then softened.
+- `lamp-front`: Scene 2. A piece of `street.webp` clipped to the lantern, laid over the third sign so the lamp stays in front.
