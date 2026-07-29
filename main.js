@@ -133,9 +133,10 @@
     if (a.dataset.preset === 'free') setTimeout(() => form.website.focus({ preventScroll: true }), 700);
   }));
 
-  // Submissions are delivered to the studio inbox by FormSubmit (formsubmit.co). The address is the
-  // form's FormSubmit alias, so the inbox's email address never appears in the page.
-  const ENDPOINT = 'https://formsubmit.co/ajax/424bb0c8ddb4e46b3795e768ec0223ff';
+  // Submissions are delivered to the studio inbox by Web3Forms. The access key is public by design:
+  // it can only send messages to the studio, never read them.
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const ACCESS_KEY = '44e9a548-57bf-4b81-b920-7ba72a8b67fa';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -152,8 +153,9 @@
     status.className = 'form-status'; status.textContent = '';
     const data = Object.fromEntries(new FormData(form));
     delete data._honey;
-    data._subject = `New Fogline lead: ${data.business} (${data.interest})`;
-    data._template = 'table';
+    data.access_key = ACCESS_KEY;
+    data.subject = `New Fogline lead: ${data.business} (${data.interest})`;
+    data.from_name = 'Fogline website';
     try {
       const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
       const json = await res.json().catch(() => ({}));
@@ -163,8 +165,6 @@
     } catch (err) {
       btn.disabled = false; btn.querySelector('.label').textContent = 'Send it to Fogline';
       status.className = 'form-status err';
-      // FormSubmit's own reason (e.g. the inbox hasn't activated the form yet) is worth showing as-is
-      if (/activat/i.test(err.message)) { status.textContent = err.message; return; }
       status.innerHTML = 'That didn’t go through. Please try again, or call or text <a href="tel:+18402056625">(840) 205-6625</a>.';
     }
   });
