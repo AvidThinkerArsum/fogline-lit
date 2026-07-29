@@ -97,3 +97,5 @@ Every bubble in every scene stays three seconds. Long enough to read, short enou
 ## The head turns, not just the eyes
 
 Eyes alone looked painted on. The head is cut from the picture and turns a few degrees toward the cursor, which reads as alive.
+
+- The tag `snapshot-before-film` keeps the site exactly as it was before the film rebuild (scroll-driven chapters, transitions and clips).
