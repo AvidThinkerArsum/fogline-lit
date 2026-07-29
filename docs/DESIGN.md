@@ -44,3 +44,5 @@ The Keeper's eyes are drawn at the size of the real eyes in the picture, about 1
 The grey shops' signs use Cinzel, after Roman inscriptions: carved, a little ancient, and still easy to read.
 
 The letters are cut, not painted: each is a groove, dark where the top wall is in shadow and lighter toward the bottom, with a thin bright line under it where the lower lip of the cut catches the light.
+
+The header never covers the lighthouse: its buttons sit at the far right, in open sky past the weathervane. The picture itself is never moved or zoomed to make room.
