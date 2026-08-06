@@ -9,3 +9,4 @@ What has to be true before Fogline Lit replaces the current site.
 - [ ] Payments set up for the deposit.
 - [ ] A booking link for the 30-minute call.
 - [ ] Every placeholder promise and number checked or replaced.
+- [ ] The Fogline name checked for trademarks.
