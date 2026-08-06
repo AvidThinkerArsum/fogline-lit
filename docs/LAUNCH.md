@@ -7,3 +7,4 @@ What has to be true before Fogline Lit replaces the current site.
 - [ ] Care pricing settled.
 - [ ] The contact form's email service activated, and a test message received.
 - [ ] Payments set up for the deposit.
+- [ ] A booking link for the 30-minute call.
