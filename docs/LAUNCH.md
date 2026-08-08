@@ -18,3 +18,4 @@ What has to be true before Fogline Lit replaces the current site.
 - [ ] Page title and description written for search.
 - [ ] A share picture for links.
 - [ ] Favicon.
+- [ ] The demo pages in the cabinet are all live.
