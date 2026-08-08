@@ -16,3 +16,4 @@ What has to be true before Fogline Lit replaces the current site.
 - [ ] All nine scenes checked on a phone, a tablet and a desktop.
 - [ ] Every link points somewhere real.
 - [ ] Page title and description written for search.
+- [ ] A share picture for links.
