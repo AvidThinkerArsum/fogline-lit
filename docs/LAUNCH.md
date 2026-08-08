@@ -17,3 +17,4 @@ What has to be true before Fogline Lit replaces the current site.
 - [ ] Every link points somewhere real.
 - [ ] Page title and description written for search.
 - [ ] A share picture for links.
+- [ ] Favicon.
