@@ -19,3 +19,4 @@ What has to be true before Fogline Lit replaces the current site.
 - [ ] A share picture for links.
 - [ ] Favicon.
 - [ ] The demo pages in the cabinet are all live.
+- [ ] Loads in under three seconds on a phone on 4G.
