@@ -210,7 +210,6 @@
      move as one strip, and the curtain twitches open as the drawing slips in behind it.
      Leaving, it holds still under the falling velvet until the velvet has covered it. */
   const entry = document.getElementById('benchExit'), exit = document.getElementById('curExit');
-  const smooth = (u) => u * u * (3 - 2 * u);
   const PATH = [[.3, 1.1], [.33, 1], [.78, 0]];
   const slideX = (p) => {
     if (p <= PATH[0][0]) return PATH[0][1];
