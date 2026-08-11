@@ -229,15 +229,25 @@
     holder = null; pin.classList.remove('held'); section.style.zIndex = ''; pin.style.transform = '';
   };
   const inside = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 && r.bottom > innerHeight; };
+  // the drawing is carried in from the workbench and slips behind the theatre: everything in the passage is
+  // cut off at the theatre's left post (x 645 in the picture), wherever the sliding stage has got to
+  const POST = 645;
+  const passPin = entry?.querySelector('.pass-pin');
+  const stageImg = stage.querySelector('.stage-img') || stage.querySelector('img');
   let slipped = false;
+  const cut = (on) => {
+    if (!passPin) return;
+    if (!on) { passPin.style.clipPath = ''; return; }
+    const r = stageImg.getBoundingClientRect(), x = r.left + POST / IW * r.width;
+    passPin.style.clipPath = x < innerWidth ? `inset(0 ${Math.max(0, innerWidth - x).toFixed(1)}px 0 0)` : '';
+  };
   entry?.addEventListener('pass', (e) => {
     const p = e.detail;
-    if (!(p > .3 && p < 1 && inside(entry))) { letGo('in'); section.classList.remove('peek'); return; }
+    if (!(p > .3 && p < 1 && inside(entry))) { letGo('in'); cut(false); return; }
     hold('in', slideX(p));
-    const slip = p > .76 && p < .88; // the drawing slips in through a gap in the velvet
-    section.classList.toggle('peek', slip && !flags.open);
-    if (slip && !slipped) sound.play('whoosh', { gain: .35 });
-    slipped = p > .76;
+    cut(true);
+    if (p > .6 && !slipped) sound.play('whoosh', { gain: .3 });
+    slipped = p > .6;
   });
   exit?.addEventListener('pass', (e) => {
     const p = e.detail;
