@@ -1,0 +1,55 @@
+/* Glides: a passage between two scenes that plays itself.
+   A pass marked data-glide="seconds" isn't scrubbed by the scroll. The moment you scroll into it going down,
+   the page carries you through it to where the next scene has landed, its headline in place; going up, it
+   carries you back to the end of the scene before. While it plays, the wheel, touch and keys are held, so a
+   pause halfway or a hard flick can't leave you between two scenes. Not on phones (the passages are off
+   there) and not with reduced motion. */
+(() => {
+  const glides = [...document.querySelectorAll('.pass[data-glide]')];
+  if (!glides.length) return;
+  const off = () => document.documentElement.classList.contains('film-still') || document.documentElement.dataset.motion === 'off'
+    || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = (u) => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+  const top = (el) => el.getBoundingClientRect().top + scrollY;
+  const run = (el) => el.offsetHeight - innerHeight;
+  const live = (el) => el.offsetHeight > 0 && getComputedStyle(el).display !== 'none';
+  const progress = (el) => (scrollY - top(el)) / run(el);
+
+  let busy = false;
+  const hold = (e) => { if (busy) e.preventDefault(); };
+  const KEYS = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
+  addEventListener('wheel', hold, { passive: false });
+  addEventListener('touchmove', hold, { passive: false });
+  addEventListener('keydown', (e) => { if (busy && KEYS.has(e.key)) e.preventDefault(); });
+
+  const play = (el, to) => {
+    const from = scrollY, dist = to - from;
+    // the whole passage takes its seconds; from partway through, only its share of them
+    const ms = Math.max(350, (+el.dataset.glide || 2) * 1000 * Math.min(1, Math.abs(dist) / run(el)));
+    const t0 = performance.now();
+    busy = true;
+    document.documentElement.style.scrollBehavior = 'auto';
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / ms);
+      scrollTo(0, from + dist * ease(u));
+      if (u < 1) return requestAnimationFrame(step);
+      document.documentElement.style.scrollBehavior = '';
+      // a trackpad keeps sending its flick for a moment after: let that die away before the wheel is yours again
+      setTimeout(() => { busy = false; last = new Map(glides.map((g) => [g, progress(g)])); }, 450);
+    };
+    requestAnimationFrame(step);
+  };
+
+  let last = new Map(glides.map((g) => [g, progress(g)]));
+  addEventListener('scroll', () => {
+    if (busy) return;
+    glides.forEach((g) => {
+      const before = last.get(g), p = progress(g);
+      last.set(g, p);
+      if (off() || !live(g)) return;
+      if (before < .02 && p >= .02 && p < 1) play(g, top(g) + run(g) + 2);   // going down: on to the next scene
+      else if (before > .98 && p <= .98 && p > 0) play(g, top(g) - 2);       // going up: back to the one before
+    });
+  }, { passive: true });
+  addEventListener('resize', () => { last = new Map(glides.map((g) => [g, progress(g)])); });
+})();
