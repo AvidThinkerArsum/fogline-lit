@@ -146,7 +146,7 @@
     arc(moon, ((t - 18 + 24) % 24) / 12);
   };
 
-  let step = -1, hoursShown = -1, litCount = 0, pulled = false;
+  let step = -1, hoursShown = -1, litCount = 0, pulled = false, lastPart = -1;
   const flags = { open: false, sent: false, back: false, opened: false, shown: false };
   const flag = (name, on, onForward) => {
     if (flags[name] === on) return;
