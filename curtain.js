@@ -102,6 +102,11 @@
       : !flags.back ? 'Out of the door and onto our bench. Nothing for you to do for 72 hours.'
       : 'Your new first screen. Look at it as long as you like. Love it, and we build the rest. If not, you owe nothing.', 910, 480);
   });
+  hit('Lamp', [850, 0, 200, 150]).addEventListener('click', (e) => {
+    const off = section.classList.toggle('lamp-off');
+    sound.play('clunk', { x: e.clientX, gain: .6 });
+    note(off ? 'Lamp off. The stage still has its lanterns.' : 'Lamp on.', 950, 120, 2200);
+  });
   hit('The lanterns', [700, 736, 420, 150]).addEventListener('click', (e) => {
     sound.play('chime', { x: e.clientX, gain: .35 });
     note('The lanterns are our clock: one lights for every fourteen-odd hours we work. All five lit, and your first screen is ready.', 910, 790);
