@@ -1586,7 +1586,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .curtain-founding .mono { display: inline-block; margin-left: .3rem; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cedar-soft); }
 
 /* the velvet: two drapes cut from the picture. Closed, they breathe a little; pulled, they gather to the sides */
-.drape { top: 24.6%; height: 43.8%; overflow: hidden; z-index: 2; transition: transform 1.3s cubic-bezier(.6, 0, .2, 1), filter 1.3s; }
+/* --part (0 closed → 1 gathered at the sides) follows the scroll through the first step, so you watch them part */
+.drape { top: 24.6%; height: 43.8%; overflow: hidden; z-index: 2; transform: scaleX(calc(1 - .88 * var(--part, 0))); filter: brightness(calc(1 - .2 * var(--part, 0)));
+  transition: transform .45s cubic-bezier(.3, 0, .2, 1), filter .45s; }
+.curtain-scene.pulled .drape { transition-duration: 2.6s; } /* pulled by the tassel: they draw apart slowly on their own */
 .drape img { filter: saturate(.82) hue-rotate(-10deg) brightness(.94); position: absolute; top: calc(-252 / 448 * 100%); height: calc(1024 / 448 * 100%); width: auto; max-width: none; }
 .drape-l { left: 45.57%; width: 13.71%; transform-origin: 0 50%; }
 .drape-l img { left: calc(-700 / 210.5 * 100%); }
