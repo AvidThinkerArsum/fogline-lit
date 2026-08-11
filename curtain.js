@@ -25,6 +25,7 @@
   const IW = 1536, IH = 1024;
   const pct = (x, y, w, h) => `left:${x / IW * 100}%;top:${y / IH * 100}%;width:${w / IW * 100}%;height:${h / IH * 100}%`;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (u) => u * u * (3 - 2 * u);
   const still = () => document.documentElement.classList.contains('film-still');
   const narrow = () => innerWidth <= 760 || innerWidth / innerHeight < 1.2;
 
