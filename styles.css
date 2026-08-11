@@ -1612,6 +1612,11 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .cur-lamp { left: 47.6%; top: -3%; width: 29%; height: 34%; pointer-events: none; mix-blend-mode: screen; z-index: 3;
   background: radial-gradient(closest-side, rgba(255, 214, 150, .42), rgba(255, 180, 90, .14) 55%, transparent); animation: cur-lamp 6s ease-in-out infinite; }
 @keyframes cur-lamp { 50% { opacity: .72; transform: scale(.97); } }
+/* the lamp over the theatre switches off: the room goes dark, the stage's own lanterns and the Keeper's light stay */
+.cur-dim { inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(60% 70% at 60% 62%, rgba(4, 3, 2, .38), rgba(4, 3, 2, .66)); }
+.curtain-scene.lamp-off .cur-dim { opacity: 1; }
+.curtain-scene.lamp-off .cur-lamp { opacity: 0; animation: none; transition: opacity .3s; }
 .cur-owl-light { left: 77.08%; top: 67.58%; width: 10.42%; height: 15.63%; pointer-events: none; mix-blend-mode: screen; z-index: 3; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 214, 140, .6), rgba(255, 170, 70, .2) 50%, transparent); animation: owl-flicker 2.3s steps(1, end) infinite; }
 @keyframes owl-flicker { 0% { opacity: .9; } 18% { opacity: .7; } 31% { opacity: 1; } 47% { opacity: .78; } 63% { opacity: .95; } 80% { opacity: .82; } }
