@@ -254,7 +254,7 @@
     if (p > 0 && p < .5 && inside(exit)) hold('out', 0); else letGo('out');
   });
   addEventListener('scroll', () => {
-    if (holder === 'in' && entry && !inside(entry)) letGo('in');
+    if (holder === 'in' && entry && !inside(entry)) { letGo('in'); cut(false); }
     if (holder === 'out' && exit && !inside(exit)) letGo('out');
   }, { passive: true });
 
