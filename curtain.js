@@ -163,7 +163,11 @@
         if (i === n - 1) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
     }
-    if (n >= 1) pulled = false;
+    // the drapes part with the scroll, from the first moment you scroll here until step 1 is under way
+    const byScroll = smooth(clamp((p - .015) / .13)), part = pulled || still() ? 1 : byScroll;
+    if (Math.abs(part - lastPart) > .002) { lastPart = part; section.style.setProperty('--part', part.toFixed(3)); section.classList.toggle('parting', part > .002); }
+    section.classList.toggle('pulled', pulled);
+    if (byScroll >= .999) pulled = false; // the scroll has caught up with the tassel
     flag('open', n >= 1 || pulled, () => { sound.play('whoosh', { gain: .7 }); sound.play('creak', { delay: .15, gain: .4 }); });
     flag('sent', p >= SENT, () => { sound.play('pop', { gain: .8 }); sound.play('whoosh', { delay: .35, gain: .5 }); });
     flag('back', p >= H1, () => sound.play('whoosh', { gain: .55 }));
