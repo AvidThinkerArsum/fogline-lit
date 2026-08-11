@@ -1303,9 +1303,9 @@ html[data-motion="off"] .card::after { display: none; }
 .pvelvet { inset: 0; overflow: visible; --hem: 1.5rem;
   /* the shadow only falls past its leading (right) edge: above or below it would show as a dark line on the stage while it waits */
   box-shadow: 1.2rem 0 2.6rem rgba(0, 0, 0, .5); clip-path: inset(0 -6rem 0 0); background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .02' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.45 .24'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 300px calc(100% - var(--hem) - 2.8%) repeat-x,
-  radial-gradient(130% 95% at 50% 58%, rgba(255, 140, 120, .08), rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .45)) 0 0 / 100% calc(100% - var(--hem) - 2.8%) no-repeat,
-  linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, .35)) 0 0 / 100% calc(100% - var(--hem) - 2.8%) no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .02' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.45 .24'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 300px calc(100% - var(--hem)) repeat-x,
+  radial-gradient(130% 95% at 50% 58%, rgba(255, 140, 120, .08), rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .3)) 0 0 / 100% calc(100% - var(--hem)) no-repeat,
+  linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, .14)) 0 0 / 100% calc(100% - var(--hem)) no-repeat,
   url(art/velvet.svg) 0 0 / 100% calc(100% - var(--hem)) no-repeat,
   linear-gradient(#6e1520, #3e0910) #4e0c14; /* solid cloth under the hem, so nothing shows between the folds */ }
 /* the pelmet: deep swags, the cloth draped in curved folds, a gold braid along each edge */
