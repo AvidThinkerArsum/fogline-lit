@@ -68,6 +68,8 @@ The moving tools are cut along outlines kept in `bench.js` (`TOOL`), in the same
 ## Scene 6 · The stage
 
 - **Tassel**: 1128, 262, 80 × 380
+- **Lamp**: 850, 0, 200 × 150
+- **Left post** (the edge the drawing slides behind): x 645
 - **The envelope**: 770, 330, 280 × 300
 - **The lanterns**: 700, 736, 420 × 150 (one note for all five; they light themselves)
 - **The Keeper**: 1205, 495, 245 × 420
