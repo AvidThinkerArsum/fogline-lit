@@ -35,8 +35,10 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 ## Scene 6 · The stage
 - [ ] Leaving the bench, the finished drawing (in the chosen colours, with the name on the sign) lifts off the easel and a blank sheet stays.
 - [ ] The bench and the stage slide as one strip, with no gap and no still picture.
-- [ ] The drawing lands on the stage and the velvet parts a little to let it in.
-- [ ] Scrolling opens the curtain; so does pulling or tapping the tassel.
+- [ ] The drawing slides in behind the theatre's left post and disappears; the velvet doesn't move.
+- [ ] Scrolling into step 1 parts the velvet gradually; the tassel opens it slowly on its own.
+- [ ] The lamp switches off and on.
+- [ ] One scroll past the end of the show glides by itself to the box office, headline in place; one scroll up from the box office glides back. The wheel does nothing while it plays.
 - [ ] Typing an address writes it on the envelope (without https:// or www.) and fills the form's website field.
 - [ ] Enter in the address field moves the show on to the envelope going out.
 - [ ] Step 2: the envelope is stamped SENT and leaves stage left; the hours count to 72; the sky turns; the lanterns light one by one.
