@@ -123,3 +123,6 @@ The box office now prints both tickets in full, so the pricing cards right after
 
 ## The box office is a scene you scroll, not a panel you click
 Every other scene runs on scroll; the box office was the one place you had to find the crank. Now scrolling picks the plan, prints, adds Care and stamps, and the crank turns with it. You can still click and drag everything.
+
+## Glides: a passage that plays itself (trying it on one)
+Pausing halfway through a passage left the visitor between two scenes, with the next headline not yet in. A passage marked `data-glide` now plays itself once you scroll into it: down to where the next scene has landed, or back up to the end of the one before, holding the wheel while it runs (glide.js). It's on stage → box office only, to see how it feels; if it works, the other passages get it too, each with its own length. Remove the attribute to undo.
