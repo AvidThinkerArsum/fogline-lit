@@ -68,7 +68,11 @@ Scrolling runs the five steps (the panel shows which, and a tally keeps your tim
 ## Scene 6 · The stage
 
 The scroll runs the show, in three steps; the numbered steps on the left jump to each.
-- **Tassel**: drag it down, or tap it, and the velvet parts: step 1. The two drapes are cut from the same picture and gather to the sides. Closed, they breathe a little.
+- **Arriving**: the drawing from the workbench slides in behind the theatre, behind its left post, and is gone; the velvet stays shut.
+- **The velvet**: parts with the scroll through step 1, so you watch it draw apart. The two drapes are cut from the same picture and gather to the sides. Closed, they breathe a little.
+- **Tassel**: drag it down, or tap it, and the velvet draws apart slowly on its own.
+- **Lamp**: switches the lamp over the theatre off and on. Off, the room goes dark; the stage's lanterns and the Keeper's light stay.
+- **Leaving**: the passage to the box office plays itself (see "Glides" in docs/DECISIONS.md).
 - **The envelope**: step 1, your web address is written on it as you type it in the field on the left. Step 2, it's stamped SENT and goes out stage left. Step 3, it comes back from the right stamped FREE, opens, and your new first screen comes out with your address in its bar.
 - **The painted sky**: while the 72 hours run, it turns from dusk to night to day three times, with the moon and the sun crossing it.
 - **The lanterns**: the clock. One lights for every 14 hours or so; all five lit, and it's ready.
