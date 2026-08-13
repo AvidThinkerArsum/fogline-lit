@@ -8,6 +8,13 @@
   const nav = document.getElementById('nav');
   const onNav = () => nav.classList.toggle('scrolled', scrollY > 40);
   addEventListener('scroll', onNav, { passive: true }); onNav();
+  // on phones some scenes scroll like an ordinary page: there, the bar gets a backing so words don't run through its buttons (styles.css)
+  const WORDY = '.hero-inner, .hero-foot, .cur-after, .tm, .logbook, .opening, .goodnight, .footer';
+  const backing = () => {
+    if (innerWidth > 760 && innerWidth / innerHeight >= 1.2) return;
+    nav.classList.toggle('over-words', [...document.querySelectorAll(WORDY)].some((el) => { const r = el.getBoundingClientRect(); return r.top < 56 && r.bottom > 20; }));
+  };
+  addEventListener('scroll', backing, { passive: true }); addEventListener('resize', backing); backing();
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {
