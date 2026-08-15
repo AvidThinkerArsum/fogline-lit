@@ -25,3 +25,4 @@ What has to be true before Fogline Lit replaces the current site.
 ## Switching over
 
 - [ ] The old site kept at its own address.
+- [ ] The domain pointed at the new site.
