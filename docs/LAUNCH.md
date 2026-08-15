@@ -26,3 +26,4 @@ What has to be true before Fogline Lit replaces the current site.
 
 - [ ] The old site kept at its own address.
 - [ ] The domain pointed at the new site.
+- [ ] One last full walk through the page, sound on.
