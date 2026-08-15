@@ -21,3 +21,7 @@ What has to be true before Fogline Lit replaces the current site.
 - [ ] The demo pages in the cabinet are all live.
 - [ ] Loads in under three seconds on a phone on 4G.
 - [ ] No console errors on any scene.
+
+## Switching over
+
+- [ ] The old site kept at its own address.
