@@ -5,3 +5,4 @@ Things that may come later. None of these are promised.
 - Moving parts cut from the pictures: the lighthouse beam, the shutter, the drapes.
 - Short looping videos for a few scenes.
 - The hero fog moved onto `fog.js`, like the other scenes.
+- A receipt you can download from the ticket machine.
