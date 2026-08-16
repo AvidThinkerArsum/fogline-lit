@@ -6,3 +6,4 @@ Things that may come later. None of these are promised.
 - Short looping videos for a few scenes.
 - The hero fog moved onto `fog.js`, like the other scenes.
 - A receipt you can download from the ticket machine.
+- Photoreal versions of the shop cards.
