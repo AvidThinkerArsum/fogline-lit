@@ -1899,3 +1899,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .footer-cols a { white-space: nowrap; padding: .2rem 0; }
   .footer .motion-toggle { justify-self: start; text-align: left; white-space: nowrap; }
 }
+/* short phones: the picture matters more than the second sentence */
+@media (max-width: 760px) and (max-height: 620px) {
+  .bench-how, .curtain-how { display: none; }
+  .bench-panel { padding: .65rem .9rem .7rem; margin-block: .5rem .6rem; }
+  .cabinet-copy .cabinet-how:not(.mono) { display: none; }
+}
+
