@@ -1894,4 +1894,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
     background: linear-gradient(180deg, rgba(10, 14, 13, .94) 55%, rgba(10, 14, 13, 0)); }
   .nav.over-words::before { opacity: 1; }
   .cabinet-copy #cabNow a { white-space: nowrap; }
+
+  .footer-cols { display: grid; grid-template-columns: auto auto; gap: 2rem 3.5rem; }
+  .footer-cols a { white-space: nowrap; padding: .2rem 0; }
+  .footer .motion-toggle { justify-self: start; text-align: left; white-space: nowrap; }
 }
