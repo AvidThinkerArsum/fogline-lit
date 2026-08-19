@@ -13,3 +13,4 @@ Things that may come later. None of these are promised.
 - A small map of all nine scenes in the footer.
 - More questions in the logbook, picked from real enquiries.
 - The opening night counter remembers visitors between visits.
+- A morning version of the goodnight scene for early visitors.
