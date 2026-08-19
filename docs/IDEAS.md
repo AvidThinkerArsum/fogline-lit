@@ -9,3 +9,4 @@ Things that may come later. None of these are promised.
 - Photoreal versions of the shop cards.
 - Rain on Main Street on some visits.
 - The Keeper says the visitor's name once, quietly, if sound is on.
+- Seasonal pictures: snow in December.
