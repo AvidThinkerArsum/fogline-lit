@@ -8,3 +8,4 @@ Things that may come later. None of these are promised.
 - A receipt you can download from the ticket machine.
 - Photoreal versions of the shop cards.
 - Rain on Main Street on some visits.
+- The Keeper says the visitor's name once, quietly, if sound is on.
