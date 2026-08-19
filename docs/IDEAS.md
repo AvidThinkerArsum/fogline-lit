@@ -11,3 +11,4 @@ Things that may come later. None of these are promised.
 - The Keeper says the visitor's name once, quietly, if sound is on.
 - Seasonal pictures: snow in December.
 - A small map of all nine scenes in the footer.
+- More questions in the logbook, picked from real enquiries.
