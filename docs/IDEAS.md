@@ -14,3 +14,4 @@ Things that may come later. None of these are promised.
 - More questions in the logbook, picked from real enquiries.
 - The opening night counter remembers visitors between visits.
 - A morning version of the goodnight scene for early visitors.
+- Case studies told as scenes, one picture each.
