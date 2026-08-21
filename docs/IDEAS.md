@@ -15,3 +15,4 @@ Things that may come later. None of these are promised.
 - The opening night counter remembers visitors between visits.
 - A morning version of the goodnight scene for early visitors.
 - Case studies told as scenes, one picture each.
+- A version of the street for each town we work in.
