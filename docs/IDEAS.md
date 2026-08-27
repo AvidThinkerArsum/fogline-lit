@@ -18,3 +18,4 @@ Things that may come later. None of these are promised.
 - A version of the street for each town we work in.
 - A print-friendly price sheet.
 - The cabinet's domes showing live screenshots.
+- Hover sounds for the parts, very quiet.
