@@ -53,9 +53,14 @@
 
   /* ---------- the line: each figure cut out of the picture ---------- */
   // where each one stands (its feet), back of the line first; the door is where they go in
-  const FEET = [[411, 884], [476, 885], [545, 875], [595, 870], [650, 863], [704, 860], [755, 857], [806, 852]];
+  const OWN = [[411, 884], [476, 885], [545, 875], [595, 870], [650, 863], [704, 860], [755, 857], [806, 852]];
   const SPLIT = [362, 447, 515, 570, 621, 678, 730, 780, 842];
-  const DOOR = [866, 806];
+  // the line goes on to the left edge of the street, and newcomers walk in from off it
+  const EXTRA = 7;
+  const FEET = [...Array.from({ length: EXTRA }, (_, i) => [-40 + i * 57, 893 - i * 1.2]), ...OWN];
+  const DOOR = [864, 808];                    // the threshold
+  const INSIDE = [[868, 799], [812, 799]];    // a step in, then left, out of sight behind the door's left side
+  const OPENING = { x: 833, y: 630, w: 61, h: 179 };
   const Q = { x: 360, y: 712, w: 485, h: 196 };          // the part of the picture the line stands in
   const DOORBOX = { x: 800, y: 600, w: 140, h: 222 };    // the door and its ribbon
   const pic = new Image(), plate = new Image();
@@ -91,9 +96,19 @@
       g.putImageData(img, 0, 0); return c;
     };
     under = make((i) => (wide[i] > .02 ? { from: B, a: Math.min(1, wide[i] * 3) } : null));
-    figs = FEET.map((f, j) => {
+    const own = OWN.map((f, j) => {
       const x0 = SPLIT[j] - Q.x, x1 = SPLIT[j + 1] - Q.x;
-      return { home: j, slot: j, from: j, t0: 0, a: 1, c: make((i) => { const x = i % Q.w; return x >= x0 && x < x1 && alpha[i] > .02 ? { from: A, a: alpha[i] } : null; }) };
+      return make((i) => { const x = i % Q.w; return x >= x0 && x < x1 && alpha[i] > .02 ? { from: A, a: alpha[i] } : null; });
+    });
+    // the extra people further down the line are the same figurines in other coats: a copy with its colours turned
+    const recolour = (c, k) => {
+      const out = document.createElement('canvas'); out.width = c.width; out.height = c.height;
+      const g = out.getContext('2d'); g.filter = `hue-rotate(${[16, -14, 24, -20, 10, -26, 18][k % 7]}deg) saturate(${[.95, .85, 1, .9, .8, .95, .9][k % 7]}) brightness(${[1.03, .96, 1, .94, 1.05, .98, 1][k % 7]})`; g.drawImage(c, 0, 0);
+      return out;
+    };
+    figs = FEET.map((f, j) => {
+      const o = j < EXTRA ? (j * 3 + 1) % OWN.length : j - EXTRA;
+      return { home: o, slot: j, from: j, a: 1, c: j < EXTRA ? recolour(own[o], j) : own[o] };
     });
     // the open door, feathered at its edges so it melts into the picture around it
     const Dp = pixels(plate, DOORBOX), c = document.createElement('canvas'); c.width = DOORBOX.w; c.height = DOORBOX.h;
@@ -102,12 +117,24 @@
       Dp.data[(y * DOORBOX.w + x) * 4 + 3] = 255 * Math.min(1, e / 12);
     }
     c.getContext('2d').putImageData(Dp, 0, 0); doorOpen = c;
+    // the blossom on each tree, cut out by its colour (pink: red well above green, blue not far below it), so it can sway
+    TREES.forEach((tr) => {
+      const b = { x: tr.x, y: 0, w: tr.w, h: tr.y + tr.h + 40 }, P = pixels(pic, b), m = P.data;
+      for (let i = 0; i < m.length; i += 4) {
+        const r = m[i], g = m[i + 1], bl = m[i + 2];
+        const pink = Math.min(1, Math.max(0, (r - g - 14) / 22)) * Math.min(1, Math.max(0, (r - 150) / 40)) * (bl > g - 8 ? 1 : 0);
+        m[i + 3] = 255 * pink;
+      }
+      const cv = document.createElement('canvas'); cv.width = b.w; cv.height = b.h; cv.getContext('2d').putImageData(P, 0, 0);
+      tr.sprite = cv; tr.box = b;
+    });
     if (cutAt && still()) draw(performance.now());
   };
   Promise.all([pic.decode(), plate.decode()]).then(prep, () => {});
 
   /* ---------- petals: always a few falling; a click on a tree shakes loose a flurry ---------- */
-  const TREES = [{ x: 0, y: 30, w: 390, h: 360 }, { x: 1220, y: 30, w: 316, h: 380 }];
+  // each tree sways about the foot of its trunk; shake is when it was last clicked
+  const TREES = [{ x: 0, y: 30, w: 400, h: 380, pivot: [40, 830], shake: -9 }, { x: 1205, y: 20, w: 331, h: 400, pivot: [1500, 830], shake: -9 }];
   const petals = [];
   const PINK = ['#f7c6d4', '#f2a9bf', '#fbd9e3', '#ee9db5', '#f9cfdc'];
   const drop = (t, x, y, burst) => {
@@ -132,14 +159,23 @@
     section.classList.add('open');
     if (loud) { sound.play('tear', { gain: .4 }); sound.play('bell', { delay: .35, gain: .45 }); sound.play('chime', { delay: .7, gain: .3 }); }
     for (let i = 0; i < 34; i++) drop(TREES[i % 2], DOOR[0] + (Math.random() - .5) * 160, 640 + Math.random() * 60, true);
-    nextStep = cutAt + 1400;
+    nextStep = cutAt + 2400;
     setCount();
     if (still()) draw(performance.now());
   };
+  const N = FEET.length;
+  // where someone stands at a place in the line (N - 1 is the front, N the threshold, N + 1 gone in), and how big they look
   const slotPos = (s) => {
-    if (s >= FEET.length) { const u = Math.min(1, s - (FEET.length - 1)); const [ax, ay] = FEET[FEET.length - 1]; return [ax + (DOOR[0] - ax) * u, ay + (DOOR[1] - ay) * u]; }
+    if (s > N - 1) {
+      const u = Math.min(1, s - (N - 1)), v = Math.max(0, Math.min(1, s - N));
+      const [ax, ay] = FEET[N - 1];
+      if (s <= N) return [ax + (DOOR[0] - ax) * u, ay + (DOOR[1] - ay) * u, 1 - .08 * u];
+      // through the door: a step in, then a turn to the left, behind the door's edge
+      const a = Math.min(1, v * 2.4), b = Math.max(0, (v - .35) / .65);
+      return [DOOR[0] + (INSIDE[0][0] - DOOR[0]) * a + (INSIDE[1][0] - INSIDE[0][0]) * ease(b), DOOR[1] + (INSIDE[0][1] - DOOR[1]) * a, .92 - .1 * a];
+    }
     const i = Math.max(0, Math.min(FEET.length - 1, Math.floor(s))), f = s - i, j = Math.min(FEET.length - 1, i + 1);
-    return [FEET[i][0] + (FEET[j][0] - FEET[i][0]) * f, FEET[i][1] + (FEET[j][1] - FEET[i][1]) * f];
+    return [FEET[i][0] + (FEET[j][0] - FEET[i][0]) * f, FEET[i][1] + (FEET[j][1] - FEET[i][1]) * f, 1];
   };
   // one step of the line: the one at the front goes in, everyone moves up one, and someone new joins at the back
   const step = (now) => {
@@ -148,15 +184,25 @@
   };
 
   /* ---------- drawing ---------- */
-  let last = performance.now(), visible = false, seenFor = 0;
+  let last = performance.now(), visible = false, seenFor = 0, landed = false;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .35 }).observe(stage);
+  // the ribbon waits for you: its clock only starts once you've arrived (the passage has finished, or the street fills the screen)
+  document.addEventListener('glided', (e) => { if (e.detail.el.id === 'logExit') landed = e.detail.down; });
+  new IntersectionObserver(([e]) => { if (e.intersectionRatio > .85) landed = true; else if (e.intersectionRatio < .3) { landed = false; seenFor = 0; } }, { threshold: [0, .3, .85] }).observe(stage);
   function draw(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (!W) return;
     ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, canvas.height / D);
     ctx.setTransform(D * S, 0, 0, D * S, 0, 0);
     const t = now / 1000;
-    const open = cutAt ? (still() ? 1 : ease(Math.min(1, (now - cutAt) / 700))) : 0;
+    const open = cutAt ? (still() ? 1 : ease(Math.min(1, Math.max(0, now - cutAt - 350) / 1200))) : 0;
+    // the trees: a breath of breeze, and a good shake when clicked
+    if (!still()) TREES.forEach((tr, i) => {
+      if (!tr.sprite) return;
+      const e = t - tr.shake, ang = .0022 * Math.sin(t * .9 + i * 2) + (e < 3 ? .021 * Math.exp(-e * 2.3) * Math.sin(e * 13) : 0);
+      ctx.save(); ctx.translate(tr.pivot[0], tr.pivot[1]); ctx.rotate(ang); ctx.translate(-tr.pivot[0], -tr.pivot[1]);
+      ctx.drawImage(tr.sprite, tr.box.x, tr.box.y); ctx.restore();
+    });
     if (figs) {
       ctx.drawImage(under, Q.x, Q.y);
       if (open) { ctx.globalAlpha = open; ctx.drawImage(doorOpen, DOORBOX.x, DOORBOX.y); ctx.globalAlpha = 1; }
@@ -165,27 +211,28 @@
       if (cutAt && !still()) {
         if (!stepping && now >= nextStep) step(now);
         if (stepping) {
-          u = Math.min(1, (now - stepping) / 1300);
-          figs.forEach((f) => { f.slot = f.from + ease(u); });
+          u = Math.min(1, (now - stepping) / 2000);
+          // everyone moves up a place; the one at the front crosses the threshold and goes in, in the same time
+          figs.forEach((f) => { f.slot = f.from + (f.from === N - 1 ? 2 * u : ease(u)); });
           if (u >= 1) {
-            stepping = null; nextStep = now + 900;
+            stepping = null; nextStep = now + 1300;
             figs.forEach((f) => {
-              if (f.slot >= FEET.length - .001) { f.slot = 0; f.from = 0; f.a = 0; visitors++; setCount(); sound.play('bell', { gain: .12 }); }
-              else f.slot = Math.round(f.slot);
+              f.slot = Math.round(f.slot);
+              if (f.slot >= N + 1) { f.slot = 0; f.from = 0; f.a = 1; visitors++; setCount(); sound.play('bell', { gain: .12 }); }
             });
           }
         }
       }
-      figs.slice().sort((a, b) => slotPos(a.slot)[1] - slotPos(b.slot)[1]).forEach((f, k) => {
-        const [hx, hy] = FEET[f.home], [px, py] = slotPos(f.slot);
-        const going = Math.max(0, f.slot - (FEET.length - 1));          // 0..1 on the way through the door
-        if (f.slot < .999 && f.a < 1) f.a = Math.min(1, f.a + dt * 1.6); // a newcomer fades in at the back
+      figs.slice().sort((a, b) => (b.slot > N) - (a.slot > N) || slotPos(a.slot)[1] - slotPos(b.slot)[1]).forEach((f) => {
+        if (f.slot >= N + 1) return;
+        const [hx, hy] = OWN[f.home], [px, py, sc] = slotPos(f.slot);
         const moving = stepping && !still() && f.slot !== f.from;
         const bob = moving ? -Math.abs(Math.sin(t * 9 + f.home)) * 2.2 : 0;
-        const sway = still() ? 0 : Math.sin(t * 1.3 + f.home * 1.7) * .012;
-        const sc = 1 - going * .22;
+        const sway = still() || moving ? 0 : Math.sin(t * 1.3 + f.home * 1.7 + f.slot) * .012;
         ctx.save();
-        ctx.globalAlpha = f.a * (1 - ease(going));
+        // inside, they can only be seen through the doorway: walking left takes them behind its edge
+        if (f.slot > N) { ctx.beginPath(); ctx.rect(OPENING.x, OPENING.y, OPENING.w, OPENING.h); ctx.clip(); }
+        ctx.globalAlpha = f.a;
         ctx.translate(px, py + bob); ctx.rotate(sway); ctx.scale(sc, sc); ctx.translate(-hx, -hy);
         ctx.drawImage(f.c, Q.x, Q.y);
         ctx.restore();
@@ -193,7 +240,7 @@
     }
     // the ribbon's two ends fall away from the knot
     if (cutAt && !still()) {
-      const k = Math.min(1, (now - cutAt) / 1100);
+      const k = Math.min(1, (now - cutAt) / 1600);
       if (k < 1) {
         ctx.globalAlpha = 1 - k;
         [[ribbon.l, 1], [ribbon.r, -1]].forEach(([ax, side]) => {
@@ -227,7 +274,7 @@
     requestAnimationFrame(loop);
     if (!visible) { last = now; return; }
     // nobody cut it? after a moment on screen, the Keeper does
-    if (!cutAt) { seenFor += Math.min(.05, (now - last) / 1000); if (seenFor > 4.5) { cut(true); note('The Keeper couldn’t wait. You’re open.', 940, 700, 2600); } }
+    if (!cutAt && landed) { seenFor += Math.min(.05, (now - last) / 1000); if (seenFor > 6) { cut(true); note('The Keeper couldn’t wait. You’re open.', 940, 700, 2600); } }
     draw(now);
   };
   if (!still()) requestAnimationFrame(loop);
@@ -244,6 +291,7 @@
   };
   TREES.forEach((tr, i) => add('Cherry tree · shake it', [tr.x, tr.y, tr.w, tr.h - 20], (e) => {
     const r = boxEl.getBoundingClientRect(), ix = (e.clientX - r.left) / S, iy = (e.clientY - r.top) / S;
+    tr.shake = performance.now() / 1000;
     for (let k = 0; k < 40; k++) drop(tr, ix + (Math.random() - .5) * 120, iy + (Math.random() - .5) * 90, true);
     sound.play('whoosh', { x: e.clientX, gain: .18 });
     if (still()) note('Petals everywhere.', ix, iy, 1600);
