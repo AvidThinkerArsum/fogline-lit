@@ -16,7 +16,7 @@
   // the writing lies on the pages as the camera sees them: each page is mapped onto its four corners in the picture
   // (top-left, top-right, bottom-right, bottom-left), so its lines run with the paper at the top of the page and at the foot
   const CORNERS = {
-    'log-left': [[165, 382], [548, 378], [652, 832], [248, 855]],
+    'log-left': [[176, 386], [552, 360], [650, 820], [250, 856]],
     'log-right': [[556, 382], [921, 318], [988, 766], [662, 834]],
   };
   const quad = (el, q, s) => {
