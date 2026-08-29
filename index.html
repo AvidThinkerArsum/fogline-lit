@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261231f">
+<link rel="stylesheet" href="styles.css?v=20261231h">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -532,7 +532,7 @@
     <div class="pl" data-img="art/logbook.webp" data-small="art/logbook-1024.webp" data-ay=".6" data-fx="1420" data-fy="90"
          data-k="0 1 0 0, .05 1 0 1, .5 3.4 1 1, .6 4.4 1 0"></div>
     <div class="pf pf-spring" data-k=".42 .9 0, .56 1 1, .7 1.1 0"></div>
-    <div class="pl" data-img="art/opening-night.webp" data-small="art/opening-night-1024.webp" data-ay=".35"
+    <div class="pl" data-img="art/opening-day.webp" data-small="art/opening-day-1024.webp" data-ay=".35"
          data-k=".55 1 0 0, .66 1 0 1, .97 1 0 1, 1 1 0 0"></div>
   </div>
 </section>
@@ -541,91 +541,28 @@
 <!-- SCENE 9: opening night. The street at night; everyone walks into yours. -->
 <section class="opening film-next" id="opening" aria-labelledby="on-title">
   <div class="on-head arrive">
-    <p class="eyebrow">Opening night</p>
+    <p class="eyebrow">Opening day</p>
     <h2 class="display" id="on-title">Seven shops on the street. <em>Everyone walks into yours.</em></h2>
-    <p class="on-how">This is what a page people remember looks like from the street. Sign the guestbook when you're ready.</p>
+    <p class="on-how">Your page goes live. Cut the ribbon.</p>
   </div>
   <div class="stage on-stage" id="onStage">
     <div class="stage-box" id="onBox">
-      <img class="stage-img" src="art/opening-night.webp" srcset="art/opening-night-1024.webp 1024w, art/opening-night.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="The same miniature street on a spring evening under cherry blossoms. Townspeople walk past the six plain shops toward one warm, ivy-covered shop with a lit window, where the owl waits at the door. The lighthouse glows on the hill behind.">
+      <img class="stage-img" src="art/opening-day.webp" srcset="art/opening-day-1024.webp 1024w, art/opening-day.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="The same miniature street on a bright spring morning, cherry trees in blossom at both ends. Six plain grey shops stand empty; in the middle, a warm ivy-covered shop has a red ribbon across its door, a line of townspeople waiting outside, and the owl beside it with its lantern. The lighthouse stands on the green hill behind.">
       <canvas class="on-walk" id="onWalk" aria-hidden="true"></canvas>
       <p class="on-sign" aria-hidden="true"><span id="onSign">Your shop</span></p>
       <div class="on-glow on-lamp" aria-hidden="true"></div>
       <div class="on-glow on-house" aria-hidden="true"></div>
       <div class="on-glow on-beam" aria-hidden="true"></div>
     </div>
-    <p class="on-count mono" id="onCount" aria-live="polite">0 visitors tonight</p>
+    <p class="on-count mono" id="onCount" aria-live="polite">Opening day · cut the ribbon</p>
     <div class="bubble" id="onBubble" role="status" aria-live="polite" hidden><p></p></div>
   </div>
-<section class="pricing" id="pricing" aria-label="What each plan includes">
-  <div class="wrap">
-    <p class="eyebrow">What each ticket includes</p>
-    <div class="plans">
-      <article class="plan reveal">
-        <header>
-          <h3>Landing</h3>
-          <p class="plan-for">One page that makes you the obvious choice.</p>
-          <p class="price"><span class="cur">$</span>3,370</p>
-          <p class="price-note mono">one-time · then Care at $54/mo</p>
-        </header>
-        <ul class="features">
-          <li>A single, long-form page with up to 7 sections</li>
-          <li>Conversion copy written for your customers, in your voice</li>
-          <li>Custom art direction — your own photos, made to shine, or imagery made for you</li>
-          <li>One signature motion moment</li>
-          <li>Built for phones first, fast everywhere</li>
-          <li>Contact form straight to your inbox and phone</li>
-          <li>Launch on your domain, search basics, analytics</li>
-          <li>Unlimited revisions before launch</li>
-          <li>Can be live within a day</li>
-        </ul>
-        <a class="btn btn-block" href="#start" data-preset="landing">Start with Landing</a>
-      </article>
-
-      <article class="plan plan-flag reveal">
-        <span class="plan-badge mono">The one in the demos</span>
-        <header>
-          <h3>Flagship</h3>
-          <p class="plan-for">A site people screenshot and send to friends.</p>
-          <p class="price"><span class="cur">$</span>8,140</p>
-          <p class="price-note mono">one-time · then Care at $54/mo</p>
-        </header>
-        <ul class="features">
-          <li><strong>Everything in Landing</strong>, plus:</li>
-          <li>Up to 5 pages — services, about, gallery, booking</li>
-          <li>A bespoke interactive centerpiece, like the work above</li>
-          <li>A mini identity: wordmark, palette and type system</li>
-          <li>Long-form copy with two headline versions to test</li>
-          <li>A full image set across every page — art-directed from your photos, or made for you</li>
-          <li>Hook-ups to your booking, payments or CRM</li>
-          <li>Priority line to the team, before and after launch</li>
-        </ul>
-        <a class="btn btn-block" href="#start" data-preset="flagship">Start with Flagship</a>
-      </article>
-    </div>
-
-    <div class="care reveal">
-      <div class="care-price">
-        <p class="eyebrow">After launch · Care</p>
-        <p class="price"><span class="cur">$</span>54<span class="per">/month</span></p>
-        <p class="mono price-note">cancel anytime · one plan · that's it</p>
-      </div>
-      <div class="care-body">
-        <h3>The launch price is the only big number. After that, it's this.</h3>
-        <p>Hosting, security and speed upkeep, plus any update you ask for — new prices, photos, hours, a seasonal offer, a fresh section. Text or email us; it's done, usually within a business day.</p>
-      </div>
-    </div>
-
-    <p class="budget reveal">Doesn't fit the budget? <a href="#start" data-preset="budget">Tell us your number.</a> We'd rather scope something smart together than lose a good business over a figure.</p>
-  </div>
-</section>
-
 </section>
 
 <!-- 9 → 10: night falls on the street; only your shop stays lit, and the camera drifts in at its window -->
 <section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
   <div class="pass-pin">
-    <div class="pl" data-img="art/opening-night.webp" data-small="art/opening-night-1024.webp" data-ay=".35" data-fx="760" data-fy="636"
+    <div class="pl" data-img="art/opening-day.webp" data-small="art/opening-day-1024.webp" data-ay=".35" data-fx="760" data-fy="636"
          data-k="0 1 0 0, .05 1 0 1, .72 3 1 1, .8 3.4 1 0"></div>
     <div class="pf pf-dusk" data-k=".08 1 0, .45 1 .9, .72 1 .9, .8 1 0"></div>
     <div class="pl" data-img="art/goodnight.webp" data-small="art/goodnight-1024.webp" data-ax=".62"
@@ -695,19 +632,19 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261231f"></script>
-<script src="main.js?v=20261231f"></script>
-<script src="scene.js?v=20261231f"></script>
-<script src="fog.js?v=20261231f"></script>
-<script src="street.js?v=20261231f"></script>
-<script src="cabinet.js?v=20261231f"></script>
-<script src="bench.js?v=20261231f"></script>
-<script src="curtain.js?v=20261231f"></script>
-<script src="ticket.js?v=20261231f"></script>
-<script src="logbook.js?v=20261231f"></script>
-<script src="opening.js?v=20261231f"></script>
-<script src="goodnight.js?v=20261231f"></script>
-<script src="pass.js?v=20261231f"></script>
-<script src="glide.js?v=20261231f"></script>
+<script src="sound.js?v=20261231h"></script>
+<script src="main.js?v=20261231h"></script>
+<script src="scene.js?v=20261231h"></script>
+<script src="fog.js?v=20261231h"></script>
+<script src="street.js?v=20261231h"></script>
+<script src="cabinet.js?v=20261231h"></script>
+<script src="bench.js?v=20261231h"></script>
+<script src="curtain.js?v=20261231h"></script>
+<script src="ticket.js?v=20261231h"></script>
+<script src="logbook.js?v=20261231h"></script>
+<script src="opening.js?v=20261231h"></script>
+<script src="goodnight.js?v=20261231h"></script>
+<script src="pass.js?v=20261231h"></script>
+<script src="glide.js?v=20261231h"></script>
 </body>
 </html>
