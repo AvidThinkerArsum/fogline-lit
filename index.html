@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261231h">
+<link rel="stylesheet" href="styles.css?v=20261231k">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -506,7 +506,7 @@
 
 <!-- FAQ -->
 <!-- SCENE 8: the logbook. Six tabs, six questions, written in by quill. -->
-<section class="logbook film-next" id="logbook" aria-labelledby="log-title">
+<section class="logbook film-next" id="logbook" data-arrive=".8" aria-labelledby="log-title">
  <div class="log-pin">
   <div class="log-head arrive">
     <p class="eyebrow">The logbook</p>
@@ -526,8 +526,8 @@
  </div>
 </section>
 
-<!-- 8 → 9: up through the logbook's window, out into a spring evening on Main Street (logbook.js holds the live logbook still while its picture fades in over it) -->
-<section class="pass pass-chain" id="logExit" style="--len:2.6" aria-hidden="true">
+<!-- 8 → 9: up through the logbook's window, out into opening day on Main Street; it plays itself (data-glide), after the logbook's words have faded (data-glide-wait) (logbook.js holds the live logbook still while its picture fades in over it) -->
+<section class="pass pass-chain" id="logExit" style="--len:2.6" data-glide="3.6" data-glide-wait="1.4" aria-hidden="true">
   <div class="pass-pin">
     <div class="pl" data-img="art/logbook.webp" data-small="art/logbook-1024.webp" data-ay=".6" data-fx="1420" data-fy="90"
          data-k="0 1 0 0, .05 1 0 1, .5 3.4 1 1, .6 4.4 1 0"></div>
@@ -538,7 +538,7 @@
 </section>
 
 <!-- CONTACT -->
-<!-- SCENE 9: opening night. The street at night; everyone walks into yours. -->
+<!-- SCENE 9: opening day. You cut the ribbon; everyone walks into yours. -->
 <section class="opening film-next" id="opening" aria-labelledby="on-title">
   <div class="on-head arrive">
     <p class="eyebrow">Opening day</p>
@@ -559,23 +559,14 @@
   </div>
 </section>
 
-<!-- 9 → 10: night falls on the street; only your shop stays lit, and the camera drifts in at its window -->
-<section class="pass pass-chain" style="--len:2.6" aria-hidden="true">
-  <div class="pass-pin">
-    <div class="pl" data-img="art/opening-day.webp" data-small="art/opening-day-1024.webp" data-ay=".35" data-fx="760" data-fy="636"
-         data-k="0 1 0 0, .05 1 0 1, .72 3 1 1, .8 3.4 1 0"></div>
-    <div class="pf pf-dusk" data-k=".08 1 0, .45 1 .9, .72 1 .9, .8 1 0"></div>
-    <div class="pl" data-img="art/goodnight.webp" data-small="art/goodnight-1024.webp" data-ax=".62"
-         data-k=".7 1 0 0, .8 1 0 1, .97 1 0 1, 1 1 0 0"></div>
-  </div>
-</section>
+
 
 
 
 </main>
 
 <!-- SCENE 10: goodnight. The Keeper asleep; the light stays on. -->
-<section class="goodnight film-next" id="goodnight" aria-labelledby="gn-title">
+<section class="goodnight" id="goodnight" aria-labelledby="gn-title">
   <div class="stage gn-stage" id="gnStage">
     <div class="stage-box" id="gnBox">
       <img class="stage-img" src="art/goodnight.webp" srcset="art/goodnight-1024.webp 1024w, art/goodnight.webp 1536w" sizes="(max-width: 760px) 150vw, 100vw" width="1536" height="1024" loading="lazy" alt="The owl asleep in a small green velvet armchair under a knitted blanket, a brass lantern glowing on the side table beside it.">
@@ -632,19 +623,19 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261231h"></script>
-<script src="main.js?v=20261231h"></script>
-<script src="scene.js?v=20261231h"></script>
-<script src="fog.js?v=20261231h"></script>
-<script src="street.js?v=20261231h"></script>
-<script src="cabinet.js?v=20261231h"></script>
-<script src="bench.js?v=20261231h"></script>
-<script src="curtain.js?v=20261231h"></script>
-<script src="ticket.js?v=20261231h"></script>
-<script src="logbook.js?v=20261231h"></script>
-<script src="opening.js?v=20261231h"></script>
-<script src="goodnight.js?v=20261231h"></script>
-<script src="pass.js?v=20261231h"></script>
-<script src="glide.js?v=20261231h"></script>
+<script src="sound.js?v=20261231k"></script>
+<script src="main.js?v=20261231k"></script>
+<script src="scene.js?v=20261231k"></script>
+<script src="fog.js?v=20261231k"></script>
+<script src="street.js?v=20261231k"></script>
+<script src="cabinet.js?v=20261231k"></script>
+<script src="bench.js?v=20261231k"></script>
+<script src="curtain.js?v=20261231k"></script>
+<script src="ticket.js?v=20261231k"></script>
+<script src="logbook.js?v=20261231k"></script>
+<script src="opening.js?v=20261231k"></script>
+<script src="goodnight.js?v=20261231k"></script>
+<script src="pass.js?v=20261231k"></script>
+<script src="glide.js?v=20261231k"></script>
 </body>
 </html>
