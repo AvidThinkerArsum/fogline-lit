@@ -118,9 +118,9 @@ Six paper tabs stick out of the right-hand page. Each is one question; clicking 
 ## Scene 8 · Opening day
 
 The street from scene 2 on a bright spring morning, cherry trees in blossom at both ends. The six grey shops stand empty; yours, in the middle, has a red ribbon across its door and a line of townspeople waiting.
-- **Ribbon**: click it to cut it (after a few seconds on screen, the Keeper cuts it anyway). The ribbon falls away, the door swings open, a puff of petals goes up, and the line starts filing in, one at a time, while newcomers join at the back. The counter keeps the tally.
+- **Ribbon**: click it to cut it (six seconds after you've arrived, the Keeper cuts it anyway). The ribbon falls away, the door swings open, a puff of petals goes up, and the line starts filing in: the one at the front steps into the doorway, turns left and is gone behind the door frame, and everyone shuffles up. The line runs off the left edge of the street, so newcomers walk in from there. The counter keeps the tally.
 - **The people and the door** are the picture's own. `opening-day-open.webp` is the same street with nobody waiting and the door open; comparing the two cuts each figure out of the picture so it can shuffle forward (opening.js).
-- **Cherry trees**: petals drift down all the time, land on the cobbles and fade. Click a tree for a flurry.
+- **Cherry trees**: petals drift down all the time, land on the cobbles and fade. Click a tree and it shakes, and lets go of a flurry.
 - **Grey shops**: each shows the line its website opens with. Nobody queues there.
 - **Sign**: carries the visitor's name in gold, or Your shop.
 - **Upstairs window**: a warmer glow, someone home.
@@ -129,7 +129,7 @@ The street from scene 2 on a bright spring morning, cherry trees in blossom at b
 - **Lighthouse**: flashes once, a callback to the first scene.
 - **Door, once open**: a creak and a bell, and a link to the box office form.
 
-No form here: signing up is at the box office.
+No form here: signing up is at the box office. Goodnight follows as a plain scroll, no passage.
 
 ## Scene 9 · Goodnight
 
