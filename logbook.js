@@ -13,7 +13,26 @@
   const sound = window.FogSound || { play() {} };
   const IW = 1536, IH = 1024;
   const pct = (x, y, w, h) => `left:${x / IW * 100}%;top:${y / IH * 100}%;width:${w / IW * 100}%;height:${h / IH * 100}%`;
-  new ResizeObserver(() => boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4))).observe(boxEl);
+  // the writing lies on the pages as the camera sees them: each page is mapped onto its four corners in the picture
+  // (top-left, top-right, bottom-right, bottom-left), so its lines run with the paper at the top of the page and at the foot
+  const CORNERS = {
+    'log-left': [[165, 382], [548, 378], [652, 832], [248, 855]],
+    'log-right': [[556, 382], [921, 318], [988, 766], [662, 834]],
+  };
+  const quad = (el, q, s) => {
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q.map(([x, y]) => [x * s, y * s]);
+    const w = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) * s, h = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]) * s;
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, k = (dx1 * dy3 - dx3 * dy1) / den;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
+    const m = [a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
+    el.style.cssText = `left:0;top:0;width:${w.toFixed(2)}px;height:${h.toFixed(2)}px;transform:matrix3d(${m.map((v) => +v.toFixed(6)).join(',')})`;
+  };
+  new ResizeObserver(() => {
+    const s = boxEl.clientWidth / IW;
+    boxEl.style.setProperty('--s', s.toFixed(4));
+    if (s) boxEl.querySelectorAll('.log-page').forEach((el) => { const c = Object.keys(CORNERS).find((k) => el.classList.contains(k)); if (c) quad(el, CORNERS[c], s); });
+  }).observe(boxEl);
 
   const Q = [
     { tab: 'AI?', q: '“Made with AI.” Won’t it look generic?', a: 'The opposite. Generic comes from templates. AI lets us draw, write and build custom things that used to cost too much to do by hand. People with taste make every decision; AI does the heavy lifting.' },
