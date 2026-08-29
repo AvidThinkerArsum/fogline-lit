@@ -793,14 +793,14 @@ a { color: inherit; }
 .sc-hit:hover::after, .sc-hit:focus-visible::after { opacity: 1; transform: translate(-50%, -4px); }
 
 /* Scene 8: opening night. Little lantern-carriers walk the street; most of them turn in at yours. */
-.opening { position: relative; background: #0b1124; padding-top: clamp(4rem, 9vw, 7rem); }
-.on-stage { width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 520px; --ax: .5; --ay: .35; background: #0b1124; }
+.opening { position: relative; background: #1d2a22; padding-top: clamp(4rem, 9vw, 7rem); }
+.on-stage { width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 520px; --ax: .5; --ay: .35; background: #1d2a22; }
 .on-stage .stage-box > * { position: absolute; }
 .on-walk { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .on-sign { margin: 0; left: 45.9%; top: 55.2%; width: 9.6%; height: 4.9%; display: grid; place-items: center; overflow: hidden; pointer-events: none; }
 .on-sign span { font: italic 400 calc(var(--s, 1) * 26px)/1 var(--serif); color: #f1cf86; text-shadow: 0 0 calc(var(--s, 1) * 10px) rgba(255, 190, 90, .55); white-space: nowrap; }
 .on-glow { pointer-events: none; mix-blend-mode: screen; border-radius: 50%; transition: opacity .5s; }
-.on-lamp { left: 28.5%; top: 52%; width: 11%; height: 17%; background: radial-gradient(closest-side, rgba(255, 210, 130, .7), rgba(255, 170, 70, .2) 50%, transparent); animation: lamp 4s ease-in-out infinite; }
+.on-lamp { left: 30.2%; top: 53%; width: 7%; height: 10.5%; opacity: .55; background: radial-gradient(closest-side, rgba(255, 210, 130, .7), rgba(255, 170, 70, .2) 50%, transparent); animation: lamp 4s ease-in-out infinite; } /* daytime: a lamp still lit, softly */
 .opening.lamp-off .on-lamp { opacity: 0; animation: none; }
 .on-house { left: 43%; top: 36%; width: 14%; height: 18%; background: radial-gradient(closest-side, rgba(255, 200, 120, .5), transparent); opacity: 0; }
 .opening.cozy .on-house { opacity: 1; animation: lamp 3s ease-in-out infinite; }
@@ -1800,3 +1800,5 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .45)); }
 .pfly-ticket .tm-ticket { transform: none; font-size: .66rem; }
 .pfly-ticket .tm-row.new { animation: none; }
+/* opening day is bright: the small label over the sky needs the same dark halo as the headline */
+.on-head .eyebrow { color: #ffe2b0; text-shadow: 0 1px 10px rgba(10, 8, 6, .85), 0 0 2px rgba(10, 8, 6, .6); }
