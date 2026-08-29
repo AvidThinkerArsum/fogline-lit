@@ -72,12 +72,15 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Leaving for opening night, the logbook stays still under its own picture while it fades in.
 - [ ] One scroll past the box office glides by itself to the logbook and stops with "Fair questions. Written down." in place; one scroll up glides back.
 
-## Scene 8 · Opening night
+## Scene 8 · Opening day
 
-- [ ] Walkers appear from both sides and the counter goes up.
-- [ ] The sign shows the visitor's name, and Your shop once it is cleared.
-- [ ] The lighthouse stays in view at every size.
-- [ ] The door scrolls to the form.
+- [ ] Bright spring street; the eyebrow and headline are readable over the sky.
+- [ ] Petals fall from both trees, land and fade; clicking a tree sends a flurry.
+- [ ] Clicking the ribbon cuts it: the ends fall, the door opens with no visible edge around it, petals puff up.
+- [ ] Left alone for ~5 seconds on screen, the Keeper cuts it.
+- [ ] The line moves up one place every couple of seconds; the front one goes in through the door and fades; a newcomer fades in at the back; no ghost copies of people stay behind.
+- [ ] The counter counts each one in.
+- [ ] On a phone the same, the title above the picture.
 
 ## Scene 9 · Goodnight
 

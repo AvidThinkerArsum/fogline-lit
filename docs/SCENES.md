@@ -115,17 +115,21 @@ Six paper tabs stick out of the right-hand page. Each is one question; clicking 
 - **Window**: a note that it's dark already.
 - **Old logbooks**: a note about the question everyone really asks.
 
-## Scene 8 · Opening night
+## Scene 8 · Opening day
 
-The street from scene 2, now at night. Little figures with lanterns walk along the cobbles from both sides; most of them turn in at the lit shop in the middle and fade through its door.
-- **Counter**: counts the visitors who went in tonight.
-- **Grey shops**: each shows the line its website opens with. Clicking one makes everyone walk faster past the grey shops for a few seconds.
+The street from scene 2 on a bright spring morning, cherry trees in blossom at both ends. The six grey shops stand empty; yours, in the middle, has a red ribbon across its door and a line of townspeople waiting.
+- **Ribbon**: click it to cut it (after a few seconds on screen, the Keeper cuts it anyway). The ribbon falls away, the door swings open, a puff of petals goes up, and the line starts filing in, one at a time, while newcomers join at the back. The counter keeps the tally.
+- **The people and the door** are the picture's own. `opening-day-open.webp` is the same street with nobody waiting and the door open; comparing the two cuts each figure out of the picture so it can shuffle forward (opening.js).
+- **Cherry trees**: petals drift down all the time, land on the cobbles and fade. Click a tree for a flurry.
+- **Grey shops**: each shows the line its website opens with. Nobody queues there.
 - **Sign**: carries the visitor's name in gold, or Your shop.
 - **Upstairs window**: a warmer glow, someone home.
-- **Lamppost**: turns the street lamp off. They still find the shop.
+- **Lamppost**: turns the lamp off. It's daytime; they'd find yours anyway.
 - **The Keeper**: says how many came in so far.
 - **Lighthouse**: flashes once, a callback to the first scene.
-- **Door**: a creak and a bell. (The contact form moved to the box office; this scene is being rebuilt as a spring evening.)
+- **Door, once open**: a creak and a bell, and a link to the box office form.
+
+No form here: signing up is at the box office.
 
 ## Scene 9 · Goodnight
 
