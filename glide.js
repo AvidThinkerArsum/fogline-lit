@@ -22,20 +22,36 @@
   addEventListener('touchmove', hold, { passive: false });
   addEventListener('keydown', (e) => { if (busy && KEYS.has(e.key)) e.preventDefault(); });
 
-  const play = (el, to) => {
+  // data-glide-wait: going down, the scene before it first lets its words fade (.leaving, for that many seconds),
+  // held exactly where it is, and only then does the passage play
+  const play = (el, to, down) => {
+    const scene = el.previousElementSibling;
+    const wait = down ? (+el.dataset.glideWait || 0) * 1000 : 0;
+    busy = true;
+    if (!down) scene?.classList.remove('leaving');
+    if (wait && scene) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      scrollTo(0, top(el));
+      scene.classList.add('leaving');
+      setTimeout(() => glideTo(el, to, down), wait);
+      return;
+    }
+    glideTo(el, to, down);
+  };
+  const glideTo = (el, to, down) => {
     const from = scrollY, dist = to - from;
     // the whole passage takes its seconds; from partway through, only its share of them
     const ms = Math.max(350, (+el.dataset.glide || 2) * 1000 * Math.min(1, Math.abs(dist) / run(el)));
     const t0 = performance.now();
-    busy = true;
     document.documentElement.style.scrollBehavior = 'auto';
     const step = (now) => {
       const u = Math.min(1, (now - t0) / ms);
       scrollTo(0, from + dist * ease(u));
       if (u < 1) return requestAnimationFrame(step);
       document.documentElement.style.scrollBehavior = '';
-      // a trackpad keeps sending its flick for a moment after: let that die away before the wheel is yours again
-      setTimeout(() => { busy = false; last = new Map(glides.map((g) => [g, progress(g)])); }, 450);
+      // landed: the scene gets a moment to itself (and a trackpad's flick dies away) before the wheel is yours again
+      document.dispatchEvent(new CustomEvent('glided', { detail: { el, down } }));
+      setTimeout(() => { busy = false; last = new Map(glides.map((g) => [g, progress(g)])); }, 1200);
     };
     requestAnimationFrame(step);
   };
@@ -47,8 +63,9 @@
       const before = last.get(g), p = progress(g);
       last.set(g, p);
       if (off() || !live(g)) return;
-      if (before < .02 && p >= .02 && p < 1) play(g, top(g) + run(g) + 2);   // going down: on to the next scene
-      else if (before > .98 && p <= .98 && p > 0) play(g, top(g) - 2);       // going up: back to the one before
+      if (p <= 0) g.previousElementSibling?.classList.remove('leaving');
+      if (before < .02 && p >= .02 && p < 1) play(g, top(g) + run(g) + 2, true);   // going down: on to the next scene
+      else if (before > .98 && p <= .98 && p > 0) play(g, top(g) - 2, false);      // going up: back to the one before
     });
   }, { passive: true });
   addEventListener('resize', () => { last = new Map(glides.map((g) => [g, progress(g)])); });
