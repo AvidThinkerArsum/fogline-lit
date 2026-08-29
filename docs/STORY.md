@@ -16,7 +16,7 @@ you need to be found → they judge you in a second → **here is what we change
 | 6 | Stage | **See your page before you pay.** | The scroll (or the tassel) opens the curtain on the offer itself: your web address is written on an envelope as you type it, the envelope is stamped and goes out, 72 hours pass on the stage (the painted sky turns three times, the five lanterns light one by one like a clock), and the envelope comes back with your new first screen, your address in its bar. Two tags: love it, we build the rest; not for you, you owe nothing. The address carries into the form. The Founding Five offer stays. | Built, awaiting feedback |
 | 7 | Box office | Two prices. Every line itemized. | The two plans side by side, then pick one on the dial, crank it, read the receipt; the coin adds Care; stamping it is the order form. | Keep |
 | 8 | Logbook | Fair questions. Written down. | Tabs write the question and the answer, quill for your own. | Keep |
-| 9 | Opening night | Seven shops on the street. Everyone walks into yours. | Townspeople walk past the grey shops into yours. The payoff of scene 3. To be rebuilt as a bright spring evening with falling petals, one line, no form (the form is at the box office). | Keep |
+| 9 | Opening day | Seven shops on the street. Everyone walks into yours. | A bright spring morning: you cut the ribbon on your shop and the line files in while the grey shops stand empty. The payoff of scene 3. No form (that is at the box office). | Keep |
 | 10 | Goodnight | Sleep on it. The light stays on. | The Keeper asleep; the last button. | Keep |
 
 ## The visitor's name

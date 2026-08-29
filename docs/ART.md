@@ -14,7 +14,9 @@ Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 102
 
 The pictures are toned down slightly in CSS (`saturate(.82) hue-rotate(-10deg) brightness(.94)`) so they sit together. Anything cut from a picture, like the curtain's drapes, gets the same filter.
 - `logbook.webp`: Scene 7. An open leather logbook with six paper tabs, the brass lamp, the quill and the owl.
-- `opening-night.webp`: Scene 8. Main Street at night as a diorama, one shop lit, the lighthouse on the hill.
+- `opening-day.webp`: Scene 8. Main Street on a bright spring morning, cherry trees in blossom, a ribbon across your shop door and a line waiting. Made with the OpenAI image model from the old night picture, keeping the same framing.
+- `opening-day-open.webp`: the same street with nobody waiting, no ribbon and the door open; the scene compares the two to cut out the people.
+- `opening-night.webp`: the old night version, no longer used.
 - `goodnight.webp`: Scene 9. The owl asleep in a green armchair under a knitted blanket, a lantern on the side table.
 
 The logbook's writing sits on the pages through a CSS `matrix()` skew per page, measured from the page corners in the picture, so the ink follows the paper's perspective.
