@@ -159,7 +159,10 @@
     return { el, prev };
   });
   const arrive = () => arrivals.forEach(({ el, prev }) => {
-    const here = narrow() || !prev || prev.getBoundingClientRect().bottom <= innerHeight + 2;
+    // data-arrive: how far through the pass in front of it (0–1) its words come in; by default, once that pass is over
+    const r = prev?.getBoundingClientRect(), at = +el.dataset.arrive || 0;
+    const p = r && at && prev.classList.contains('pass') ? -r.top / Math.max(1, r.height - innerHeight) : 0;
+    const here = narrow() || !prev || (at ? p >= at : r.bottom <= innerHeight + 2);
     el.classList.toggle('here', here);
   });
 
