@@ -22,7 +22,7 @@
     if (busy || off()) return false;
     const g = glides.find((el) => el.dataset.glideWait && live(el) && Math.abs(progress(el)) < .02);
     if (!g) return false;
-    play(g, top(g) + run(g) + 2, true);
+    play(g, true);
     return true;
   };
   const hold = (e) => { if (busy) e.preventDefault(); };
@@ -36,7 +36,7 @@
 
   // data-glide-wait: going down, the scene before it first lets its words fade (.leaving, for that many seconds),
   // held exactly where it is, and only then does the passage play
-  const play = (el, to, down) => {
+  const play = (el, down) => {
     const scene = el.previousElementSibling;
     const wait = down ? (+el.dataset.glideWait || 0) * 1000 : 0;
     busy = true;
@@ -45,22 +45,28 @@
       document.documentElement.style.scrollBehavior = 'auto';
       scrollTo(0, Math.max(0, top(el) - 1));
       scene.classList.add('leaving');
-      setTimeout(() => glideTo(el, to, down), wait);
+      setTimeout(() => glideTo(el, down), wait);
       return;
     }
-    glideTo(el, to, down);
+    glideTo(el, down);
   };
-  const glideTo = (el, to, down) => {
-    const from = scrollY, dist = to - from;
+  const glideTo = (el, down) => {
+    // measured in the passage's own length, not in pixels, so a window resized halfway still lands in the right place
+    const a = progress(el), b = down ? 1 : 0, past = down ? 2 : -2;
+    const y = (e) => top(el) + run(el) * (a + (b - a) * e) + past * e;
+    document.documentElement.classList.add('gliding');
     // the whole passage takes its seconds; from partway through, only its share of them
-    const ms = Math.max(350, (+el.dataset.glide || 2) * 1000 * Math.min(1, Math.abs(dist) / run(el)));
+    const ms = Math.max(350, (+el.dataset.glide || 2) * 1000 * Math.min(1, Math.abs(b - a)));
     const t0 = performance.now();
     document.documentElement.style.scrollBehavior = 'auto';
     const step = (now) => {
-      const u = Math.min(1, (now - t0) / ms);
-      scrollTo(0, from + dist * ease(u));
+      // the window went narrow on the way, and that layout has no passages: land at once
+      const gone = !live(el), u = gone ? 1 : Math.min(1, (now - t0) / ms);
+      if (gone) (down ? el.nextElementSibling : el.previousElementSibling)?.scrollIntoView({ behavior: 'instant' });
+      else scrollTo(0, y(ease(u)));
       if (u < 1) return requestAnimationFrame(step);
       document.documentElement.style.scrollBehavior = '';
+      document.documentElement.classList.remove('gliding');
       // landed: the scene gets a moment to itself (and a trackpad's flick dies away) before the wheel is yours again
       document.dispatchEvent(new CustomEvent('glided', { detail: { el, down } }));
       setTimeout(() => { busy = false; last = new Map(glides.map((g) => [g, progress(g)])); }, 1200);
@@ -76,8 +82,8 @@
       last.set(g, p);
       if (off() || !live(g)) return;
       if (p <= 0) g.previousElementSibling?.classList.remove('leaving');
-      if (before < .02 && p >= .02 && p < 1) play(g, top(g) + run(g) + 2, true);   // going down: on to the next scene
-      else if (before > .98 && p <= .98 && p > 0) play(g, top(g) - 2, false);      // going up: back to the one before
+      if (before < .02 && p >= .02 && p < 1) play(g, true);   // going down: on to the next scene
+      else if (before > .98 && p <= .98 && p > 0) play(g, false);      // going up: back to the one before
     });
   }, { passive: true });
   addEventListener('resize', () => { last = new Map(glides.map((g) => [g, progress(g)])); });

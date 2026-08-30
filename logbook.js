@@ -170,7 +170,7 @@
   let holder = null;
   const inside = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 && r.bottom > innerHeight; };
   const hold = (who, x) => {
-    if (!holder) section.style.minHeight = section.offsetHeight + 'px'; // keep its place on the page while the pin is lifted out of it
+    if (!holder) section.style.minHeight = '100svh'; // keep its place on the page while the pin is lifted out of it (the pin's own height, whatever the window does)
     holder = who; pin.classList.add('held'); section.style.zIndex = 2;
     pin.style.transform = x ? `translateX(${(x * 100).toFixed(2)}vw)` : '';
   };
