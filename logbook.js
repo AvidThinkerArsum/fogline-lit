@@ -28,8 +28,11 @@
     const m = [a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
     el.style.cssText = `left:0;top:0;width:${w.toFixed(2)}px;height:${h.toFixed(2)}px;transform:matrix3d(${m.map((v) => +v.toFixed(6)).join(',')})`;
   };
+  // the press (index.html, #logPress) is drawn for a picture at full width: its depth shrinks and grows with the book
+  const press = [...document.querySelectorAll('#logPress [data-k]')].flatMap((el) => el.dataset.k.split(' ').map((k) => [el, k, +el.getAttribute(k)]));
   new ResizeObserver(() => {
     const s = boxEl.clientWidth / IW;
+    if (s) press.forEach(([el, k, v]) => el.setAttribute(k, (v * s).toFixed(3)));
     boxEl.style.setProperty('--s', s.toFixed(4));
     if (s) boxEl.querySelectorAll('.log-page').forEach((el) => { const c = Object.keys(CORNERS).find((k) => el.classList.contains(k)); if (c) quad(el, CORNERS[c], s); });
   }).observe(boxEl);

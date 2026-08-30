@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261231n">
+<link rel="stylesheet" href="styles.css?v=20261231r">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -508,6 +508,26 @@
 <!-- SCENE 8: the logbook. Six tabs, six questions, written in by quill. -->
 <section class="logbook film-next" id="logbook" data-arrive=".8" aria-labelledby="log-title">
  <div class="log-pin">
+  <!-- the writing is pressed into the paper: rough pen edges, uneven ink, a shadow inside each stroke on the lamp's side and a lit lip on the other (logbook.js scales it with the picture) -->
+  <svg class="log-press" width="0" height="0" aria-hidden="true">
+    <filter id="logPress" x="-5%" y="-10%" width="110%" height="125%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.1" data-k="scale" xChannelSelector="R" yChannelSelector="G" result="pen"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1.5 0 .12" result="soak"/>
+      <feComposite in="pen" in2="soak" operator="in" result="ink"/>
+      <feOffset in="pen" dx=".75" dy=".95" data-k="dx dy" result="shifted"/>
+      <feFlood class="press-shade" flood-color="#120802" result="dark"/>
+      <feComposite in="dark" in2="pen" operator="in" result="darkPen"/>
+      <feComposite in="darkPen" in2="shifted" operator="out" result="shade"/>
+      <feFlood class="press-lit" flood-color="#fff3dc" result="light"/>
+      <feComposite in="light" in2="shifted" operator="in" result="lightPen"/>
+      <feComposite in="lightPen" in2="pen" operator="out" result="lip"/>
+      <feGaussianBlur in="pen" stdDeviation="1.6" data-k="stdDeviation" result="around"/>
+      <feFlood class="press-dent" flood-color="#5a3214" result="brown"/>
+      <feComposite in="brown" in2="around" operator="in" result="dent"/>
+      <feMerge><feMergeNode in="dent"/><feMergeNode in="lip"/><feMergeNode in="ink"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </svg>
   <div class="log-head arrive">
     <p class="eyebrow">The logbook</p>
     <h2 class="display" id="log-title">Fair questions. <em>Written down.</em></h2>
@@ -623,19 +643,19 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20261231n"></script>
-<script src="main.js?v=20261231n"></script>
-<script src="scene.js?v=20261231n"></script>
-<script src="fog.js?v=20261231n"></script>
-<script src="street.js?v=20261231n"></script>
-<script src="cabinet.js?v=20261231n"></script>
-<script src="bench.js?v=20261231n"></script>
-<script src="curtain.js?v=20261231n"></script>
-<script src="ticket.js?v=20261231n"></script>
-<script src="logbook.js?v=20261231n"></script>
-<script src="opening.js?v=20261231n"></script>
-<script src="goodnight.js?v=20261231n"></script>
-<script src="pass.js?v=20261231n"></script>
-<script src="glide.js?v=20261231n"></script>
+<script src="sound.js?v=20261231r"></script>
+<script src="main.js?v=20261231r"></script>
+<script src="scene.js?v=20261231r"></script>
+<script src="fog.js?v=20261231r"></script>
+<script src="street.js?v=20261231r"></script>
+<script src="cabinet.js?v=20261231r"></script>
+<script src="bench.js?v=20261231r"></script>
+<script src="curtain.js?v=20261231r"></script>
+<script src="ticket.js?v=20261231r"></script>
+<script src="logbook.js?v=20261231r"></script>
+<script src="opening.js?v=20261231r"></script>
+<script src="goodnight.js?v=20261231r"></script>
+<script src="pass.js?v=20261231r"></script>
+<script src="glide.js?v=20261231r"></script>
 </body>
 </html>

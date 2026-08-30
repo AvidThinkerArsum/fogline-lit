@@ -770,7 +770,13 @@ a { color: inherit; }
 .log-page { transform-origin: 0 0; container-type: inline-size; pointer-events: none; }
 .log-left { left: 11.39%; top: 39.06%; width: 25.07%; height: 43.95%; transform: matrix(1, -.057, .111, 1, 0, 0); }
 .log-right { left: 37.43%; top: 36.62%; width: 23.44%; height: 42.97%; transform: matrix(1, -.147, .2045, 1, 0, 0); }
-.log-ink { position: absolute; inset: 9% 10% 8% 12%; color: #2b1d10; font-family: var(--serif); mix-blend-mode: multiply; }
+.log-ink { position: absolute; inset: 9% 10% 8% 12%; color: #3a2410; font-family: var(--serif); filter: url(#logPress); }
+/* the press: how deep the strokes look, and how much lamp catches their far edge */
+.log-press { position: absolute; }
+.press-shade { flood-opacity: .6; }
+.press-lit { flood-opacity: .8; }
+.press-dent { flood-opacity: .28; }
+.logbook.lamp-off .press-lit { flood-opacity: .1; }
 .log-ink .no { font: 400 4.2cqw/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8b6a44; margin: 0 0 6cqw; }
 .log-ink .q { font: italic 400 10.5cqw/1.08 var(--serif); margin: 0; }
 .log-ink .a { font: italic 400 7.1cqw/1.32 var(--serif); margin: 0; }
@@ -782,7 +788,12 @@ a { color: inherit; }
   font: italic 400 6.6cqw/8.5cqw var(--serif); color: #241608; padding: 0; }
 .log-ink textarea::placeholder { color: rgba(60, 40, 20, .45); }
 .log-ink button { pointer-events: auto; margin-top: 4cqw; border: 0; background: none; padding: 0; font: italic 400 7cqw/1 var(--serif); color: #8a3a16; text-decoration: underline; cursor: pointer; }
-.log-tab-label { font: 600 calc(var(--s, 1) * 11px)/1 var(--mono); letter-spacing: .04em; color: #5a4128; text-transform: uppercase; pointer-events: none; transform: rotate(-4deg); white-space: nowrap; display: grid; place-items: center; }
+.log-tab-label { font: 600 calc(var(--s, 1) * 11px)/1 var(--mono); letter-spacing: .04em; color: #5a4128; text-transform: uppercase; pointer-events: none; transform: rotate(-4deg); white-space: nowrap; display: grid; place-items: center;
+  /* too small for the full press: just the shadowed near edge and the lit far one */
+  text-shadow: calc(var(--s, 1) * .8px) calc(var(--s, 1) * 1px) 0 rgba(255, 246, 226, .85), calc(var(--s, 1) * -.4px) calc(var(--s, 1) * -.5px) 0 rgba(40, 20, 6, .4); }
+/* lamp off: the paper goes as dark as the lighter inks, so they darken with it */
+.logbook.lamp-off .log-tab-label { text-shadow: none; }
+.logbook.lamp-off :is(.log-tab-label:not(.on), .log-ink, .log-ink .no, .log-ink .sig) { color: #160b03; }
 .log-tab-label.on { color: #a24d22; }
 .log-dim { inset: 0; background: rgba(5, 3, 2, .6); opacity: 0; transition: opacity .35s; pointer-events: none; }
 .logbook.lamp-off .log-dim { opacity: 1; }
