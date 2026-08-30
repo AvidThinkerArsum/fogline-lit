@@ -19,3 +19,4 @@ Things that may come later. None of these are promised.
 - A print-friendly price sheet.
 - The cabinet's domes showing live screenshots.
 - Hover sounds for the parts, very quiet.
+- A short guided tour for first-time visitors.
