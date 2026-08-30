@@ -16,11 +16,23 @@
   const progress = (el) => (scrollY - top(el)) / run(el);
 
   let busy = false;
+  // a scene whose words fade before it leaves (data-glide-wait) catches the first push down itself, before the page moves at all,
+  // so its passage never shows a frame before the words have gone
+  const pushDown = () => {
+    if (busy || off()) return false;
+    const g = glides.find((el) => el.dataset.glideWait && live(el) && Math.abs(progress(el)) < .02);
+    if (!g) return false;
+    play(g, top(g) + run(g) + 2, true);
+    return true;
+  };
   const hold = (e) => { if (busy) e.preventDefault(); };
   const KEYS = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
-  addEventListener('wheel', hold, { passive: false });
+  addEventListener('wheel', (e) => { if (busy || (e.deltaY > 2 && pushDown())) e.preventDefault(); }, { passive: false });
   addEventListener('touchmove', hold, { passive: false });
-  addEventListener('keydown', (e) => { if (busy && KEYS.has(e.key)) e.preventDefault(); });
+  addEventListener('keydown', (e) => {
+    if (busy && KEYS.has(e.key)) e.preventDefault();
+    else if ((e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey)) && !e.target.closest?.('input, textarea, select') && pushDown()) e.preventDefault();
+  });
 
   // data-glide-wait: going down, the scene before it first lets its words fade (.leaving, for that many seconds),
   // held exactly where it is, and only then does the passage play
@@ -31,7 +43,7 @@
     if (!down) scene?.classList.remove('leaving');
     if (wait && scene) {
       document.documentElement.style.scrollBehavior = 'auto';
-      scrollTo(0, top(el));
+      scrollTo(0, Math.max(0, top(el) - 1));
       scene.classList.add('leaving');
       setTimeout(() => glideTo(el, to, down), wait);
       return;
