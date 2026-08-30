@@ -21,3 +21,4 @@ Things that may come later. None of these are promised.
 - Hover sounds for the parts, very quiet.
 - A short guided tour for first-time visitors.
 - A way to share your own lit shop as a picture.
+- A thank-you scene after the form is sent.
