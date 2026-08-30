@@ -77,11 +77,11 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Bright spring street; the eyebrow and headline are readable over the sky.
 - [ ] Petals fall from both trees, land and fade; clicking a tree sends a flurry.
 - [ ] Clicking the ribbon cuts it: the ends fall, the door opens with no visible edge around it, petals puff up.
-- [ ] Left alone for ~6 seconds after arriving, the Keeper cuts it; not before you've arrived.
-- [ ] Leaving the logbook: its words fade first (~1.3s, page held), then the passage plays itself into opening day. Scrolling up from opening day plays it back and the words return.
+- [ ] The ribbon never cuts itself; after ~4 seconds the Keeper points at it; the first scroll down before cutting is held with a nudge, the second goes on.
+- [ ] Leaving the logbook: the first push down doesn't move the page; all its words (headline, both pages, tabs) fade over about a second, then the passage plays itself into opening day. The writing on both pages runs parallel to the page. Scrolling up from opening day plays it back and the words return.
 - [ ] Coming into the logbook, its words show before the slide finishes; after any glide the wheel is held about a second.
 - [ ] Opening day to goodnight is a plain scroll; goodnight does not cover the street.
-- [ ] The line reaches the left edge; it moves up one place every few seconds; the front one steps into the doorway and disappears to the left behind the frame; no ghost copies of people stay behind.
+- [ ] No cobbles or shop front stuck to anyone's feet or edges; each has a soft shadow. The line reaches the left edge; it moves up one place every few seconds; the front one steps into the doorway and disappears to the left behind the frame; no ghost copies of people stay behind.
 - [ ] Clicking a tree shakes it.
 - [ ] The counter counts each one in.
 - [ ] On a phone the same, the title above the picture.
