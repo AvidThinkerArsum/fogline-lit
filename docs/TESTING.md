@@ -9,6 +9,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The Keeper's notes stay inside the scene and never cover what was clicked.
 - [ ] Sound off means silent, including the sea.
 - [ ] The visitor's name shows wherever the scene uses it, and clearing it puts the default back.
+- [ ] Resizing the window, by a little or down to the phone layout and back, or turning a phone, stays on the same scene; so does resizing while a passage is playing.
 - [ ] No errors in the console.
 - [ ] The live site is checked once it has deployed.
 

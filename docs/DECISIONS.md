@@ -129,5 +129,8 @@ Pausing halfway through a passage left the visitor between two scenes, with the 
 
 Pacing: after a glide lands, the wheel is held a little over a second, so the scene has a moment before the next scroll moves anything. Logbook → opening day also has `data-glide-wait`: the first push down is caught before the page moves, the logbook's words fade over about a second, and then the passage plays. The logbook's words come in at 80% of the slide in (`data-arrive`) rather than after it. Opening day → goodnight has no passage at all, just a scroll.
 
+## A resized window keeps your place
+Every scene is so many windows tall, while the browser only remembers a number of pixels, so resizing used to land you in another scene. keep.js notes which scene you're in and how far through it, and puts you back there after a resize. If the new layout has no passages (narrow windows, phones), you land on the nearer scene. Glides measure themselves in passage lengths, not pixels, so one resized halfway still lands right.
+
 ## Signing up happens at the box office
 The stage shows what happens, the box office what it costs, so that's where people decide: the plan comparison is step 1 there, and stamping the ticket is the order form. The logbook comes after, for people still deciding, and links back. Opening night becomes a payoff with nothing to fill in.
