@@ -113,6 +113,7 @@ Six paper tabs stick out of the right-hand page. Each is one question; clicking 
 - **The Keeper**: the seventh question, about working outside Seattle.
 - **Lamp**: dims the desk. The quill still works.
 - **Window**: a note that it's dark already.
+- **The writing** is pressed into the paper, not printed on it: rough pen edges, uneven ink, a shadow inside each stroke on the lamp's side and a lit lip on the other. It's one SVG filter (`#logPress` in index.html), scaled with the picture by logbook.js; the tab labels, too small for it, get the same light from a text shadow. Lamp off, the lit lip goes and the ink darkens.
 - **Old logbooks**: a note about the question everyone really asks.
 
 ## Scene 8 · Opening day
