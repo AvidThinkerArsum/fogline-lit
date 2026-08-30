@@ -22,3 +22,4 @@ Things that may come later. None of these are promised.
 - A short guided tour for first-time visitors.
 - A way to share your own lit shop as a picture.
 - A thank-you scene after the form is sent.
+- A Spanish version.
