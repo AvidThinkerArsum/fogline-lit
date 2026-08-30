@@ -1339,8 +1339,9 @@ html[data-motion="off"] .card::after { display: none; }
 .film-next .arrive { transition: opacity .8s ease .1s; }
 .film-next:not(.here) .arrive { opacity: 0; }
 /* leaving the logbook, its words fade slowly before the passage plays (glide.js) */
-.logbook:not(.leaving) .log-head { transition: opacity .5s ease; }
-.logbook.leaving .log-head { opacity: 0; transition: opacity 1.3s ease; }
+/* leaving the logbook: all its words (headline, both pages, the tabs) take a second to go, before the passage moves (glide.js) */
+.logbook :is(.log-head, .log-page, .log-tab-label, .bubble) { transition: opacity .5s ease; }
+.logbook.leaving :is(.log-head, .log-page, .log-tab-label, .bubble) { opacity: 0; transition: opacity 1.1s ease-in-out; }
 
 /* the blank card from the empty dome, carried from scene to scene */
 .pfly { left: 50%; top: 50%; width: 26vw; aspect-ratio: 414 / 356; margin: calc(-26vw * 356 / 414 / 2) 0 0 -13vw; background: #efe6d4; border-radius: 3px; overflow: hidden;
