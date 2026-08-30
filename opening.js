@@ -1,6 +1,6 @@
 /* Scene 9: opening day.
    The same street on a bright spring morning. A red ribbon is tied across your shop's door and a line of
-   townspeople waits outside. Cut the ribbon (or just wait a moment) and the door swings open, and the line
+   townspeople waits outside. Cut the ribbon (it waits for you) and the door swings open, and the line
    starts filing in, one at a time, while more join at the back. Petals fall from the cherry trees all the
    time; click a tree for a flurry.
    The people and the door are the picture's own: a second picture of the same street with nobody waiting
@@ -54,7 +54,6 @@
   /* ---------- the line: each figure cut out of the picture ---------- */
   // where each one stands (its feet), back of the line first; the door is where they go in
   const OWN = [[411, 884], [476, 885], [545, 875], [595, 870], [650, 863], [704, 860], [755, 857], [806, 852]];
-  const SPLIT = [362, 447, 515, 570, 621, 678, 730, 780, 842];
   // the line goes on to the left edge of the street, and newcomers walk in from off it
   const EXTRA = 7;
   const FEET = [...Array.from({ length: EXTRA }, (_, i) => [-40 + i * 57, 893 - i * 1.2]), ...OWN];
@@ -63,9 +62,13 @@
   const OPENING = { x: 833, y: 630, w: 61, h: 179 };
   const Q = { x: 360, y: 712, w: 485, h: 196 };          // the part of the picture the line stands in
   const DOORBOX = { x: 800, y: 600, w: 140, h: 222 };    // the door and its ribbon
-  const pic = new Image(), plate = new Image();
+  const pic = new Image(), plate = new Image(), matte = new Image();
   plate.src = 'art/opening-day-open.webp';
   pic.src = 'art/opening-day.webp';
+  // the people on flat green, drawn by the image model from a close-up of the queue: it only says where each person is
+  // (the colours come from the picture itself). It covers picture x 330 + 100/K, y 640 + 230/K, at K pixels per picture pixel.
+  matte.src = 'art/opening-day-people.webp';
+  const MK = 1536 / 540, MATTE = { x: 330 + 100 / MK, y: 640 + 230 / MK };
   let figs = null, under = null, doorOpen = null;
   const pixels = (im, b) => {
     const c = document.createElement('canvas'); c.width = b.w; c.height = b.h;
@@ -80,15 +83,35 @@
     return out;
   };
   const prep = () => {
-    if (figs || !pic.naturalWidth || !plate.naturalWidth) return;
+    if (figs || !pic.naturalWidth || !plate.naturalWidth || !matte.naturalWidth) return;
     const A = pixels(pic, Q), B = pixels(plate, Q), n = Q.w * Q.h;
-    const diff = new Float32Array(n);
-    for (let i = 0; i < n; i++) { const k = i * 4; diff[i] = Math.abs(A.data[k] - B.data[k]) + Math.abs(A.data[k + 1] - B.data[k + 1]) + Math.abs(A.data[k + 2] - B.data[k + 2]); }
-    const soft = blur(diff, Q.w, Q.h, 4);
-    const hard = new Float32Array(n);
-    for (let i = 0; i < n; i++) hard[i] = soft[i] > 70 ? 1 : 0;
-    const alpha = blur(hard, Q.w, Q.h, 2);                       // the figures, with a soft edge
-    const wide = blur(hard, Q.w, Q.h, 9);                        // where the street shows once they move
+    // the matte, shrunk onto the picture: how green each pixel is says how much of it is street
+    const mc = document.createElement('canvas'); mc.width = Q.w; mc.height = Q.h;
+    const mg = mc.getContext('2d', { willReadFrequently: true });
+    mg.drawImage(matte, MATTE.x - Q.x, MATTE.y - Q.y, matte.naturalWidth / MK, matte.naturalHeight / MK);
+    const M = mg.getImageData(0, 0, Q.w, Q.h).data;
+    const alpha = new Float32Array(n), hard = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const k = i * 4, green = M[k + 3] < 128 ? 255 : M[k + 1] - Math.max(M[k], M[k + 2]);
+      alpha[i] = Math.min(1, Math.max(0, (190 - green) / 130));
+      hard[i] = alpha[i] > .35 ? 1 : 0;
+    }
+    const wide = blur(hard, Q.w, Q.h, 7);                        // where the street shows once they move
+    // each person is one piece of the matte: find the pieces and give each to the nearest place in the line
+    const owner = new Int8Array(n).fill(-1);
+    for (let s = 0; s < n; s++) {
+      if (!hard[s] || owner[s] !== -1) continue;
+      const piece = [s], seen = [s]; owner[s] = 99; let sx = 0;
+      while (piece.length) {
+        const i = piece.pop(), x = i % Q.w; sx += x;
+        [x > 0 ? i - 1 : -1, x < Q.w - 1 ? i + 1 : -1, i - Q.w, i + Q.w].forEach((j) => { if (j >= 0 && j < n && hard[j] && owner[j] === -1) { owner[j] = 99; piece.push(j); seen.push(j); } });
+      }
+      const cx = sx / seen.length + Q.x;
+      let best = 0; OWN.forEach((f, j) => { if (Math.abs(f[0] - cx) < Math.abs(OWN[best][0] - cx)) best = j; });
+      seen.forEach((i) => { owner[i] = best; });
+    }
+    // the soft edge pixels go with the nearest piece
+    const ownerOf = (i) => { if (owner[i] >= 0) return owner[i]; for (let r = 1; r < 4; r++) for (const j of [i - r, i + r, i - r * Q.w, i + r * Q.w]) if (j >= 0 && j < n && owner[j] >= 0) return owner[j]; return -1; };
     const make = (fn) => {
       const c = document.createElement('canvas'); c.width = Q.w; c.height = Q.h;
       const g = c.getContext('2d'), img = g.createImageData(Q.w, Q.h);
@@ -96,10 +119,8 @@
       g.putImageData(img, 0, 0); return c;
     };
     under = make((i) => (wide[i] > .02 ? { from: B, a: Math.min(1, wide[i] * 3) } : null));
-    const own = OWN.map((f, j) => {
-      const x0 = SPLIT[j] - Q.x, x1 = SPLIT[j + 1] - Q.x;
-      return make((i) => { const x = i % Q.w; return x >= x0 && x < x1 && alpha[i] > .02 ? { from: A, a: alpha[i] } : null; });
-    });
+    const who = new Int8Array(n); for (let i = 0; i < n; i++) who[i] = alpha[i] > .02 ? ownerOf(i) : -1;
+    const own = OWN.map((f, j) => make((i) => (who[i] === j ? { from: A, a: alpha[i] } : null)));
     // the extra people further down the line are the same figurines in other coats: a copy with its colours turned
     const recolour = (c, k) => {
       const out = document.createElement('canvas'); out.width = c.width; out.height = c.height;
@@ -130,7 +151,7 @@
     });
     if (cutAt && still()) draw(performance.now());
   };
-  Promise.all([pic.decode(), plate.decode()]).then(prep, () => {});
+  Promise.all([pic.decode(), plate.decode(), matte.decode()]).then(prep, () => {});
 
   /* ---------- petals: always a few falling; a click on a tree shakes loose a flurry ---------- */
   // each tree sways about the foot of its trunk; shake is when it was last clicked
@@ -188,6 +209,15 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .35 }).observe(stage);
   // the ribbon waits for you: its clock only starts once you've arrived (the passage has finished, or the street fills the screen)
   document.addEventListener('glided', (e) => { if (e.detail.el.id === 'logExit') landed = e.detail.down; });
+  // and the page waits for it: the first scroll on past an uncut ribbon is held, once, with a nudge
+  let nudged = false;
+  addEventListener('wheel', (e) => {
+    if (cutAt || nudged || e.deltaY <= 2 || !landed) return;
+    const r = stage.getBoundingClientRect();
+    if (r.top > 60 || r.top < -60) return;
+    nudged = true; e.preventDefault();
+    note('Not yet. Cut the ribbon first.', 900, 700, 2600);
+  }, { passive: false });
   new IntersectionObserver(([e]) => { if (e.intersectionRatio > .85) landed = true; else if (e.intersectionRatio < .3) { landed = false; seenFor = 0; } }, { threshold: [0, .3, .85] }).observe(stage);
   function draw(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -233,6 +263,10 @@
         // inside, they can only be seen through the doorway: walking left takes them behind its edge
         if (f.slot > N) { ctx.beginPath(); ctx.rect(OPENING.x, OPENING.y, OPENING.w, OPENING.h); ctx.clip(); }
         ctx.globalAlpha = f.a;
+        if (f.slot <= N) {   // a soft shadow where they stand, so they're on the cobbles, not floating over them
+          ctx.save(); ctx.globalAlpha = f.a * .32; ctx.fillStyle = '#1c140c'; ctx.filter = 'blur(3px)';
+          ctx.beginPath(); ctx.ellipse(px + 2, py + 1, 22 * sc, 4.5 * sc, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
         ctx.translate(px, py + bob); ctx.rotate(sway); ctx.scale(sc, sc); ctx.translate(-hx, -hy);
         ctx.drawImage(f.c, Q.x, Q.y);
         ctx.restore();
@@ -274,7 +308,8 @@
     requestAnimationFrame(loop);
     if (!visible) { last = now; return; }
     // nobody cut it? after a moment on screen, the Keeper does
-    if (!cutAt && landed) { seenFor += Math.min(.05, (now - last) / 1000); if (seenFor > 6) { cut(true); note('The Keeper couldn’t wait. You’re open.', 940, 700, 2600); } }
+    // the ribbon is yours to cut: after a few seconds the Keeper only points at it
+    if (!cutAt && landed) { const was = seenFor; seenFor += Math.min(.05, (now - last) / 1000); if (was < 4 && seenFor >= 4) note('Go on. The ribbon’s yours to cut.', 900, 700, 3200); }
     draw(now);
   };
   if (!still()) requestAnimationFrame(loop);
