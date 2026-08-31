@@ -29,3 +29,4 @@ Things that may come later. None of these are promised.
 - An accessibility statement page.
 - A plain-text version of the whole page.
 - Keyboard shortcuts to jump between scenes.
+- The lighthouse beam tracking the cursor.
