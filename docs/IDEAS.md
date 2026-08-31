@@ -23,3 +23,4 @@ Things that may come later. None of these are promised.
 - A way to share your own lit shop as a picture.
 - A thank-you scene after the form is sent.
 - A Spanish version.
+- The workbench showing a real drawing from each new project.
