@@ -24,3 +24,4 @@ Things that may come later. None of these are promised.
 - A thank-you scene after the form is sent.
 - A Spanish version.
 - The workbench showing a real drawing from each new project.
+- A note for returning visitors: welcome back.
