@@ -26,3 +26,4 @@ Things that may come later. None of these are promised.
 - The workbench showing a real drawing from each new project.
 - A note for returning visitors: welcome back.
 - Dark-mode-only bits, like stars over the street.
+- An accessibility statement page.
