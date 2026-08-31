@@ -27,3 +27,4 @@ Things that may come later. None of these are promised.
 - A note for returning visitors: welcome back.
 - Dark-mode-only bits, like stars over the street.
 - An accessibility statement page.
+- A plain-text version of the whole page.
