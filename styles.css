@@ -601,9 +601,49 @@ a { color: inherit; }
 .tm-plans button span { opacity: .7; margin-left: .25rem; }
 .tm-plans button[aria-pressed="true"] { background: #f4e7cf; color: #2b2116; }
 .tm-plans button:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 2px; }
-.tm-after { margin: .9rem 0 0; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
-.tm-more { font-size: .85rem; color: var(--mist); text-decoration: underline; text-underline-offset: 3px; }
-.tm-more:hover { color: var(--fog); }
+/* step 1: the two plans side by side, on the ticket's paper; the one picked is the dark column */
+.tm-compare { box-sizing: border-box; background: #f4e7cf; color: #2b2116; border-radius: 3px; padding: .8rem .9rem .9rem; transform: rotate(-1.2deg);
+  font: 400 .66rem/1.3 var(--mono); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.tm-cmp-row { display: grid; grid-template-columns: 4.6rem 1fr 1fr; gap: .5rem; padding: .32rem 0; border-top: 1px dashed rgba(43, 33, 22, .22); }
+.tm-cmp-row span { color: #8a7458; text-transform: uppercase; letter-spacing: .06em; font-size: .58rem; padding-top: .1rem; }
+.tm-cmp-row i { font-style: normal; color: #9a8466; transition: color .3s; }
+.tm-cmp-top { border-top: 0; padding-top: 0; }
+.tm-cmp-top b { font: 400 .95rem/1.1 var(--serif); color: #9a8466; cursor: pointer; transition: color .3s; }
+.tm:not(.flagship) .tm-cmp-row i:nth-of-type(1), .tm:not(.flagship) .tm-cmp-top b[data-plan="landing"],
+.tm.flagship .tm-cmp-row i:nth-of-type(2), .tm.flagship .tm-cmp-top b[data-plan="flagship"] { color: #2b2116; }
+.tm:not(.flagship) .tm-cmp-row i:nth-of-type(1), .tm.flagship .tm-cmp-row i:nth-of-type(2) { font-weight: 600; }
+.tm-cmp-both { margin: .45rem 0 0; padding-top: .45rem; border-top: 1px dashed rgba(43, 33, 22, .22); color: #7c6447; font-size: .6rem; }
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) {
+  .tm[data-step="1"] .tm-ticket, .tm:not([data-step="1"]) .tm-compare { display: none; }
+  .tm-compare { animation: tm-in .4s var(--ease); }
+}
+/* step 4: the column becomes the order form; sending it is what stamps the ticket */
+.tm-col, .tm-order { transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.tm-order { position: absolute; z-index: 4; left: max(1.5rem, (100vw - 1240px) / 2); top: clamp(4.6rem, 9vh, 6rem); width: min(31vw, 26rem);
+  max-height: calc(100svh - clamp(4.6rem, 9vh, 6rem) - 1rem); overflow: auto; scrollbar-width: none; overscroll-behavior: contain;
+  padding: 1.1rem 1.2rem 1rem; box-sizing: border-box; border-radius: 18px; background: rgba(12, 20, 16, .86); border: 1px solid rgba(241, 207, 134, .18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5); backdrop-filter: blur(6px); opacity: 0; transform: translateY(1.2rem); pointer-events: none; visibility: hidden; }
+.tm.ordering .tm-order { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+.tm.ordering .tm-col { opacity: 0; transform: translateY(-1rem); pointer-events: none; }
+.tm-order .eyebrow { color: #f1cf86; margin: 0; }
+.tm-order .display { font-size: clamp(1.6rem, 2.2vw, 2.1rem); margin: .3rem 0 .3rem; }
+.tm-order-sub { margin: 0 0 .8rem; font-size: .78rem; line-height: 1.45; color: var(--mist); }
+.tm-order-sub a { color: var(--fog); white-space: nowrap; }
+.tm-order .tm-form { border: 0; padding: 0; background: none; border-radius: 0; gap: .6rem; }
+.tm-form .field-row { gap: .6rem; }
+.tm-form .field { gap: .25rem; }
+.tm-form .field > span, .tm-form .choices legend { font-size: .7rem; }
+.tm-form .field input, .tm-form .field textarea { padding: .5rem .65rem; font-size: .85rem; }
+.tm-form .choices { gap: .35rem; }
+.tm-form .choices legend { margin-bottom: .35rem; }
+.tm-order .tm-form .choices span { padding: .35rem .7rem; font-size: .76rem; }
+.tm-form .btn-submit { margin-top: .2rem; }
+.tm-form .form-status { font-size: .78rem; min-height: 0; }
+.tm-order .tm-form.sent { padding-block: 1.4rem .6rem; }
+.tm-order .tm-form.sent h3 { font-size: 1.8rem; }
+.tm-back { all: unset; cursor: pointer; margin-top: .6rem; font: 400 .64rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.tm-back:hover { color: var(--fog); }
+.tm-back:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 3px; }
 .tm-hint { position: absolute; z-index: 3; left: 50%; bottom: 1.2rem; transform: translateX(-50%); margin: 0; font: 400 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
   color: rgba(233, 235, 230, .55); transition: opacity .4s; pointer-events: none; }
 .tm:not([data-step="1"]) .tm-hint { opacity: 0; }
