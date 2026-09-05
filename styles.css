@@ -733,7 +733,12 @@ a { color: inherit; }
   .tm-head::before { display: none; }
   .tm-head .display { font-size: clamp(1.9rem, 8vw, 2.6rem); }
   .tm-stage { position: relative; inset: auto; order: 2; height: calc(100vw * 1.0); max-height: 75svh; --ax: .9; --ay: .55; }
-  .tm-receipt { order: 3; margin: 0; padding: 1.5rem 1.5rem 3rem; }
+  .tm-receipt { order: 3; margin: 0; padding: 1.5rem 1.5rem 1rem; display: grid; gap: 1rem; }
+  .tm-receipt .tm-plans { margin-bottom: -1rem; }
+  .tm-order { order: 4; position: relative; left: auto; top: auto; width: auto; max-height: none; overflow: visible; margin: 1rem 1.5rem 3rem;
+    opacity: 1; transform: none; pointer-events: auto; visibility: visible; backdrop-filter: none; }
+  .tm.ordering .tm-col { opacity: 1; transform: none; pointer-events: auto; }
+  .tm-back { display: none; }
   .tm-hint { display: none; }
   .tm-hit::after { display: none; }
 }
@@ -758,6 +763,8 @@ a { color: inherit; }
 .log-head, .on-head { width: var(--wrap); margin: 0 auto 2rem; }
 .log-head .display, .on-head .display { max-width: 20ch; }
 .log-how, .on-how { color: var(--mist); margin: 1rem 0 0; max-width: 36rem; line-height: 1.55; }
+.log-ready { margin: .5rem 0 0; font-size: .85rem; color: var(--mist); }
+.log-ready a { color: var(--fog); text-decoration: underline; text-underline-offset: 3px; }
 .log-stage { width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 520px; --ax: .5; --ay: .6; background: #1a120c; }
 .log-stage .stage-box > * { position: absolute; }
 .log-page { transform-origin: 0 0; container-type: inline-size; pointer-events: none; }
