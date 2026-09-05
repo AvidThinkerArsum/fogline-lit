@@ -56,7 +56,11 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The paper strip lies along the counter, then folds over its edge and hangs in shadow; nothing rectangular shows around it.
 - [ ] Leaving, the strip is torn off, the ticket rises in front of the machine and slides away with the box office (it doesn't move against it), and the logbook comes in on its own.
 - [ ] Waiting above the stage, the velvet casts no dark line; when it falls, its hem is solid red, with nothing showing between the folds.
-- [ ] On a phone it prints by itself once in view, then adds Care and stamps.
+- [ ] Pick a plan shows the side-by-side comparison; switching plans moves the dark ink to the other column.
+- [ ] At Stamp it, the column becomes the form with the picked plan chosen; it fits a 900px-tall screen.
+- [ ] Sending the form stamps the ticket Reserved (test with the endpoint stubbed: a real send emails the studio).
+- [ ] "Start your page" (top bar, stage, logbook) lands on the open form, from anywhere on the page.
+- [ ] On a phone: comparison, ticket, then the form, one under the other.
 
 ## Scene 7 · The logbook
 

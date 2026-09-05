@@ -82,6 +82,9 @@ The scroll runs the show, in three steps; the numbered steps on the left jump to
 
 Scrolling runs it in four steps: pick a plan, watch it print (the crank turns once for every line), add Care (a coin drops in the slot), stamp it. The two tabs on the ticket switch plans at any time.
 
+- **Pick a plan**: the paper shows the two plans side by side (pages, words, pictures, motion, brand, hook-ups); the picked one is in dark ink. Clicking a column's name picks it.
+- **Stamp it**: the column becomes the order form (this is the site's only contact form now), with the plan on the ticket already chosen. Sending it brings the stamp down: Reserved. Every "Start your page" link on the site comes here.
+
 - **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
 - **Crank**: drag it round to move through the printing (one turn, one line). A click goes to the next step.
 - **Bell**: a note linking to the logbook, for questions before buying.
@@ -90,7 +93,7 @@ Scrolling runs it in four steps: pick a plan, watch it print (the crank turns on
 - **Ticket**: the readable copy beside the machine, line for line the same as the pricing section.
 - **Bulb**: glows while the machine prints.
 - **Coin slot**: adds or removes Care, $54 a month; the coin drops in.
-- **Stamp**: once the ticket is printed, stamps it Reserved and shows the Start button for that plan.
+- **Stamp**: once the ticket is printed, opens the order form.
 
 On phones and with reduced motion the scene isn't pinned: it prints by itself once it's in view (with reduced motion it simply shows the finished ticket).
 - **Card slot**: a note for a different budget, linking to the form.
@@ -122,7 +125,7 @@ The street from scene 2, now at night. Little figures with lanterns walk along t
 - **Lamppost**: turns the street lamp off. They still find the shop.
 - **The Keeper**: says how many came in so far.
 - **Lighthouse**: flashes once, a callback to the first scene.
-- **Door**: a creak and a bell, then the contact form.
+- **Door**: a creak and a bell. (The contact form moved to the box office; this scene is being rebuilt as a spring evening.)
 
 ## Scene 9 · Goodnight
 
