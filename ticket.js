@@ -305,8 +305,8 @@
   }
 
   /* ---------- the scroll runs it ---------- */
-  const STEPS = [0, .12, .62, .74];
-  const P0 = .14, P1 = .56, CARE = .64, STAMP = .76;
+  const STEPS = [0, .17, .62, .74];
+  const P0 = .19, P1 = .56, CARE = .64, STAMP = .76;
   const GO = [.04, .35, .67, .8]; // where each numbered step takes you
   const progress = () => {
     const r = section.getBoundingClientRect(), run = section.offsetHeight - innerHeight;
@@ -337,7 +337,7 @@
     // Care and the stamp follow the scroll when it crosses their spot; in between, a click can change them
     const zc = p >= CARE, zs = p >= STAMP;
     if (zc !== zoneCare) { const first = zoneCare === null; zoneCare = zc; setCare(zc, !first); }
-    if (zs !== zoneStamp) { const first = zoneStamp === null; zoneStamp = zs; setStamp(zs, !first); }
+    if (zs !== zoneStamp) { zoneStamp = zs; setOrdering(zs); }
   };
 
   /* ---------- phones and reduced motion: it prints by itself once you can see it ---------- */
@@ -346,8 +346,9 @@
     if (pinned()) return;
     played = true;
     cancelAnimationFrame(playRaf); playTimers.forEach(clearTimeout); playTimers = [];
-    if (still()) { printed = total(); showStep(4); setCare(true, false); setStamp(true, false); render(); return; }
-    setStamp(false); setCare(false); printed = 0; render(); showStep(2);
+    if (still()) { printed = total(); showStep(4); setCare(true, false); render(); return; }
+    if (!sent) setStamp(false);
+    setCare(false); printed = 0; render(); showStep(2);
     const N = total(), per = 190, t0 = performance.now();
     const tick = (now) => {
       const lines = Math.min(N, (now - t0) / per);
@@ -356,7 +357,7 @@
       if (lines < N) { playRaf = requestAnimationFrame(tick); return; }
       drawCrank(0);
       playTimers.push(setTimeout(() => { showStep(3); setCare(true, true); }, 500));
-      playTimers.push(setTimeout(() => { showStep(4); setStamp(true, true); }, 1700));
+      playTimers.push(setTimeout(() => showStep(4), 1700));
     };
     playRaf = requestAnimationFrame(tick);
   }
@@ -410,8 +411,9 @@
   });
   add('', 'Stamp · reserve it', [1118, 262, 80, 124], (e, cx, cy) => {
     if (printed < total()) { note('Print the whole ticket first. Turn the crank.', cx, cy); sound.play('tick', { x: e.clientX }); return; }
-    setStamp(true, true);
-    note(`Stamped${name ? ` for <b>${esc(name)}</b>` : ''}. Nothing is charged until you’ve seen your page and love it.`, cx, cy);
+    if (sent) { note(`Already stamped${name ? ` for <b>${esc(name)}</b>` : ''}. We’ll be in touch within a business day.`, cx, cy); return; }
+    sound.play('tick', { x: e.clientX });
+    toOrder();
   });
   add('', 'Card slot', [926, 398, 162, 34], (e, cx, cy) => {
     sound.play('clink', { x: e.clientX, gain: .4 });
@@ -427,6 +429,42 @@
     const off = section.classList.toggle('lamp-off');
     sound.play('clunk', { x: e.clientX, gain: .5 });
     note(off ? 'Lamp off. The prices are still there in the dark. That’s the point.' : 'Lamp on.', cx, cy);
+  });
+
+  /* ---------- step 4: the order form. Sending it is what brings the stamp down ---------- */
+  let ordering = false, sent = false;
+  function setOrdering(on) {
+    if (on === ordering) return;
+    ordering = on;
+    section.classList.toggle('ordering', on);
+    if (on && pinned()) sound.play('whoosh', { gain: .25 });
+  }
+  const toOrder = () => {
+    if (!pinned()) { document.getElementById('start').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const run = section.offsetHeight - innerHeight, top = section.getBoundingClientRect().top + scrollY, to = top + run * GO[3];
+    // from far off, jump straight into the box office (smooth scrolling through the passages would set their glides off), then ease the last bit
+    if (Math.abs(to - scrollY) > innerHeight * 1.5) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      scrollTo(0, to + (to > scrollY ? -1 : 1) * run * .1);
+      document.documentElement.style.scrollBehavior = '';
+    }
+    requestAnimationFrame(() => scrollTo({ top: to, behavior: 'smooth' }));
+  };
+  document.getElementById('tmBack')?.addEventListener('click', () => goStep(2));
+  form?.addEventListener('sent', (e) => {
+    sent = true;
+    const who = (e.detail?.business || e.detail?.name || '').trim();
+    if (who) name = who;
+    printed = total(); setStamp(true, true);
+    sound.play('bell', { delay: .35, gain: .3 });
+  });
+  // every "Start your page" on the site leads here now
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="#start"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    if (PLANS[a.dataset.preset]) setPlan(a.dataset.preset);
+    toOrder();
   });
 
   /* ---------- its own music: a slow waltz, a little warmer than the workshop's music box ---------- */
