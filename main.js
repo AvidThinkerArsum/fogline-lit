@@ -116,6 +116,7 @@
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || 'send failed');
       form.classList.add('sent');
+      form.dispatchEvent(new CustomEvent('sent', { detail: data })); // the box office stamps the ticket
       form.innerHTML = `<h3>Got it, ${escapeHtml(data.name.split(' ')[0])}.</h3><p>We'll be in touch within one business day. Keep an eye on ${escapeHtml(data.email)}.</p>`;
     } catch (err) {
       btn.disabled = false; btn.querySelector('.label').textContent = 'Send it to Fogline';
