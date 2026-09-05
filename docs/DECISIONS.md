@@ -126,3 +126,6 @@ Every other scene runs on scroll; the box office was the one place you had to fi
 
 ## Glides: a passage that plays itself (trying it on one)
 Pausing halfway through a passage left the visitor between two scenes, with the next headline not yet in. A passage marked `data-glide` now plays itself once you scroll into it: down to where the next scene has landed, or back up to the end of the one before, holding the wheel while it runs (glide.js). It's on stage → box office (2.6s) and box office → logbook (3s), which stops once the logbook's headline is in; if it works, the other passages get it too, each with its own length. Remove the attribute to undo.
+
+## Signing up happens at the box office
+The stage shows what happens, the box office what it costs, so that's where people decide: the plan comparison is step 1 there, and stamping the ticket is the order form. The logbook comes after, for people still deciding, and links back. Opening night becomes a payoff with nothing to fill in.
