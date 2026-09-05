@@ -66,6 +66,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The lamp dims and comes back.
 - [ ] Changing question types softly; arriving on the page is silent.
 - [ ] Leaving for opening night, the logbook stays still under its own picture while it fades in.
+- [ ] One scroll past the box office glides by itself to the logbook and stops with "Fair questions. Written down." in place; one scroll up glides back.
 
 ## Scene 8 · Opening night
 
