@@ -15,7 +15,7 @@
   const bubble = document.getElementById('tmBubble');
   const ticket = document.getElementById('tmTicket');
   const ink = document.getElementById('tmInk');
-  const cta = document.getElementById('tmCta');
+  const form = document.getElementById('form');
   const mover = document.getElementById('tmMove');
   const items = [...document.querySelectorAll('#tmSteps li')];
   const tabs = [...section.querySelectorAll('.tm-plans button')];
@@ -176,7 +176,6 @@
     ink.textContent = 'RESERVED';
     ink.classList.toggle('on', on);
     section.classList.toggle('stamped', on);
-    cta.hidden = !on;
     if (on && loud) sound.play('clunk', { gain: .8 });
     render();
   };
@@ -188,8 +187,9 @@
     document.getElementById('dialR').classList.toggle('on', plan === 'flagship');
     document.getElementById('dialPrice').textContent = PLANS[plan].price;
     tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.plan === plan)));
-    cta.dataset.preset = plan;
-    cta.textContent = `Start with ${PLANS[plan].title} →`;
+    // the order form asks for the plan on the ticket
+    const radio = form?.querySelector(`input[name=interest][value^="${PLANS[plan].title}"]`);
+    if (radio) radio.checked = true;
   };
   paintDial();
   const setPlan = (p, x) => {
@@ -201,6 +201,7 @@
     else { printed = Math.min(printed, total()); render(); if (played) play(); }
   };
   tabs.forEach((t) => t.addEventListener('click', (e) => setPlan(t.dataset.plan, e.clientX)));
+  section.querySelectorAll('.tm-cmp-top b').forEach((b) => b.addEventListener('click', (e) => setPlan(b.dataset.plan, e.clientX)));
 
   /* ---------- the crank turns ----------
      The arm and the wooden handle are cut out of the picture. The arm turns about the end of its axle in the plane
