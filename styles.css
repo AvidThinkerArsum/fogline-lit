@@ -1906,3 +1906,22 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .cabinet-copy .cabinet-how:not(.mono) { display: none; }
 }
 
+/* the logbook on a phone: the book is too small to read or tap, so the questions and the answer are written out under it */
+.log-list { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .log-list { display: block; padding: 1.2rem 1.5rem 2.6rem; }
+  .log-list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(241, 207, 134, .2); }
+  .log-list li { border-bottom: 1px solid rgba(241, 207, 134, .2); }
+  .log-list li > button { all: unset; box-sizing: border-box; width: 100%; min-height: 3.1rem; padding: .75rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer;
+    font: 400 1.18rem/1.25 var(--serif); color: var(--fog); -webkit-tap-highlight-color: transparent; }
+  .log-list li > button::after { content: "+"; flex: none; font: 400 1.2rem/1 var(--sans); color: #f1cf86; transition: transform .3s; }
+  .log-list li > button[aria-expanded="true"] { color: #f1cf86; }
+  .log-list li > button[aria-expanded="true"]::after { transform: rotate(45deg); }
+  .log-list li > button:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 2px; }
+  .log-read { padding: 0 0 1.1rem; }
+  .log-read p { margin: 0; color: var(--mist); line-height: 1.55; }
+  .log-read textarea { box-sizing: border-box; width: 100%; font-family: var(--sans); line-height: 1.45; color: var(--fog); background: rgba(0, 0, 0, .25); border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; }
+  .log-read .btn { margin-top: .7rem; }
+  .log-stage .sc-hit[data-tab] { pointer-events: none; }
+}
+
