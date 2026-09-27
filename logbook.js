@@ -117,16 +117,38 @@
     const lab = document.createElement('span');
     lab.className = 'log-tab-label'; lab.textContent = item.tab; lab.style.cssText = pct(x - 2, y + 4, 62, 40);
     boxEl.append(lab); labels.push(lab);
-    add(`Question ${i + 1}: ${item.q}`, [x - 6, y - 4, 84, 56], () => {
+    const hit = add(`Question ${i + 1}: ${item.q}`, [x - 6, y - 4, 84, 56], () => {
       labels.forEach((l, j) => l.classList.toggle('on', j === i));
       read(3400);
       write(`<p class="no write">No. 0${i + 1}</p><p class="q write d2">${esc(item.q)}</p>`,
         `<p class="a write d3">${esc(item.a)}</p><p class="sig write d3">— the Keeper</p>`);
     });
+    hit.dataset.tab = i;
   });
+
+  /* ---------- phones: the book is a picture there, so the same questions are listed under it, big enough to tap and read ---------- */
+  const list = document.createElement('div');
+  list.className = 'log-list';
+  list.innerHTML = `<ul>${[...Q, { q: 'Ask your own question' }].map((it, i) => `<li><button type="button" aria-expanded="false" aria-controls="logRead${i}">${esc(it.q)}</button><div class="log-read" id="logRead${i}" hidden>${it.a ? `<p>${esc(it.a)}</p>`
+    : '<textarea rows="4" maxlength="400" aria-label="Write your question" placeholder="Write it here…"></textarea><button type="button" class="btn btn-small">Send it with your note →</button>'}</div></li>`).join('')}</ul>`;
+  stage.after(list);
+  const rows = [...list.querySelectorAll('li > button')];
+  rows.forEach((b, i) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    rows.forEach((o) => { const on = o === b && open; o.setAttribute('aria-expanded', on); o.nextElementSibling.hidden = !on; });
+    if (open && Q[i]) boxEl.querySelector(`.sc-hit[data-tab="${i}"]`).click(); // the book writes it too
+  }));
+  const carry = (v) => {
+    const msg = document.querySelector('#form textarea[name="message"]');
+    if (v && msg) msg.value = (msg.value ? msg.value + '\n\n' : '') + 'A question from the logbook: ' + v;
+    sound.play('chime', { gain: .4 });
+    document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' });
+  };
+  list.querySelector('.btn').addEventListener('click', () => carry(list.querySelector('textarea').value.trim()));
 
   /* ---------- the quill: write your own ---------- */
   add('Quill · ask your own', [1120, 196, 236, 380], () => {
+    if (list.offsetHeight) { if (rows[6].getAttribute('aria-expanded') !== 'true') rows[6].click(); rows[6].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     labels.forEach((l) => l.classList.remove('on'));
     read(5000);
     sound.play('softtype', { delay: .4, dur: .9 });
@@ -136,11 +158,7 @@
     const ta = document.getElementById('logAsk');
     setTimeout(() => ta.focus({ preventScroll: true }), 300);
     document.getElementById('logSend').addEventListener('click', () => {
-      const v = ta.value.trim();
-      const msg = document.querySelector('#form textarea[name="message"]');
-      if (v && msg) msg.value = (msg.value ? msg.value + '\n\n' : '') + 'A question from the logbook: ' + v;
-      sound.play('chime', { gain: .4 });
-      document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' });
+      carry(ta.value.trim());
     });
   });
 
