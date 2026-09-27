@@ -33,3 +33,4 @@
 - The goodnight heading changes in place, so it stays readable as a heading.
 - The box office's four steps are buttons, and the ticket is a live region, so a screen reader hears each line as it prints.
 - With reduced motion the box office shows the finished, stamped ticket straight away and no passage runs.
+- On phones the logbook lists its questions as plain buttons under the book, each saying whether it is open.
