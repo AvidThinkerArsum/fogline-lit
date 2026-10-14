@@ -387,6 +387,40 @@
 </section>
 
 <!-- PROOF -->
+<!-- SCENE 5: the curtain. Pull the tassel, then light five lanterns to put a page on stage. -->
+<section class="curtain-scene" id="curtain" aria-labelledby="curtain-title">
+  <div class="curtain-copy">
+    <p class="eyebrow">Opening night</p>
+    <h2 class="display" id="curtain-title">Pull the cord. <em>Light the stage.</em></h2>
+    <p class="curtain-how" id="curHow">Every page we build has five things in it. Pull the gold tassel to open the curtain, then light the lanterns one at a time.</p>
+    <ol class="curtain-list" id="curList">
+      <li>A headline that says who you are</li>
+      <li>Your own photos, not stock</li>
+      <li>Prices, out in the open</li>
+      <li>Proof from real customers</li>
+      <li>One clear button</li>
+    </ol>
+    <p class="curtain-done" id="curDone" hidden>That’s a page that makes them stick. <a href="#start">Your opening night →</a></p>
+  </div>
+  <div class="stage curtain-stage" id="curStage">
+    <div class="stage-box" id="curBox">
+      <img class="stage-img" src="art/curtain.webp" srcset="art/curtain-1024.webp 1024w, art/curtain.webp 1536w" sizes="(max-width: 760px) 175vw, 100vw" width="1536" height="1024" loading="lazy" alt="A small green puppet theatre with a velvet curtain, a gold tassel on a cord, and five brass lanterns along its base. The owl stands beside it holding its own lantern.">
+      <div class="mini" id="mini" aria-hidden="true">
+        <div class="mini-nav"><b id="miniName1">Your business</b><i></i><i></i><i></i></div>
+        <div class="mini-part mini-head" data-part="0"><h4 id="miniName2">Your business</h4><p>The one people remember on the drive home.</p></div>
+        <div class="mini-part mini-photo" data-part="1"><img src="art/street-lit-shop.webp" alt="" loading="lazy"></div>
+        <div class="mini-part mini-prices" data-part="2"><span><small>Small</small>$12</span><span><small>Regular</small>$18</span><span><small>Big</small>$26</span></div>
+        <div class="mini-part mini-proof" data-part="3"><em>★★★★★</em> “We came back the next week.”</div>
+        <div class="mini-part mini-cta" data-part="4"><span>Book a visit →</span></div>
+      </div>
+      <div class="drape drape-l" aria-hidden="true"><img src="art/curtain.webp" alt=""></div>
+      <div class="drape drape-r" aria-hidden="true"><img src="art/curtain.webp" alt=""></div>
+      <div class="lanterns" aria-hidden="true"><span class="lantern-glow" style="--i:0"></span><span class="lantern-glow" style="--i:1"></span><span class="lantern-glow" style="--i:2"></span><span class="lantern-glow" style="--i:3"></span><span class="lantern-glow" style="--i:4"></span></div>
+    </div>
+    <div class="bubble" id="curBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+</section>
+
 <section class="proof paper" id="proof">
   <div class="wrap">
     <p class="eyebrow">Proof</p>
@@ -662,5 +696,6 @@
 <script src="street.js"></script>
 <script src="cabinet.js"></script>
 <script src="bench.js"></script>
+<script src="curtain.js"></script>
 </body>
 </html>
