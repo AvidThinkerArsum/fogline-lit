@@ -64,3 +64,7 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Set square**: A note about the grid under every page.
 - **Brushes**: Points back at the paint pots that work.
 - **Ruler**: Measured twice: under two seconds to load on a phone.
+
+## Scene 5 · The curtain
+
+- **Tassel**: drag it down, or tap it, and the velvet parts. The two drapes are cut from the same picture and gather to the sides.
