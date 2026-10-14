@@ -72,3 +72,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Lantern 2**: lights the stage's page part 2, your own photos: the lit shop window from Main Street. Click again to put it out.
 - **Lantern 3**: lights the stage's page part 3, prices: three prices in the open. Click again to put it out.
 - **Lantern 4**: lights the stage's page part 4, proof: five stars and one real sentence. Click again to put it out.
+- **Lantern 5**: lights the stage's page part 5, one clear button: Book a visit, gently pulsing. Click again to put it out.
