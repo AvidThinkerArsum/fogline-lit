@@ -68,3 +68,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 ## Scene 5 · The curtain
 
 - **Tassel**: drag it down, or tap it, and the velvet parts. The two drapes are cut from the same picture and gather to the sides.
+- **Lantern 1**: lights the stage's page part 1, a headline that says who you are: the visitor's name, big, and one line people repeat. Click again to put it out.
