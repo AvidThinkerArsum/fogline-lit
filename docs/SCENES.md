@@ -88,3 +88,7 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Card slot**: a note for a different budget, linking to the form.
 - **The Keeper**: a note about agency prices.
 - **Lamp**: turns the lamp off: the prices are still there in the dark.
+
+## Scene 7 · The logbook
+
+Six paper tabs stick out of the right-hand page. Each is one question; clicking it writes the question on the left page and the answer on the right, a line at a time, as if by quill.
