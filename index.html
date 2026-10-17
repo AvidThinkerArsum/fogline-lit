@@ -602,6 +602,24 @@
 </section>
 
 <!-- FAQ -->
+<!-- SCENE 7: the logbook. Six tabs, six questions, written in by quill. -->
+<section class="logbook" id="logbook" aria-labelledby="log-title">
+  <div class="log-head">
+    <p class="eyebrow">The logbook</p>
+    <h2 class="display" id="log-title">Fair questions. <em>Written down.</em></h2>
+    <p class="log-how">Every question we get goes in the Keeper's log. Pick a tab. Or take the quill and write your own.</p>
+  </div>
+  <div class="stage log-stage" id="logStage">
+    <div class="stage-box" id="logBox">
+      <img class="stage-img" src="art/logbook.webp" srcset="art/logbook-1024.webp 1024w, art/logbook.webp 1536w" sizes="(max-width: 760px) 150vw, 100vw" width="1536" height="1024" loading="lazy" alt="An open leather logbook with six paper tabs on a wooden desk under a brass lamp. A quill stands in an ink bottle beside it, next to the owl with its lantern.">
+      <div class="log-dim" aria-hidden="true"></div>
+      <div class="log-page log-left"><div class="log-ink" id="logLeft"></div></div>
+      <div class="log-page log-right"><div class="log-ink" id="logRight"></div></div>
+    </div>
+    <div class="bubble" id="logBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+</section>
+
 <section class="faq paper" id="faq">
   <div class="wrap faq-wrap">
     <div>
@@ -642,6 +660,27 @@
 </section>
 
 <!-- CONTACT -->
+<!-- SCENE 8: opening night. The street at night; everyone walks into yours. -->
+<section class="opening" id="opening" aria-labelledby="on-title">
+  <div class="on-head">
+    <p class="eyebrow">Opening night</p>
+    <h2 class="display" id="on-title">Seven shops on the street. <em>Everyone walks into yours.</em></h2>
+    <p class="on-how">This is what a page that makes them stick looks like from the street. Knock on the door when you're ready.</p>
+  </div>
+  <div class="stage on-stage" id="onStage">
+    <div class="stage-box" id="onBox">
+      <img class="stage-img" src="art/opening-night.webp" srcset="art/opening-night-1024.webp 1024w, art/opening-night.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="A miniature street at night. Six grey shops with blank signs sit dark on either side of one warm, ivy-covered shop with a lit window, a lamppost and the owl at its door. The lighthouse glows on the hill behind.">
+      <canvas class="on-walk" id="onWalk" aria-hidden="true"></canvas>
+      <p class="on-sign" aria-hidden="true"><span id="onSign">Your shop</span></p>
+      <div class="on-glow on-lamp" aria-hidden="true"></div>
+      <div class="on-glow on-house" aria-hidden="true"></div>
+      <div class="on-glow on-beam" aria-hidden="true"></div>
+    </div>
+    <p class="on-count mono" id="onCount" aria-live="polite">0 visitors tonight</p>
+    <div class="bubble" id="onBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+</section>
+
 <section class="start" id="start">
   <div class="wrap start-wrap">
     <div class="start-intro">
@@ -685,6 +724,23 @@
 </section>
 
 </main>
+
+<!-- SCENE 9: goodnight. The Keeper asleep; the light stays on. -->
+<section class="goodnight" id="goodnight" aria-labelledby="gn-title">
+  <div class="stage gn-stage" id="gnStage">
+    <div class="stage-box" id="gnBox">
+      <img class="stage-img" src="art/goodnight.webp" srcset="art/goodnight-1024.webp 1024w, art/goodnight.webp 1536w" sizes="(max-width: 760px) 150vw, 100vw" width="1536" height="1024" loading="lazy" alt="The owl asleep in a small green velvet armchair under a knitted blanket, a brass lantern glowing on the side table beside it.">
+      <div class="gn-glow" aria-hidden="true"></div>
+      <div class="gn-zs" id="gnZs" aria-hidden="true"></div>
+    </div>
+    <div class="bubble" id="gnBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+  <div class="gn-copy">
+    <p class="eyebrow">Goodnight</p>
+    <h2 class="display" id="gn-title"><span id="gnHello">Sleep on it.</span> <em>The light stays on.</em></h2>
+    <p class="gn-how">The Keeper’s done for the day. Whenever you’re ready, so are we. <a href="#start">Start your page →</a></p>
+  </div>
+</section>
 
 <footer class="footer">
   <div class="wrap footer-wrap">
@@ -736,5 +792,8 @@
 <script src="bench.js"></script>
 <script src="curtain.js"></script>
 <script src="ticket.js"></script>
+<script src="logbook.js"></script>
+<script src="opening.js"></script>
+<script src="goodnight.js"></script>
 </body>
 </html>
