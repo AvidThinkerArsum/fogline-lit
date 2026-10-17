@@ -1,0 +1,101 @@
+/* Scene 7: the logbook.
+   Six paper tabs, six questions. Click a tab and the question is written on the left page and
+   the answer on the right, as if by quill. The quill itself lets the visitor write their own
+   question, which goes into the contact form. */
+(() => {
+  const section = document.getElementById('logbook');
+  if (!section) return;
+  const stage = document.getElementById('logStage');
+  const boxEl = document.getElementById('logBox');
+  const bubble = document.getElementById('logBubble');
+  const left = document.getElementById('logLeft');
+  const right = document.getElementById('logRight');
+  const sound = window.FogSound || { play() {} };
+  const IW = 1536, IH = 1024;
+  const pct = (x, y, w, h) => `left:${x / IW * 100}%;top:${y / IH * 100}%;width:${w / IW * 100}%;height:${h / IH * 100}%`;
+  new ResizeObserver(() => boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4))).observe(boxEl);
+
+  const Q = [
+    { tab: 'AI?', q: '“Made with AI.” Won’t it look generic?', a: 'The opposite. Generic comes from templates. AI lets us draw, write and build custom things that used to cost too much to do by hand. People with taste make every decision; AI does the heavy lifting.' },
+    { tab: 'Time', q: 'How long does it take?', a: 'You’ll often see a working first draft the same day we talk. A Landing page can be live in a day or two; a Flagship takes a little longer. The real limit is how fast we trade notes.' },
+    { tab: 'You', q: 'What do I need to give you?', a: 'A 30-minute call, a short questionnaire, and any photos or logos you already have. No logo? No photos? That’s fine. We make them.' },
+    { tab: 'Unsure', q: 'What if I don’t like it?', a: 'Then we keep going. Revisions before launch are unlimited, and you don’t pay the balance until you’ve seen the page live and said yes.' },
+    { tab: 'Own', q: 'Do I own it?', a: 'Yes. Your words, your images, your domain, your site. If you ever leave Care, we hand you everything.' },
+    { tab: 'Care', q: 'What does “any update” in Care cover?', a: 'Anything a business needs month to month: text, prices, photos, hours, a new offer, a new section. A full redesign or a brand-new page is quoted on its own.' },
+  ];
+  const TABS = [[962, 346], [988, 410], [1014, 474], [1040, 538], [1068, 602], [1094, 674]];
+
+  const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const write = (l, r) => {
+    left.innerHTML = l; right.innerHTML = r;
+    sound.play('page', { gain: .7 }); sound.play('page', { delay: .5, gain: .5 }); sound.play('page', { delay: 1.4, gain: .5 });
+  };
+  write('<p class="no write">The Keeper’s log</p><p class="q write d2">Questions people ask before they trust us.</p>',
+    '<p class="a write d3">Pick a tab on the right edge. Each one is a question someone really asked, and the answer we gave them.</p>');
+
+  /* ---------- notes ---------- */
+  let timer = 0;
+  const note = (html, ix, iy, ms = 5200) => {
+    bubble.querySelector('p').innerHTML = html; bubble.hidden = false;
+    bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
+    const br = boxEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(), s = br.width / IW;
+    const px = br.left - sr.left + ix * s, py = br.top - sr.top + iy * s;
+    const sw = stage.clientWidth, bw = Math.min(bubble.offsetWidth, sw - 24), lft = px > sw * .6;
+    bubble.style.left = Math.max(12, Math.min(sw - bw - 12, lft ? px - bw - 16 : px + 16)) + 'px';
+    bubble.style.top = Math.max(12, Math.min(stage.clientHeight - bubble.offsetHeight - 12, py - bubble.offsetHeight / 2)) + 'px';
+    clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, ms);
+  };
+  const add = (label, b, fn) => {
+    const [x, y, w, h] = b;
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'sc-hit'; el.style.cssText = pct(x, y, w, h);
+    el.dataset.label = label; el.setAttribute('aria-label', label);
+    el.addEventListener('click', (e) => fn(e, x + w / 2, y + h / 2));
+    boxEl.append(el);
+    return el;
+  };
+
+  /* ---------- the tabs ---------- */
+  const labels = [];
+  Q.forEach((item, i) => {
+    const [x, y] = TABS[i];
+    const lab = document.createElement('span');
+    lab.className = 'log-tab-label'; lab.textContent = item.tab; lab.style.cssText = pct(x - 2, y + 4, 62, 40);
+    boxEl.append(lab); labels.push(lab);
+    add(`Question ${i + 1}: ${item.q}`, [x - 6, y - 4, 84, 56], () => {
+      labels.forEach((l, j) => l.classList.toggle('on', j === i));
+      write(`<p class="no write">No. 0${i + 1}</p><p class="q write d2">${esc(item.q)}</p>`,
+        `<p class="a write d3">${esc(item.a)}</p><p class="sig write d3">— the Keeper</p>`);
+    });
+  });
+
+  /* ---------- the quill: write your own ---------- */
+  add('Quill · ask your own', [1120, 196, 236, 380], () => {
+    labels.forEach((l) => l.classList.remove('on'));
+    sound.play('page', {});
+    left.innerHTML = '<p class="no write">No. 07</p><p class="q write d2">Your question.</p>';
+    right.innerHTML = '<textarea id="logAsk" rows="5" maxlength="400" aria-label="Write your question" placeholder="Write it here…"></textarea><button type="button" id="logSend">Send it with your note →</button>';
+    const ta = document.getElementById('logAsk');
+    setTimeout(() => ta.focus({ preventScroll: true }), 300);
+    document.getElementById('logSend').addEventListener('click', () => {
+      const v = ta.value.trim();
+      const msg = document.querySelector('#form textarea[name="message"]');
+      if (v && msg) msg.value = (msg.value ? msg.value + '\n\n' : '') + 'A question from the logbook: ' + v;
+      sound.play('chime', { gain: .4 });
+      document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- the rest of the desk ---------- */
+  add('The Keeper', [1252, 322, 214, 352], (e, cx, cy) => {
+    sound.play('hoot', { x: e.clientX });
+    note('Do we only work around Seattle? We’re based here and love meeting in person in Seattle, Bellevue, Redmond and Woodinville. But we work with businesses anywhere.', cx, cy, 7000);
+  });
+  add('Lamp', [96, 20, 470, 340], (e, cx, cy) => {
+    const off = section.classList.toggle('lamp-off');
+    sound.play('clunk', { x: e.clientX, gain: .6 });
+    note(off ? 'Lamp off. Some questions are easier to ask in the dark. The quill still works.' : 'Lamp on.', cx, cy);
+  });
+  add('Window', [1100, 0, 436, 200], (e, cx, cy) => { sound.play('whoosh', { x: e.clientX, gain: .35 }); note('Dark already. We answer questions until late.', cx, cy); });
+  add('Old logbooks', [0, 96, 200, 226], (e, cx, cy) => { sound.play('page', { x: e.clientX }); note('Every question we’ve ever been asked. Most of them were some version of “will people actually remember us?” Yes.', cx, cy, 6500); });
+})();
