@@ -578,6 +578,86 @@ a { color: inherit; }
   .tm-hit::after { display: none; }
 }
 
+/* Scene 7: the logbook. Writing sits on each page through a matrix that matches the page's perspective. */
+.logbook { position: relative; background: #1a120c; padding-top: clamp(4rem, 9vw, 7rem); }
+.log-head, .on-head { width: var(--wrap); margin: 0 auto 2rem; }
+.log-head .display, .on-head .display { max-width: 20ch; }
+.log-how, .on-how { color: var(--mist); margin: 1rem 0 0; max-width: 36rem; line-height: 1.55; }
+.log-stage { width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 520px; --ax: .5; --ay: .6; background: #1a120c; }
+.log-stage .stage-box > * { position: absolute; }
+.log-page { transform-origin: 0 0; container-type: inline-size; pointer-events: none; }
+.log-left { left: 11.39%; top: 39.06%; width: 25.07%; height: 43.95%; transform: matrix(1, -.057, .111, 1, 0, 0); }
+.log-right { left: 37.43%; top: 36.62%; width: 23.44%; height: 42.97%; transform: matrix(1, -.147, .2045, 1, 0, 0); }
+.log-ink { position: absolute; inset: 9% 10% 8% 12%; color: #2b1d10; font-family: var(--serif); mix-blend-mode: multiply; }
+.log-ink .no { font: 400 4.2cqw/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8b6a44; margin: 0 0 6cqw; }
+.log-ink .q { font: italic 400 10.5cqw/1.08 var(--serif); margin: 0; }
+.log-ink .a { font: italic 400 7.1cqw/1.32 var(--serif); margin: 0; }
+.log-ink .sig { font: italic 400 6cqw/1 var(--serif); color: #6d5030; margin: 6cqw 0 0; text-align: right; }
+.log-ink .write { clip-path: inset(0 100% 0 0); animation: write 1.3s cubic-bezier(.5, 0, .3, 1) forwards; }
+.log-ink .write.d2 { animation-delay: .5s; }
+.log-ink .write.d3 { animation-delay: 1.4s; }
+@keyframes write { to { clip-path: inset(0 0 0 0); } }
+.log-ink textarea { pointer-events: auto; width: 100%; height: 58%; resize: none; border: 0; outline: 0; background: repeating-linear-gradient(transparent 0 calc(8.5cqw - 1px), rgba(80, 55, 30, .28) calc(8.5cqw - 1px) 8.5cqw);
+  font: italic 400 6.6cqw/8.5cqw var(--serif); color: #241608; padding: 0; }
+.log-ink textarea::placeholder { color: rgba(60, 40, 20, .45); }
+.log-ink button { pointer-events: auto; margin-top: 4cqw; border: 0; background: none; padding: 0; font: italic 400 7cqw/1 var(--serif); color: #8a3a16; text-decoration: underline; cursor: pointer; }
+.log-tab-label { font: 600 calc(var(--s, 1) * 11px)/1 var(--mono); letter-spacing: .04em; color: #5a4128; text-transform: uppercase; pointer-events: none; transform: rotate(-4deg); white-space: nowrap; display: grid; place-items: center; }
+.log-tab-label.on { color: #a24d22; }
+.log-dim { inset: 0; background: rgba(5, 3, 2, .6); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.logbook.lamp-off .log-dim { opacity: 1; }
+.sc-hit { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+.sc-hit:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 3px; }
+.sc-hit::after { content: attr(data-label); position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 4px); white-space: nowrap; pointer-events: none;
+  font: 400 .66rem/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--fog); background: rgba(13, 20, 18, .85); padding: .4rem .55rem; border-radius: 4px; opacity: 0; transition: opacity .2s, transform .2s; }
+.sc-hit:hover::after, .sc-hit:focus-visible::after { opacity: 1; transform: translate(-50%, -4px); }
+
+/* Scene 8: opening night. Little lantern-carriers walk the street; most of them turn in at yours. */
+.opening { position: relative; background: #0b1124; padding-top: clamp(4rem, 9vw, 7rem); }
+.on-stage { width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 520px; --ax: .5; --ay: .35; background: #0b1124; }
+.on-stage .stage-box > * { position: absolute; }
+.on-walk { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.on-sign { margin: 0; left: 45.9%; top: 55.2%; width: 9.6%; height: 4.9%; display: grid; place-items: center; overflow: hidden; pointer-events: none; }
+.on-sign span { font: italic 400 calc(var(--s, 1) * 26px)/1 var(--serif); color: #f1cf86; text-shadow: 0 0 calc(var(--s, 1) * 10px) rgba(255, 190, 90, .55); white-space: nowrap; }
+.on-glow { pointer-events: none; mix-blend-mode: screen; border-radius: 50%; transition: opacity .5s; }
+.on-lamp { left: 28.5%; top: 52%; width: 11%; height: 17%; background: radial-gradient(closest-side, rgba(255, 210, 130, .7), rgba(255, 170, 70, .2) 50%, transparent); animation: lamp 4s ease-in-out infinite; }
+.opening.lamp-off .on-lamp { opacity: 0; animation: none; }
+.on-house { left: 43%; top: 36%; width: 14%; height: 18%; background: radial-gradient(closest-side, rgba(255, 200, 120, .5), transparent); opacity: 0; }
+.opening.cozy .on-house { opacity: 1; animation: lamp 3s ease-in-out infinite; }
+.on-beam { left: 80%; top: 6%; width: 8%; height: 12%; background: radial-gradient(closest-side, rgba(255, 245, 210, .95), rgba(255, 220, 150, .25) 45%, transparent); opacity: 0; }
+.opening.beam .on-beam { animation: beam-flash 1.6s ease-out; }
+@keyframes beam-flash { 15% { opacity: 1; transform: scale(1.8); } to { opacity: 0; transform: scale(1); } }
+.on-count { position: absolute; z-index: 3; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); margin: 0; padding: .5rem .8rem; border-radius: 99px;
+  background: rgba(10, 14, 30, .75); color: #f1cf86; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(241, 207, 134, .25); }
+
+/* Scene 9: goodnight. */
+.goodnight { position: relative; background: #0f1830; }
+.gn-stage { width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 520px; --ax: .62; --ay: .5; background: #0f1830; }
+.gn-stage .stage-box > * { position: absolute; }
+.gn-glow { left: 61%; top: 34%; width: 22%; height: 34%; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 196, 110, .55), rgba(255, 160, 70, .15) 55%, transparent); animation: lamp 4.5s ease-in-out infinite; transition: opacity .8s; }
+.gn-dark { inset: 0; }
+.goodnight.out .gn-glow { opacity: 0; animation: none; }
+.goodnight .stage-img { transition: filter 1.2s; }
+.goodnight.out .stage-img { filter: saturate(.6) hue-rotate(-10deg) brightness(.42); }
+.gn-zs { left: 52%; top: 12%; width: 10%; height: 20%; pointer-events: none; }
+.gn-zs i { position: absolute; left: 0; bottom: 0; font: italic 400 calc(var(--s, 1) * 46px)/1 var(--serif); color: rgba(233, 235, 230, .8); font-style: italic; animation: zz 3.2s ease-out forwards; }
+@keyframes zz { from { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } to { opacity: 0; transform: translate(calc(var(--s, 1) * 90px), calc(var(--s, 1) * -170px)) scale(1.2); } }
+.gn-copy { position: relative; z-index: 3; text-align: center; max-width: 40rem; margin: 0 auto; padding: 1rem 1.5rem clamp(4rem, 8vw, 6rem); }
+.gn-copy .eyebrow { justify-content: center; }
+.gn-copy .display { font-size: clamp(2.2rem, 4.2vw, 4rem); }
+.gn-how { color: var(--mist); line-height: 1.55; margin: 1rem 0 0; }
+.gn-how a { color: var(--cedar-soft); }
+
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .logbook, .opening { overflow: hidden; }
+  .log-head, .on-head { width: auto; padding: 0 1.5rem; }
+  .log-stage { aspect-ratio: auto; height: calc(100vw * .9); min-height: 0; max-height: 75svh; --ax: .2; --ay: .62; }
+  .on-stage { aspect-ratio: auto; height: calc(100vw * .95); min-height: 0; max-height: 70svh; --ax: .5; --ay: .75; }
+  .goodnight { overflow: hidden; padding-top: 4rem; }
+  .gn-stage { aspect-ratio: auto; height: calc(100vw * 1.05); min-height: 0; max-height: 75svh; --ax: .5; }
+  .sc-hit::after { display: none; }
+}
+
 /* Marquee */
 .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 1.3rem 0; background: var(--ink); }
 .marquee-track { display: flex; gap: 2.2rem; width: max-content; animation: marquee 48s linear infinite; align-items: center; }
