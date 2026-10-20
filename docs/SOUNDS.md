@@ -6,3 +6,4 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **whoosh**: noise through a sweeping bandpass, for wind and curtains.
 - **bell**: five sine partials with long decays, tuned like a ship's bell.
 - **chime**: two short bells a fifth apart.
+- **foghorn**: three detuned sawtooth tones through a lowpass, sagging at the end.
