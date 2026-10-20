@@ -1,0 +1,3 @@
+# Sounds
+
+Every sound is made in the browser with the Web Audio API in `sound.js`. There are no audio files. Sound stays off until the visitor turns it on, and the choice is saved.
