@@ -4,3 +4,4 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **clunk**: a lowpassed noise knock over a falling sine, for levers and switches.
 - **hum**: two rising tones, the lamp warming up.
 - **whoosh**: noise through a sweeping bandpass, for wind and curtains.
+- **bell**: five sine partials with long decays, tuned like a ship's bell.
