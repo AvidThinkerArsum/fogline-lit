@@ -102,3 +102,4 @@ Six paper tabs stick out of the right-hand page. Each is one question; clicking 
 - **The Keeper**: the seventh question, about working outside Seattle.
 - **Lamp**: dims the desk. The quill still works.
 - **Window**: a note that it's dark already.
+- **Old logbooks**: a note about the question everyone really asks.
