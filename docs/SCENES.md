@@ -93,3 +93,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 
 Six paper tabs stick out of the right-hand page. Each is one question; clicking it writes the question on the left page and the answer on the right, a line at a time, as if by quill.
 - **AI?**: "Made with AI. Won't it look generic?"
+- **Time**: how long it takes.
