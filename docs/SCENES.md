@@ -100,3 +100,4 @@ Six paper tabs stick out of the right-hand page. Each is one question; clicking 
 - **Care**: what "any update" covers.
 - **Quill**: opens a lined page for the visitor's own question. "Send it with your note" adds it to the message box of the contact form and scrolls there.
 - **The Keeper**: the seventh question, about working outside Seattle.
+- **Lamp**: dims the desk. The quill still works.
