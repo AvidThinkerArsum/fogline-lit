@@ -10,3 +10,4 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **tick**: six tiny highpassed clicks, a clock or a ruler.
 - **page**: bandpassed noise with a 38 Hz flutter, paper or a pencil.
 - **hoot**: two falling sine notes with a little vibrato, the Keeper.
+- **water**: soft lowpassed noise that swells and settles.
