@@ -8,3 +8,4 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **chime**: two short bells a fifth apart.
 - **foghorn**: three detuned sawtooth tones through a lowpass, sagging at the end.
 - **tick**: six tiny highpassed clicks, a clock or a ruler.
+- **page**: bandpassed noise with a 38 Hz flutter, paper or a pencil.
