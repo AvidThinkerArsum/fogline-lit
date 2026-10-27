@@ -12,3 +12,4 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **hoot**: two falling sine notes with a little vibrato, the Keeper.
 - **water**: soft lowpassed noise that swells and settles.
 - **creak**: a sawtooth through a narrow bandpass with a 23 Hz wobble, a door or rope.
+- **squeak**: three short falling sines, scissors.
