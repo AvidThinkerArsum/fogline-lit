@@ -18,3 +18,5 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 ## The sea
 
 Under everything runs a bed of brown noise, lowpassed, swelling slowly at 0.11 Hz. Turning sound off fades it out and then suspends the audio context, so nothing keeps playing.
+
+Each sound can be panned by where it was clicked (`x`), delayed and made quieter (`gain`).
