@@ -14,3 +14,7 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **creak**: a sawtooth through a narrow bandpass with a 23 Hz wobble, a door or rope.
 - **squeak**: three short falling sines, scissors.
 - **pop**: one quick falling sine, a lid or a drop of paint.
+
+## The sea
+
+Under everything runs a bed of brown noise, lowpassed, swelling slowly at 0.11 Hz. Turning sound off fades it out and then suspends the audio context, so nothing keeps playing.
