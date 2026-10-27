@@ -13,3 +13,4 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **water**: soft lowpassed noise that swells and settles.
 - **creak**: a sawtooth through a narrow bandpass with a 23 Hz wobble, a door or rope.
 - **squeak**: three short falling sines, scissors.
+- **pop**: one quick falling sine, a lid or a drop of paint.
