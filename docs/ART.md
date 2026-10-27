@@ -2,3 +2,4 @@
 
 Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 1024 wide). Overlays are placed in percent of the picture, so they stay put at any screen size.
 - `lighthouse.webp`: Scene 1. The lighthouse at blue hour, the town across the bay, the Keeper on the gallery.
+- `street.webp`: Scene 2. Main Street at 6:40 pm: six grey shops and one with its shutter down.
