@@ -112,3 +112,4 @@ The street from scene 2, now at night. Little figures with lanterns walk along t
 - **Sign**: carries the visitor's name in gold, or Your shop.
 - **Upstairs window**: a warmer glow, someone home.
 - **Lamppost**: turns the street lamp off. They still find the shop.
+- **The Keeper**: says how many came in so far.
