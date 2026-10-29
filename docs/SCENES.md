@@ -114,3 +114,4 @@ The street from scene 2, now at night. Little figures with lanterns walk along t
 - **Lamppost**: turns the street lamp off. They still find the shop.
 - **The Keeper**: says how many came in so far.
 - **Lighthouse**: flashes once, a callback to the first scene.
+- **Door**: a creak and a bell, then the contact form.
