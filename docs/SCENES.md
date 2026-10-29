@@ -115,3 +115,7 @@ The street from scene 2, now at night. Little figures with lanterns walk along t
 - **The Keeper**: says how many came in so far.
 - **Lighthouse**: flashes once, a callback to the first scene.
 - **Door**: a creak and a bell, then the contact form.
+
+## Scene 9 · Goodnight
+
+The last scene before the footer: the Keeper asleep in its armchair. Z's drift up every few seconds while the scene is on screen.
