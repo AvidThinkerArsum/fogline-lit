@@ -113,3 +113,4 @@ The street from scene 2, now at night. Little figures with lanterns walk along t
 - **Upstairs window**: a warmer glow, someone home.
 - **Lamppost**: turns the street lamp off. They still find the shop.
 - **The Keeper**: says how many came in so far.
+- **Lighthouse**: flashes once, a callback to the first scene.
