@@ -107,3 +107,4 @@ Six paper tabs stick out of the right-hand page. Each is one question; clicking 
 ## Scene 8 · Opening night
 
 The street from scene 2, now at night. Little figures with lanterns walk along the cobbles from both sides; most of them turn in at the lit shop in the middle and fade through its door.
+- **Counter**: counts the visitors who went in tonight.
