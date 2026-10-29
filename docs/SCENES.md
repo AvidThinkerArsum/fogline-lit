@@ -111,3 +111,4 @@ The street from scene 2, now at night. Little figures with lanterns walk along t
 - **Grey shops**: each shows the line its website opens with. Clicking one makes everyone walk faster past the grey shops for a few seconds.
 - **Sign**: carries the visitor's name in gold, or Your shop.
 - **Upstairs window**: a warmer glow, someone home.
+- **Lamppost**: turns the street lamp off. They still find the shop.
