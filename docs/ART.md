@@ -11,3 +11,5 @@ Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 102
 - `cabinet.webp`: Scene 3. The display cabinet: seven domes with the demo pages and one empty dome.
 - `workbench.webp`: Scene 4. The workbench, with a pencil drawing of a shop and five tools.
 - `curtain.webp`: Scene 5. The puppet theatre with its velvet curtain and five lanterns.
+
+The pictures are toned down slightly in CSS (`saturate(.82) hue-rotate(-10deg) brightness(.94)`) so they sit together. Anything cut from a picture, like the curtain's drapes, gets the same filter.
