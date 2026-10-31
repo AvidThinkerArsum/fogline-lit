@@ -4,3 +4,4 @@ Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 102
 - `lighthouse.webp`: Scene 1. The lighthouse at blue hour, the town across the bay, the Keeper on the gallery.
 - `street.webp`: Scene 2. Main Street at 6:40 pm: six grey shops and one with its shutter down.
 - `street-lit-shop.webp`: Scene 2. The same shop lit, with feathered edges, laid over the street when the shutter opens. Also the photo on the curtain's page.
+- `street-window.webp`: Scene 2. The shop window behind the shutter.
