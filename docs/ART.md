@@ -8,3 +8,4 @@ Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 102
 - `street-shutter.webp`: Scene 2. The shutter itself, which slides up.
 - `card-1.webp to card-6.webp`: Scene 2. The six grey shop cards in the memory test.
 - `card-yours.webp`: Scene 2. The visitor's card in the memory test, with their name on the sign.
+- `cabinet.webp`: Scene 3. The display cabinet: seven domes with the demo pages and one empty dome.
