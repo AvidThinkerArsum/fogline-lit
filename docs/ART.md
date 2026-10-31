@@ -6,3 +6,4 @@ Every scene is one picture, 1536×1024, saved as WebP at two sizes (full and 102
 - `street-lit-shop.webp`: Scene 2. The same shop lit, with feathered edges, laid over the street when the shutter opens. Also the photo on the curtain's page.
 - `street-window.webp`: Scene 2. The shop window behind the shutter.
 - `street-shutter.webp`: Scene 2. The shutter itself, which slides up.
+- `card-1.webp to card-6.webp`: Scene 2. The six grey shop cards in the memory test.
