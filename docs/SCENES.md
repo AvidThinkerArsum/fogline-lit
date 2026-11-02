@@ -121,3 +121,4 @@ The street from scene 2, now at night. Little figures with lanterns walk along t
 The last scene before the footer: the Keeper asleep in its armchair. Z's drift up every few seconds while the scene is on screen.
 - **The Keeper**: a few more Z's and a sleepy line; the lines change with each click.
 - **Blanket**: tucked in.
+- **Lantern**: turns it down. The room dims and the heading becomes "Goodnight, <name>."
