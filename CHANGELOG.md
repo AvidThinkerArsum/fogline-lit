@@ -39,3 +39,4 @@ What changed in Fogline Lit, oldest first.
 - Ticket machine: dial, crank, coin and stamp.
 - Pointer capture can no longer throw in the street, curtain or ticket machine.
 - 11-02: The logbook picture.
+- 11-02: The logbook: six tabs, six questions, and a quill for your own.
