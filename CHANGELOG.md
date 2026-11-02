@@ -41,3 +41,4 @@ What changed in Fogline Lit, oldest first.
 - 11-02: The logbook picture.
 - 11-02: The logbook: six tabs, six questions, and a quill for your own.
 - 11-02: Short one-word labels on the logbook tabs.
+- 11-02: The opening night picture.
