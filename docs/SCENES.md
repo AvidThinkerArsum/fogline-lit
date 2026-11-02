@@ -122,3 +122,4 @@ The last scene before the footer: the Keeper asleep in its armchair. Z's drift u
 - **The Keeper**: a few more Z's and a sleepy line; the lines change with each click.
 - **Blanket**: tucked in.
 - **Lantern**: turns it down. The room dims and the heading becomes "Goodnight, <name>."
+- **Start your page**: the last link on the page, back up to the form.
