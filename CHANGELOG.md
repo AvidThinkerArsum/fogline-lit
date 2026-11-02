@@ -38,3 +38,4 @@ What changed in Fogline Lit, oldest first.
 - Ticket machine styles: the dial, the paper strip, the ticket.
 - Ticket machine: dial, crank, coin and stamp.
 - Pointer capture can no longer throw in the street, curtain or ticket machine.
+- 11-02: The logbook picture.
