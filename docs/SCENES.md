@@ -11,3 +11,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Bell**: Rings the bell. The Keeper reminds you that a bell is how people remember a place.
 - **Foghorn**: Sounds the horn and pushes the fog back for a moment.
 - **Weathervane**: Turns the wind and sends a gust through the fog.
+- **The Keeper**: The owl. Its eyes follow the cursor and blink; click it for a hint about what's left to find.
