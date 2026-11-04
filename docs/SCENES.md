@@ -8,3 +8,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 
 - **Lamp lever**: Pulls the lamp on or off. The beam, the window glows and the lens all follow it, and the choice is remembered.
 - **The lens**: Spins the beam once round with a flash.
+- **Bell**: Rings the bell. The Keeper reminds you that a bell is how people remember a place.
