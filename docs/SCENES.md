@@ -3,3 +3,7 @@
 Every scene is one picture with buttons laid over it, placed in % of the 1536×1024 picture. This is the list of what each one does.
 
 To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what it does when clicked. Each scene script builds the buttons from its own list.
+
+## Scene 1 · The lighthouse
+
+- **Lamp lever**: Pulls the lamp on or off. The beam, the window glows and the lens all follow it, and the choice is remembered.
