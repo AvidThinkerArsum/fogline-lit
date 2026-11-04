@@ -290,6 +290,63 @@
 </section>
 
 <!-- PROCESS (stacked cards) -->
+<!-- SCENE 4: the workbench. Five tools, five steps of how we build. -->
+<section class="bench" id="bench" aria-labelledby="bench-title">
+  <div class="bench-head wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="display" id="bench-title">Five tools on the bench. <em>You only pick up the first.</em></h2>
+    <p class="bench-how mono">Use each tool on the drawing. Any order. Click the paint as often as you like.</p>
+  </div>
+  <div class="stage bench-stage" id="benchStage">
+    <div class="stage-box" id="benchBox">
+      <img class="stage-img" src="art/workbench.webp" srcset="art/workbench-1024.webp 1024w, art/workbench.webp 1536w" sizes="(max-width: 760px) 140vw, 100vw" width="1536" height="1024" loading="lazy" alt="A cosy workbench under a brass lamp. A pencil drawing of a shop front stands on a wooden rest. On the bench: a cup of tea, a pencil, a wooden set square, three pots of paint, a light bulb, scissors and a red ribbon. The owl sits on a spool of thread; the lighthouse shows through a round window.">
+      <div class="bench-dim" aria-hidden="true"></div>
+      <svg class="bench-fx" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="wash" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+          <clipPath id="signReveal"><rect id="signRevealRect" x="728" y="400" width="0" height="90"/></clipPath>
+          <radialGradient id="winGlow" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#ffd890"/><stop offset=".7" stop-color="#f0a24c"/><stop offset="1" stop-color="#c46a2a"/></radialGradient>
+        </defs>
+        <g class="paint" filter="url(#wash)">
+          <path class="p" d="M690.0 486 L720.5 486 L699.7 521 Q682.4 553 665.0 521 Z"/>
+          <path class="p alt" d="M720.5 486 L751.0 486 L734.4 521 Q717.1 553 699.7 521 Z"/>
+          <path class="p" d="M751.0 486 L781.5 486 L769.1 521 Q751.8 553 734.4 521 Z"/>
+          <path class="p alt" d="M781.5 486 L812.0 486 L803.8 521 Q786.5 553 769.1 521 Z"/>
+          <path class="p" d="M812.0 486 L842.5 486 L838.5 521 Q821.1 553 803.8 521 Z"/>
+          <path class="p alt" d="M842.5 486 L873.0 486 L873.2 521 Q855.9 553 838.5 521 Z"/>
+          <path class="p" d="M873.0 486 L903.5 486 L907.9 521 Q890.6 553 873.2 521 Z"/>
+          <path class="p alt" d="M903.5 486 L934.0 486 L942.6 521 Q925.3 553 907.9 521 Z"/>
+          <path class="p" d="M934.0 486 L964.5 486 L977.3 521 Q960.0 553 942.6 521 Z"/>
+          <path class="p alt" d="M964.5 486 L995.0 486 L1012.0 521 Q994.6 553 977.3 521 Z"/>
+          <rect class="p" x="736" y="414" width="210" height="60" rx="24"/>
+          <rect class="p" x="812" y="553" width="52" height="122"/>
+          <rect class="p alt" x="702" y="636" width="94" height="46"/>
+          <rect class="p alt" x="886" y="636" width="94" height="46"/>
+        </g>
+        <g class="glow">
+          <rect x="702" y="549" width="94" height="78" fill="url(#winGlow)"/>
+          <rect x="886" y="549" width="94" height="78" fill="url(#winGlow)"/>
+          <rect x="818" y="561" width="40" height="52" fill="url(#winGlow)"/>
+        </g>
+        <text class="sign-name" id="benchSign" x="841" y="455" text-anchor="middle" clip-path="url(#signReveal)">Your shop</text>
+        <g class="win-tag" id="winTag">
+          <path d="M733 551 L749 566 L765 551" fill="none"/>
+          <rect x="718" y="566" width="62" height="22" rx="3"/>
+          <text x="749" y="581" text-anchor="middle" id="winTagText">Open</text>
+        </g>
+      </svg>
+    </div>
+    <div class="bench-panel" id="benchPanel" aria-live="polite">
+      <ol class="bench-dots" aria-label="Steps done"><li></li><li></li><li></li><li></li><li></li></ol>
+      <p class="bench-k mono" id="benchK">Five tools · five steps</p>
+      <h3 id="benchH">Pick something up.</h3>
+      <p id="benchP">Everything on this bench is one step of how we build your page. The tea is yours. The rest is ours.</p>
+      <p class="bench-t mono" id="benchT"></p>
+    </div>
+    <div class="bubble" id="benchBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+</section>
+
 <section class="process" id="process">
   <div class="process-head wrap">
     <p class="eyebrow">How it works</p>
@@ -604,5 +661,6 @@
 <script src="fog.js"></script>
 <script src="street.js"></script>
 <script src="cabinet.js"></script>
+<script src="bench.js"></script>
 </body>
 </html>
