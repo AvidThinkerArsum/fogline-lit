@@ -7,3 +7,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 ## Scene 1 · The lighthouse
 
 - **Lamp lever**: Pulls the lamp on or off. The beam, the window glows and the lens all follow it, and the choice is remembered.
+- **The lens**: Spins the beam once round with a flash.
