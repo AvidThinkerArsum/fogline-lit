@@ -16,3 +16,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Logbook**: Lists what the visitor has found so far.
 - **Mooring rope**: A small creak and a note about staying tied to one idea.
 - **Door**: Opens onto the contact form.
+- **Window**: Lights the keeper's room.
