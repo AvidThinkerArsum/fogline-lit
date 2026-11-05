@@ -17,3 +17,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Mooring rope**: A small creak and a note about staying tied to one idea.
 - **Door**: Opens onto the contact form.
 - **Window**: Lights the keeper's room.
+- **Porch lamp**: Flickers on, a small warm light by the door.
