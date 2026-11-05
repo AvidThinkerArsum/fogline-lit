@@ -14,3 +14,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **The Keeper**: The owl. Its eyes follow the cursor and blink; click it for a hint about what's left to find.
 - **Clock**: Tells the visitor how long they have been looking around.
 - **Logbook**: Lists what the visitor has found so far.
+- **Mooring rope**: A small creak and a note about staying tied to one idea.
