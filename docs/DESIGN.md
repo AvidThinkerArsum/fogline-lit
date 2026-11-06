@@ -10,3 +10,7 @@ The mood is blue hour and cozy fog. These are the pieces the whole site is built
 - `--paper-ink`: #17201d, text on paper.
 - `--cedar`: #d0703f, the one warm accent: buttons and links.
 - `--cedar-soft`: #e3956a, the accent on dark backgrounds.
+
+## Type
+
+- Instrument Serif for headlines, often with one italic phrase in cedar.
