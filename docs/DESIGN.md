@@ -2,3 +2,4 @@
 
 The mood is blue hour and cozy fog. These are the pieces the whole site is built from.
 - `--ink`: #0d1412, the darkest background.
+- `--forest`: #131d1a, section backgrounds.
