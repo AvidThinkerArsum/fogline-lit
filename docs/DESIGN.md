@@ -5,3 +5,4 @@ The mood is blue hour and cozy fog. These are the pieces the whole site is built
 - `--forest`: #131d1a, section backgrounds.
 - `--moss`: #24312c, lines and quiet fills.
 - `--fog`: #e9ebe6, text on dark.
+- `--mist`: #a9b4ae, quiet text on dark.
