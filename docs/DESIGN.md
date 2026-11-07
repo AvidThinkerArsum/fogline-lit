@@ -14,3 +14,4 @@ The mood is blue hour and cozy fog. These are the pieces the whole site is built
 ## Type
 
 - Instrument Serif for headlines, often with one italic phrase in cedar.
+- Inter Tight for body text.
