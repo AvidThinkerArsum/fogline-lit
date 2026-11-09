@@ -24,3 +24,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 ## Scene 2 · Main Street
 
 - **Grey shop 1**: Knock and the shop answers with a forgettable line. Its sign just says Welcome to our website.
+- **Grey shop 2**: Another grey sign, another line nobody remembers.
