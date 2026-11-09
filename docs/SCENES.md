@@ -30,3 +30,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Grey shop 5**: The fifth grey shop.
 - **Grey shop 6**: The sixth grey shop. Six in all, so yours stands out.
 - **Shutter**: Drag it up, or tap it. Past 30% it opens and your shop lights up.
+- **Your sign**: Carries the visitor's business name, or Your shop.
