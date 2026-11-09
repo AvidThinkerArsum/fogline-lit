@@ -37,3 +37,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 ## Scene 3 · The cabinet
 
 - **Ondine dome**: Leans in, then opens the Ondine watchmaker page.
+- **Vauclère dome**: Leans in, then opens the Vauclère automaker page.
