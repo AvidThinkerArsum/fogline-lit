@@ -20,3 +20,7 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Porch lamp**: Flickers on, a small warm light by the door.
 - **Rowboat**: Ripples spread on the water under it.
 - **The town**: Town lights come on one by one across the bay.
+
+## Scene 2 · Main Street
+
+- **Grey shop 1**: Knock and the shop answers with a forgettable line. Its sign just says Welcome to our website.
