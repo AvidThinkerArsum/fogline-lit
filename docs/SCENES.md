@@ -38,3 +38,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 
 - **Ondine dome**: Leans in, then opens the Ondine watchmaker page.
 - **Vauclère dome**: Leans in, then opens the Vauclère automaker page.
+- **Vesper dome**: Leans in, then opens the Vesper retreat page.
