@@ -32,3 +32,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Shutter**: Drag it up, or tap it. Past 30% it opens and your shop lights up.
 - **Your sign**: Carries the visitor's business name, or Your shop.
 - **Door**: A note about what happens once someone walks in.
+- **The Keeper**: Explains the memory test that follows.
