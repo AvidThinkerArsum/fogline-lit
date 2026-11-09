@@ -28,3 +28,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Grey shop 3**: The third grey shop. The jokes rotate on each knock.
 - **Grey shop 4**: The fourth grey shop, across the street.
 - **Grey shop 5**: The fifth grey shop.
+- **Grey shop 6**: The sixth grey shop. Six in all, so yours stands out.
