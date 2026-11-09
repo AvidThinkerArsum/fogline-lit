@@ -33,3 +33,7 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Your sign**: Carries the visitor's business name, or Your shop.
 - **Door**: A note about what happens once someone walks in.
 - **The Keeper**: Explains the memory test that follows.
+
+## Scene 3 · The cabinet
+
+- **Ondine dome**: Leans in, then opens the Ondine watchmaker page.
