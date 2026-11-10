@@ -41,3 +41,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Vesper dome**: Leans in, then opens the Vesper retreat page.
 - **Longlight dome**: Leans in, then opens the Longlight wedding barn page.
 - **Thornfield dome**: Leans in, then opens the Thornfield venue page.
+- **Halden dome**: Leans in, then opens the Halden landscaping page.
