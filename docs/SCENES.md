@@ -43,3 +43,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Thornfield dome**: Leans in, then opens the Thornfield venue page.
 - **Halden dome**: Leans in, then opens the Halden landscaping page.
 - **Fernwright dome**: Leans in, then opens the Fernwright remodeling page.
+- **Empty dome**: Shows the visitor's name on the card, and the first-five-clients offer.
