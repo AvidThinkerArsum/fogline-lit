@@ -45,3 +45,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Fernwright dome**: Leans in, then opens the Fernwright remodeling page.
 - **Empty dome**: Shows the visitor's name on the card, and the first-five-clients offer.
 - **Cabinet lamp**: Switches the cabinet dark: same pages, nobody can see them.
+- **The Keeper**: A note that every page in the cabinet is real and clickable.
