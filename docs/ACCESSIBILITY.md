@@ -3,3 +3,4 @@
 - Every clickable part is a real `<button>` with an `aria-label`, so it can be reached with the keyboard.
 - Keyboard focus shows a cedar outline.
 - The Keeper's notes are a `role="status"` region, so screen readers hear them.
+- Every scene picture has a full description in its `alt` text.
