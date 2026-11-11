@@ -24,3 +24,5 @@ One easing everywhere: `cubic-bezier(.2, .7, .1, 1)`, fast out and a long settle
 ## Phones
 
 At 760 px wide, or any screen taller than 6:5, every scene switches to a stacked layout: words first, then the picture, cropped around what you can click.
+
+Every scene is checked at desktop, a tall window, and a 375 px phone before it ships.
