@@ -4,3 +4,4 @@
 - Keyboard focus shows a cedar outline.
 - The Keeper's notes are a `role="status"` region, so screen readers hear them.
 - Every scene picture has a full description in its `alt` text.
+- Overlays that only decorate are `aria-hidden`.
