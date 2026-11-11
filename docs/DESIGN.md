@@ -16,3 +16,7 @@ The mood is blue hour and cozy fog. These are the pieces the whole site is built
 - Instrument Serif for headlines, often with one italic phrase in cedar.
 - Inter Tight for body text.
 - JetBrains Mono, small and spaced out, for labels and eyebrows.
+
+## Motion
+
+One easing everywhere: `cubic-bezier(.2, .7, .1, 1)`, fast out and a long settle.
