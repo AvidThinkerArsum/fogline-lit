@@ -5,3 +5,4 @@
 - The Keeper's notes are a `role="status"` region, so screen readers hear them.
 - Every scene picture has a full description in its `alt` text.
 - Overlays that only decorate are `aria-hidden`.
+- Sound is off by default and never starts on its own.
