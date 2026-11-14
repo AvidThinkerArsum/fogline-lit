@@ -58,3 +58,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Green paint**: Step 3 again: paints the shop green. Unlimited rounds.
 - **Bulb**: Step 4, we launch: lights the shop windows.
 - **Scissors**: Step 5, we keep it sharp: each snip swaps the sign hanging in the window.
+- **Lamp**: Turns the bench lamp off and on.
