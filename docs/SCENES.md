@@ -55,3 +55,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Pencil**: Step 2, we draft: writes the visitor's name on the shop's sign.
 - **Rust paint**: Step 3, we refine: paints the shop rust.
 - **Blue paint**: Step 3 again: paints the shop blue.
+- **Green paint**: Step 3 again: paints the shop green. Unlimited rounds.
