@@ -56,3 +56,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Rust paint**: Step 3, we refine: paints the shop rust.
 - **Blue paint**: Step 3 again: paints the shop blue.
 - **Green paint**: Step 3 again: paints the shop green. Unlimited rounds.
+- **Bulb**: Step 4, we launch: lights the shop windows.
