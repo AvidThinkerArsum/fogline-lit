@@ -60,3 +60,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Scissors**: Step 5, we keep it sharp: each snip swaps the sign hanging in the window.
 - **Lamp**: Turns the bench lamp off and on.
 - **The Keeper**: Sits on the thread spool: every page is stitched by hand.
+- **Round window**: The lighthouse from the top of the page, seen from the bench.
