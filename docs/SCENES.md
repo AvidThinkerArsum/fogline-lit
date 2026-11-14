@@ -47,3 +47,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Cabinet lamp**: Switches the cabinet dark: same pages, nobody can see them.
 - **The Keeper**: A note that every page in the cabinet is real and clickable.
 - **Cabinet door**: A creak and a note: nothing in here is a mock-up.
+- **Window**: Blue hour, the time we like to ship.
