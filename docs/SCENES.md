@@ -62,3 +62,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **The Keeper**: Sits on the thread spool: every page is stitched by hand.
 - **Round window**: The lighthouse from the top of the page, seen from the bench.
 - **Set square**: A note about the grid under every page.
+- **Brushes**: Points back at the paint pots that work.
