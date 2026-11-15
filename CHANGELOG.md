@@ -1,3 +1,4 @@
 # Changelog
 
 What changed in Fogline Lit, oldest first.
+- 11-03: Started Fogline Lit from the current Fogline site.
