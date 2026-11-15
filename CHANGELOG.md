@@ -5,3 +5,4 @@ What changed in Fogline Lit, oldest first.
 - 11-09: Added the blue-hour lighthouse picture.
 - 11-16: Removed the WebGL mountain flight from the hero.
 - 11-21: Hero markup: the lighthouse, the name box and the parts counter.
+- 11-29: Hero styles: the picture fills the screen; glows, labels and a phone layout.
