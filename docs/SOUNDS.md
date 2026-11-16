@@ -24,3 +24,4 @@ Each sound can be panned by where it was clicked (`x`), delayed and made quieter
 ## Which scene uses what
 
 The last three scenes reuse the same sounds:
+- **Logbook**: `page` three times as the ink goes on, `chime` when a question is sent, `hoot`, `clunk` for the lamp.
