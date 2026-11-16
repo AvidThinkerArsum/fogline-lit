@@ -16,3 +16,5 @@ The pictures are toned down slightly in CSS (`saturate(.82) hue-rotate(-10deg) b
 - `logbook.webp`: Scene 7. An open leather logbook with six paper tabs, the brass lamp, the quill and the owl.
 - `opening-night.webp`: Scene 8. Main Street at night as a diorama, one shop lit, the lighthouse on the hill.
 - `goodnight.webp`: Scene 9. The owl asleep in a green armchair under a knitted blanket, a lantern on the side table.
+
+The logbook's writing sits on the pages through a CSS `matrix()` skew per page, measured from the page corners in the picture, so the ink follows the paper's perspective.
