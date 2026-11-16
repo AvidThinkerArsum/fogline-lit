@@ -45,3 +45,4 @@ What changed in Fogline Lit, oldest first.
 - 11-02: Opening night: walkers, the gold sign and the door to the form.
 - 11-02: Bigger walkers, and the lighthouse kept in view.
 - 11-02: The goodnight picture.
+- 11-16: Goodnight: Z's, the lantern and a goodnight by name.
