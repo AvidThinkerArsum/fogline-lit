@@ -10,3 +10,7 @@
 - The business name box is a labelled form field with a length limit.
 - Nothing needs a hover: every label also works on tap.
 - Text over pictures sits on a solid or blurred panel for contrast.
+
+## The last three scenes
+
+- Every logbook tab is a button whose label is the whole question, so a screen reader hears the question, not "AI?".
