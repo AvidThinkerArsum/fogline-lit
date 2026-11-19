@@ -9,3 +9,4 @@ What changed in Fogline Lit, oldest first.
 - 12-04: Fog you can wipe away, a turning beam, and 14 parts to find.
 - 12-09: Sound, made in the browser, off until the visitor turns it on.
 - 12-13: README for Fogline Lit.
+- 12-15: Tall screens get the stacked hero layout.
