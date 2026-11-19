@@ -18,3 +18,4 @@ What changed in Fogline Lit, oldest first.
 - 12-16: Main Street: knock on the shops, drag up the shutter, take the memory test.
 - 12-16: The business name can be cleared.
 - 12-16: Main Street goes back to Your shop when the name is cleared.
+- 12-16: The headline returns to plain text once its letters have condensed.
