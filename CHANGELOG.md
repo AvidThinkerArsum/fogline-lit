@@ -12,3 +12,4 @@ What changed in Fogline Lit, oldest first.
 - 12-15: Tall screens get the stacked hero layout.
 - 11-24: Main Street pictures.
 - 11-27: Shop cards for the memory test.
+- 12-01: fog.js, a fog module any scene can use.
