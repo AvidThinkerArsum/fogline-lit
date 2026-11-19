@@ -14,3 +14,4 @@ What changed in Fogline Lit, oldest first.
 - 11-27: Shop cards for the memory test.
 - 12-01: fog.js, a fog module any scene can use.
 - 12-06: Main Street markup: six grey shops and yours.
+- 12-11: Main Street styles.
