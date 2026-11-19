@@ -15,3 +15,4 @@ What changed in Fogline Lit, oldest first.
 - 12-01: fog.js, a fog module any scene can use.
 - 12-06: Main Street markup: six grey shops and yours.
 - 12-11: Main Street styles.
+- 12-16: Main Street: knock on the shops, drag up the shutter, take the memory test.
