@@ -11,3 +11,4 @@ What changed in Fogline Lit, oldest first.
 - 12-13: README for Fogline Lit.
 - 12-15: Tall screens get the stacked hero layout.
 - 11-24: Main Street pictures.
+- 11-27: Shop cards for the memory test.
