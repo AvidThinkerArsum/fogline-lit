@@ -6,3 +6,4 @@ What changed in Fogline Lit, oldest first.
 - 11-16: Removed the WebGL mountain flight from the hero.
 - 11-21: Hero markup: the lighthouse, the name box and the parts counter.
 - 11-29: Hero styles: the picture fills the screen; glows, labels and a phone layout.
+- 12-04: Fog you can wipe away, a turning beam, and 14 parts to find.
