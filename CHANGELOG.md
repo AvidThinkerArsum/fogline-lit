@@ -20,3 +20,4 @@ What changed in Fogline Lit, oldest first.
 - 12-16: Main Street goes back to Your shop when the name is cleared.
 - 12-16: The headline returns to plain text once its letters have condensed.
 - 12-16: Sound off silences the sea as well.
+- 12-17: The cabinet picture.
