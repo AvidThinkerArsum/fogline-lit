@@ -18,3 +18,5 @@ python3 -m http.server 4173
 - Sound is synthesised in the browser (`sound.js`), so there are no audio files. It stays off until the visitor turns it on.
 - The business name typed into the hero is kept in `localStorage` (`fogline-name`), so later scenes can use it.
 - The contact form posts to FormSubmit (formsubmit.co). Prices, the Care fee and the guarantees are drafts.
+
+More: [the clickable parts of every scene](docs/SCENES.md) and [the changelog](CHANGELOG.md).
