@@ -15,3 +15,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 ## Scene 7 · The logbook
 
 - [ ] All six tabs write their question and answer, and the answer fits the page.
+- [ ] The quill's question lands in the form's message box.
