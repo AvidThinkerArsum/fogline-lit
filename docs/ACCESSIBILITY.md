@@ -15,3 +15,4 @@
 
 - Every logbook tab is a button whose label is the whole question, so a screen reader hears the question, not "AI?".
 - The quill's page is a labelled text box, and the questions also live as plain text in the FAQ below.
+- The opening night walkers are drawn on a canvas hidden from screen readers; the counter is a live region instead.
