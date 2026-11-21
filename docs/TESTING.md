@@ -11,3 +11,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The visitor's name shows wherever the scene uses it, and clearing it puts the default back.
 - [ ] No errors in the console.
 - [ ] The live site is checked once it has deployed.
+
+## Scene 7 · The logbook
+
+- [ ] All six tabs write their question and answer, and the answer fits the page.
