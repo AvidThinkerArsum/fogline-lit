@@ -17,3 +17,4 @@
 - The quill's page is a labelled text box, and the questions also live as plain text in the FAQ below.
 - The opening night walkers are drawn on a canvas hidden from screen readers; the counter is a live region instead.
 - With reduced motion on, the walkers and the drifting Z's don't run at all.
+- The door and the goodnight link both go to the same contact form, so neither is the only way there.
