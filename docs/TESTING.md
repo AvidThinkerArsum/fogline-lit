@@ -18,3 +18,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The quill's question lands in the form's message box.
 - [ ] On a phone, both pages and all six tabs are in view.
 - [ ] The lamp dims and comes back.
+
+## Scene 8 · Opening night
+
+- [ ] Walkers appear from both sides and the counter goes up.
