@@ -35,34 +35,56 @@
 
 <main id="main">
 
-<!-- HERO -->
+<!-- HERO: the lighthouse. One picture, with light, fog, sound and the Keeper layered on in code. -->
 <section class="hero" id="top">
- <div class="hero-stage">
-  <canvas class="hero-canvas" id="fog" aria-hidden="true"></canvas>
-  <div class="hero-fallback" aria-hidden="true"></div>
+  <div class="scene" id="scene">
+    <div class="scene-box">
+      <img class="scene-img" src="art/lighthouse.webp" srcset="art/lighthouse-1024.webp 1024w, art/lighthouse.webp 1536w" sizes="(max-width: 760px) 200vw, 100vw" width="1536" height="1024" fetchpriority="high" alt="A small white lighthouse on a mossy rock at blue hour. An owl sits on its gallery, a rowboat is tied below, and a fishing town glows faintly across the water in the fog.">
+      <svg class="scene-fx" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="gWarm"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".95"/><stop offset=".35" stop-color="#f2a85f" stop-opacity=".45"/><stop offset="1" stop-color="#d0703f" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gIris" cx=".45" cy=".4"><stop offset="0" stop-color="#f0b458"/><stop offset=".7" stop-color="#c17723"/><stop offset="1" stop-color="#7a4612"/></radialGradient>
+        </defs>
+        <ellipse class="fx-lens" cx="1197" cy="262" rx="150" ry="120" fill="url(#gWarm)"/>
+        <ellipse class="fx-wall" cx="1097" cy="452" rx="70" ry="55" fill="url(#gWarm)"/>
+        <ellipse class="fx-window" cx="997" cy="508" rx="48" ry="58" fill="url(#gWarm)"/>
+        <g class="fx-town" fill="url(#gWarm)">
+          <circle cx="557" cy="573" r="14"/><circle cx="584" cy="571" r="12"/><circle cx="624" cy="572" r="13"/><circle cx="683" cy="597" r="12"/><circle cx="755" cy="599" r="14"/><circle cx="714" cy="536" r="10"/><circle cx="799" cy="540" r="10"/><circle cx="642" cy="604" r="9"/><circle cx="461" cy="583" r="8"/>
+        </g>
+        <g class="fx-eyes">
+          <g class="eye" data-cx="1009" data-cy="249"><circle cx="1009" cy="249" r="5.2" fill="url(#gIris)"/><circle class="pupil" cx="1009" cy="249" r="2.7" fill="#120a05"/><circle class="glint" cx="1007.6" cy="247.4" r=".9" fill="#fff6e0"/><ellipse class="lid" cx="1009" cy="249" rx="6.6" ry="6.6" fill="#b49a84"/></g>
+          <g class="eye" data-cx="1038" data-cy="250"><circle cx="1038" cy="250" r="5.2" fill="url(#gIris)"/><circle class="pupil" cx="1038" cy="250" r="2.7" fill="#120a05"/><circle class="glint" cx="1036.6" cy="248.4" r=".9" fill="#fff6e0"/><ellipse class="lid" cx="1038" cy="250" rx="6.6" ry="6.6" fill="#b49a84"/></g>
+        </g>
+        <g class="fx-ripples"></g>
+      </svg>
+    </div>
+    <canvas class="fog" id="fog" aria-hidden="true"></canvas>
+    <div class="scene-box hits" id="hits"></div>
+  </div>
+
   <div class="hero-inner">
     <p class="eyebrow reveal">A landing page studio · Seattle, Bellevue, Redmond &amp; Woodinville</p>
     <h1 class="hero-title reveal">
       <span>Most websites</span>
       <span>are lost in <em>the fog.</em></span>
-      <span class="lift">Yours won't be.</span>
+      <span class="lift"><b class="yours" id="yours">Yours</b> won't be.</span>
     </h1>
-    <p class="hero-sub reveal">Fogline pairs frontier AI with old-fashioned craft to build the kind of landing page that used to take an agency three months and a five-figure invoice — for a small business, in as little as a day.</p>
-    <div class="hero-cta reveal">
-      <a class="btn" href="#start">Start your page <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="#work">Open the work</a>
-    </div>
+    <p class="hero-sub reveal">We build small businesses the kind of landing page people remember: the one light on the shore.</p>
+    <form class="namebox reveal" id="namebox" autocomplete="off">
+      <label for="bizname" class="mono">Your business name</label>
+      <div class="namebox-row">
+        <input id="bizname" name="bizname" maxlength="28" placeholder="e.g. Halden Coffee" spellcheck="false">
+        <button class="btn" type="submit">Light it up</button>
+      </div>
+    </form>
+    <p class="hero-how mono reveal">Then click anything on the lighthouse. Wipe the fog with your cursor.</p>
   </div>
+
   <div class="hero-foot">
-    <span class="mono">47.6062° N, 122.3321° W</span>
-    <span class="scroll-cue mono" aria-hidden="true">Scroll to rise above the fog</span>
+    <span class="mono found" id="found" aria-live="polite">Found 0 of 12</span>
+    <button class="mono sound-toggle" id="soundToggle" type="button" aria-pressed="false">Sound off</button>
   </div>
-  <div class="hero-above" aria-hidden="true">
-    <p class="mono">Above the fog line</p>
-    <p class="above-line">Everything is <em>clear.</em></p>
-    <p class="above-sub">That's what a great page does for your business.</p>
-  </div>
- </div>
+  <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><p></p></div>
 </section>
 
 <!-- MARQUEE -->
@@ -527,6 +549,8 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
+<script src="sound.js"></script>
 <script src="main.js"></script>
+<script src="scene.js"></script>
 </body>
 </html>
