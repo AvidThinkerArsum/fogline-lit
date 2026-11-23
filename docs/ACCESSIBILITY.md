@@ -8,3 +8,4 @@
 - Sound is off by default and never starts on its own.
 - `prefers-reduced-motion` skips the lean-ins and the letter effects.
 - The business name box is a labelled form field with a length limit.
+- Nothing needs a hover: every label also works on tap.
