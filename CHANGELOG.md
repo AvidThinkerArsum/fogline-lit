@@ -28,3 +28,4 @@ What changed in Fogline Lit, oldest first.
 - The workbench: phones no longer scroll sideways.
 - The workbench: a bigger pencil to tap.
 - The workbench: the pencil animation never draws a negative width.
+- The curtain picture.
