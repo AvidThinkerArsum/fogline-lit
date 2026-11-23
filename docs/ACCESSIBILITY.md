@@ -6,3 +6,4 @@
 - Every scene picture has a full description in its `alt` text.
 - Overlays that only decorate are `aria-hidden`.
 - Sound is off by default and never starts on its own.
+- `prefers-reduced-motion` skips the lean-ins and the letter effects.
