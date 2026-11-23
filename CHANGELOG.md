@@ -26,3 +26,4 @@ What changed in Fogline Lit, oldest first.
 - 12-17: Cabinet: click a dome to step inside a live page.
 - 12-17: The workbench: five tools, five steps.
 - The workbench: phones no longer scroll sideways.
+- The workbench: a bigger pencil to tap.
