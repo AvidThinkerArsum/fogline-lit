@@ -9,3 +9,4 @@
 - `prefers-reduced-motion` skips the lean-ins and the letter effects.
 - The business name box is a labelled form field with a length limit.
 - Nothing needs a hover: every label also works on tap.
+- Text over pictures sits on a solid or blurred panel for contrast.
