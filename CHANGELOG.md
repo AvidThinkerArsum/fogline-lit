@@ -29,3 +29,4 @@ What changed in Fogline Lit, oldest first.
 - The workbench: a bigger pencil to tap.
 - The workbench: the pencil animation never draws a negative width.
 - The curtain picture.
+- The curtain: pull the cord, light the stage.
