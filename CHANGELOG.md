@@ -27,3 +27,4 @@ What changed in Fogline Lit, oldest first.
 - 12-17: The workbench: five tools, five steps.
 - The workbench: phones no longer scroll sideways.
 - The workbench: a bigger pencil to tap.
+- The workbench: the pencil animation never draws a negative width.
