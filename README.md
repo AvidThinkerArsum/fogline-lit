@@ -21,3 +21,4 @@ python3 -m http.server 4173
 - The contact form posts to FormSubmit (formsubmit.co). Prices, the Care fee and the guarantees are drafts.
 
 More: [the clickable parts of every scene](docs/SCENES.md) and [the changelog](CHANGELOG.md).
+Also: [sounds](docs/SOUNDS.md), [pictures](docs/ART.md), [design notes](docs/DESIGN.md) and [accessibility](docs/ACCESSIBILITY.md).
