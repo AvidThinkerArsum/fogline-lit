@@ -30,3 +30,4 @@ What changed in Fogline Lit, oldest first.
 - The workbench: the pencil animation never draws a negative width.
 - The curtain picture.
 - The curtain: pull the cord, light the stage.
+- Curtain styles: drapes cut from the picture, a page that builds itself.
