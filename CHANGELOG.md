@@ -31,3 +31,4 @@ What changed in Fogline Lit, oldest first.
 - The curtain picture.
 - The curtain: pull the cord, light the stage.
 - Curtain styles: drapes cut from the picture, a page that builds itself.
+- The curtain: the page stays clear of the gathered drapes.
