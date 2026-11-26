@@ -79,3 +79,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 ## Scene 6 · The ticket machine
 
 - **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
+- **Crank**: drag it round to print, one line for every sixth of a turn. A click prints three lines.
