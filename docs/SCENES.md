@@ -75,3 +75,7 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Lantern 5**: lights the stage's page part 5, one clear button: Book a visit, gently pulsing. Click again to put it out.
 - **The Keeper**: counts the lanterns still dark.
 - **All five lit**: a bell, and a link to the contact form.
+
+## Scene 6 · The ticket machine
+
+- **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
