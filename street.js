@@ -131,7 +131,7 @@
   shutterHit.addEventListener('pointerdown', (e) => {
     if (open) return;
     drag = { y: e.clientY, from: lift, h: shutterHit.clientHeight * .72, moved: false };
-    shutterHit.setPointerCapture(e.pointerId);
+    try { shutterHit.setPointerCapture(e.pointerId); } catch (err) {}
     shutterWell.classList.add('moving');
   });
   shutterHit.addEventListener('pointermove', (e) => {

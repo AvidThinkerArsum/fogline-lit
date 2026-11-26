@@ -50,7 +50,7 @@
   tassel.type = 'button'; tassel.className = 'cur-hit tassel'; tassel.style.cssText = pct(1128, 262, 80, 380);
   tassel.setAttribute('aria-label', 'Pull the tassel to open the curtain');
   let startY = null, moved = false;
-  tassel.addEventListener('pointerdown', (e) => { startY = e.clientY; moved = false; tassel.setPointerCapture(e.pointerId); });
+  tassel.addEventListener('pointerdown', (e) => { startY = e.clientY; moved = false; try { tassel.setPointerCapture(e.pointerId); } catch (err) {} });
   tassel.addEventListener('pointermove', (e) => {
     if (startY === null || open) return;
     const dy = e.clientY - startY;
