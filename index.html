@@ -456,6 +456,44 @@
 </section>
 
 <!-- PRICING -->
+<!-- SCENE 6: the ticket machine. Pick a plan on the dial, turn the crank, read every line. -->
+<section class="tm" id="ticket" aria-labelledby="tm-title">
+  <div class="tm-head">
+    <p class="eyebrow">The ticket machine</p>
+    <h2 class="display" id="tm-title">Turn the crank. <em>Read every line.</em></h2>
+    <p class="tm-how">Pick a plan on the dial, then turn the handle to print the price, itemized. Drop a coin in for Care. Stamp it when you like what you see.</p>
+  </div>
+  <div class="stage tm-stage" id="tmStage">
+    <div class="stage-box" id="tmBox">
+      <img class="stage-img" src="art/ticket-machine.webp" srcset="art/ticket-machine-1024.webp 1024w, art/ticket-machine.webp 1536w" sizes="(max-width: 760px) 170vw, 100vw" width="1536" height="1024" loading="lazy" alt="A green and brass ticket machine on a worn desk under a lamp. It has a round dial, a hand crank, a coin slot, a rubber stamp and a small bulb; a paper ticket curls out of its slot. The owl sits on top with its lantern.">
+      <div class="tm-dim" aria-hidden="true"></div>
+      <svg class="tm-fx" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="dialFace" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="#e6ae76"/><stop offset=".75" stop-color="#e0a56c"/><stop offset="1" stop-color="#c58d55"/></radialGradient>
+          <radialGradient id="bulbGlow"><stop offset="0" stop-color="#fff1c2"/><stop offset=".35" stop-color="#ffc861" stop-opacity=".8"/><stop offset="1" stop-color="#ff9d2e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="972" cy="578" r="91" fill="url(#dialFace)"/>
+        <circle cx="972" cy="578" r="91" fill="none" stroke="rgba(90,50,20,.35)" stroke-width="5"/>
+        <g class="dial-marks">
+          <path d="M911 541 l-10 -6 M1033 541 l10 -6 M972 506 v-12" />
+          <text x="928" y="606" text-anchor="middle" class="dial-l" id="dialL">LANDING</text>
+          <text x="1016" y="606" text-anchor="middle" class="dial-r" id="dialR">FLAGSHIP</text>
+          <text x="972" y="644" text-anchor="middle" class="dial-price" id="dialPrice">$3,370</text>
+        </g>
+        <g class="needle" id="needle"><path d="M972 578 L972 506" stroke="#6b4a24" stroke-width="5" stroke-linecap="round"/><path d="M972 578 L972 596" stroke="#6b4a24" stroke-width="7" stroke-linecap="round"/><circle cx="972" cy="578" r="10" fill="#b8893f" stroke="#6b4a24" stroke-width="2"/></g>
+        <circle class="bulb-glow" cx="866" cy="335" r="90" fill="url(#bulbGlow)"/>
+      </svg>
+      <div class="tm-paper" id="tmPaper" aria-hidden="true"></div>
+      <p class="tm-stamp-ink" id="tmInk" aria-hidden="true"></p>
+    </div>
+    <div class="bubble" id="tmBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+  <div class="tm-receipt" id="tmReceipt" aria-live="polite">
+    <div class="tm-ticket" id="tmTicket"><p class="tm-empty">Your ticket prints here. Turn the crank.</p></div>
+    <a class="btn tm-cta" id="tmCta" href="#start" data-preset="landing" hidden>Start with Landing →</a>
+  </div>
+</section>
+
 <section class="pricing" id="pricing">
   <div class="wrap">
     <div class="section-head">
@@ -697,5 +735,6 @@
 <script src="cabinet.js"></script>
 <script src="bench.js"></script>
 <script src="curtain.js"></script>
+<script src="ticket.js"></script>
 </body>
 </html>
