@@ -80,3 +80,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 
 - **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
 - **Crank**: drag it round to print, one line for every sixth of a turn. A click prints three lines.
+- **Paper strip**: grows out of the slot as the ticket prints, with faint lines of type on it. It is cut from the picture itself so the colour matches.
