@@ -87,3 +87,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Stamp**: once the ticket is printed, stamps it Reserved with the visitor's name and shows the Start button for that plan.
 - **Card slot**: a note for a different budget, linking to the form.
 - **The Keeper**: a note about agency prices.
+- **Lamp**: turns the lamp off: the prices are still there in the dark.
