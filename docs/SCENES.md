@@ -82,3 +82,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Crank**: drag it round to print, one line for every sixth of a turn. A click prints three lines.
 - **Paper strip**: grows out of the slot as the ticket prints, with faint lines of type on it. It is cut from the picture itself so the colour matches.
 - **Ticket**: the readable copy beside the machine, line for line the same as the pricing section.
+- **Bulb**: glows while the machine prints.
