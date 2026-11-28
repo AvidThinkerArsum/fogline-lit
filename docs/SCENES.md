@@ -85,3 +85,4 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 - **Bulb**: glows while the machine prints.
 - **Coin slot**: adds or removes Care, $54 a month.
 - **Stamp**: once the ticket is printed, stamps it Reserved with the visitor's name and shows the Start button for that plan.
+- **Card slot**: a note for a different budget, linking to the form.
