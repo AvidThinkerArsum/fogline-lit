@@ -5,3 +5,4 @@ The ticket machine and the pricing section print the same lines. This is what ea
 ## Landing ($3,370)
 
 - **Discovery & positioning, $480**: a call, a questionnaire, and a one-page brief on who the page is for and what it must make them do.
+- **Copywriting, $860**: every word on the page, written for your customers in your voice, with two rounds of edits included and more if needed.
