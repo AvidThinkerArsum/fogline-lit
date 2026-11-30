@@ -30,3 +30,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 
 - [ ] Z's drift up only while the scene is on screen.
 - [ ] The lantern dims the room and changes the heading, and turns it back.
+- [ ] The heading never covers the armchair.
