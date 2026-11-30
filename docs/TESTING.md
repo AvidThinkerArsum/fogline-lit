@@ -22,3 +22,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 ## Scene 8 · Opening night
 
 - [ ] Walkers appear from both sides and the counter goes up.
+- [ ] The sign shows the visitor's name, and Your shop once it is cleared.
