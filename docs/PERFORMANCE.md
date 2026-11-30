@@ -9,3 +9,7 @@
 - Scene scripts only add buttons once, from a list, when the page loads.
 - Overlays are placed in percent of the picture, so nothing is measured on every frame.
 - The target: the first screen readable in under two seconds on a phone.
+
+## The last three scenes
+
+- The opening night canvas only draws while the scene is on screen, and stops entirely with reduced motion.
