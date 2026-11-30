@@ -29,3 +29,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 ## Scene 9 · Goodnight
 
 - [ ] Z's drift up only while the scene is on screen.
+- [ ] The lantern dims the room and changes the heading, and turns it back.
