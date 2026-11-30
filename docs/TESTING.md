@@ -25,3 +25,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The sign shows the visitor's name, and Your shop once it is cleared.
 - [ ] The lighthouse stays in view at every size.
 - [ ] The door scrolls to the form.
+
+## Scene 9 · Goodnight
+
+- [ ] Z's drift up only while the scene is on screen.
