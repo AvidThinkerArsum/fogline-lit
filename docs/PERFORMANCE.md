@@ -13,3 +13,4 @@
 ## The last three scenes
 
 - The opening night canvas only draws while the scene is on screen, and stops entirely with reduced motion.
+- Its resolution is capped at twice the screen's pixels.
