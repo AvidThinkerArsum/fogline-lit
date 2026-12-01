@@ -15,3 +15,4 @@
 - The opening night canvas only draws while the scene is on screen, and stops entirely with reduced motion.
 - Its resolution is capped at twice the screen's pixels.
 - The Z's are made only while the goodnight scene is visible, and each removes itself.
+- All three pictures load lazily, with a 1024-pixel version for phones.
