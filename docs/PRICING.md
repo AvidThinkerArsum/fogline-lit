@@ -8,3 +8,4 @@ The ticket machine and the pricing section print the same lines. This is what ea
 - **Copywriting, $860**: every word on the page, written for your customers in your voice, with two rounds of edits included and more if needed.
 - **Art direction & imagery, $1,140**: your photos made to shine, or new images made for you, all in one look.
 - **Build, motion & mobile, $690**: the page itself, one signature motion moment, tested on phones first.
+- **Launch, search & analytics, $200**: your domain, search basics, analytics and a contact form to your inbox.
