@@ -9,3 +9,7 @@ The ticket machine and the pricing section print the same lines. This is what ea
 - **Art direction & imagery, $1,140**: your photos made to shine, or new images made for you, all in one look.
 - **Build, motion & mobile, $690**: the page itself, one signature motion moment, tested on phones first.
 - **Launch, search & analytics, $200**: your domain, search basics, analytics and a contact form to your inbox.
+
+## Flagship ($8,140)
+
+- **Discovery & brand positioning, $920**: everything in Landing's discovery, plus positioning against your nearest competitors.
