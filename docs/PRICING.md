@@ -13,3 +13,4 @@ The ticket machine and the pricing section print the same lines. This is what ea
 ## Flagship ($8,140)
 
 - **Discovery & brand positioning, $920**: everything in Landing's discovery, plus positioning against your nearest competitors.
+- **Long-form copy, 5 pages, $1,640**: up to five pages of copy, with two headline versions to test.
