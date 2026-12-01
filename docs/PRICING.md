@@ -15,3 +15,4 @@ The ticket machine and the pricing section print the same lines. This is what ea
 - **Discovery & brand positioning, $920**: everything in Landing's discovery, plus positioning against your nearest competitors.
 - **Long-form copy, 5 pages, $1,640**: up to five pages of copy, with two headline versions to test.
 - **Identity, art direction & imagery, $2,380**: a small identity (wordmark, palette, type) and a full image set across every page.
+- **Interactive centerpiece & build, $2,160**: one scene people play with, like the ones on this site, and the build around it.
