@@ -18,3 +18,7 @@ The ticket machine and the pricing section print the same lines. This is what ea
 - **Interactive centerpiece & build, $2,160**: one scene people play with, like the ones on this site, and the build around it.
 - **Integrations & conversion setup, $540**: booking, payments or a CRM, wired in and tested.
 - **Launch, search & analytics, $500**: launch across five pages, search basics and analytics.
+
+## Care ($54 a month)
+
+Hosting, security and speed upkeep, and any update you ask for, usually within a business day. Cancel any time.
