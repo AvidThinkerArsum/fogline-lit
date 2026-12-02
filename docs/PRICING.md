@@ -17,3 +17,4 @@ The ticket machine and the pricing section print the same lines. This is what ea
 - **Identity, art direction & imagery, $2,380**: a small identity (wordmark, palette, type) and a full image set across every page.
 - **Interactive centerpiece & build, $2,160**: one scene people play with, like the ones on this site, and the build around it.
 - **Integrations & conversion setup, $540**: booking, payments or a CRM, wired in and tested.
+- **Launch, search & analytics, $500**: launch across five pages, search basics and analytics.
