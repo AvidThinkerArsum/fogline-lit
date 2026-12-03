@@ -1,3 +1,4 @@
 # How we write
 
 The words on this site follow a few rules. Client pages follow the same ones.
+- Say what the business does in the first line. No riddles.
