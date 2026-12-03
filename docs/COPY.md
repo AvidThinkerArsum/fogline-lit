@@ -6,3 +6,4 @@ The words on this site follow a few rules. Client pages follow the same ones.
 - Short sentences. One idea each.
 - Name real things: the street, the dish, the hour. Specific is memorable.
 - Prices in the open, with what they pay for.
+- One clear thing to do next on every screen.
