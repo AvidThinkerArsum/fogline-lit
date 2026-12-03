@@ -22,3 +22,7 @@ The ticket machine and the pricing section print the same lines. This is what ea
 ## Care ($54 a month)
 
 Hosting, security and speed upkeep, and any update you ask for, usually within a business day. Cancel any time.
+
+## A different budget
+
+Tell us your number. We would rather scope something smart together than lose a good business over a figure.
