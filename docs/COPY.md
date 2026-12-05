@@ -10,3 +10,4 @@ The words on this site follow a few rules. Client pages follow the same ones.
 - No "welcome to our website". Every shop on Main Street says it.
 - Proof in the customer's own words, not ours.
 - Headlines in two parts: a plain statement, then a turn in italics.
+- The Keeper speaks in one or two short sentences, and is a little dry.
