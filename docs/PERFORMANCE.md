@@ -3,3 +3,4 @@
 - No build step and no framework: plain HTML, CSS and JavaScript.
 - Each scene picture ships at two sizes, and phones get the 1024 one.
 - Pictures below the first screen load lazily.
+- Fog is a small canvas of soft sprites, not a full-screen shader.
