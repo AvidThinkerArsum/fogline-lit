@@ -5,3 +5,4 @@
 - Pictures below the first screen load lazily.
 - Fog is a small canvas of soft sprites, not a full-screen shader.
 - Sounds are made in the browser, so there are no audio files to download.
+- Animations use transform and opacity, which the browser can move cheaply.
