@@ -87,6 +87,37 @@
   <div class="bubble" id="bubble" role="status" aria-live="polite" hidden><p></p></div>
 </section>
 
+<!-- SCENE 2: Main Street. Six shops with the same forgettable website, and yours. -->
+<section class="street" id="street" aria-labelledby="street-title">
+  <div class="wrap street-head">
+    <p class="eyebrow">Main Street, 6:40 pm</p>
+    <h2 class="display reveal" id="street-title">Seven shops. <em>Six websites nobody remembers.</em></h2>
+    <p class="street-how mono">Wipe the fog. Knock on the grey shops. Then pull up the shutter in the middle.</p>
+  </div>
+  <div class="stage street-stage" id="streetStage">
+    <div class="stage-box" id="streetBox">
+      <img class="stage-img" src="art/street.webp" srcset="art/street-1024.webp 1024w, art/street.webp 1536w" sizes="(max-width: 760px) 200vw, 100vw" width="1536" height="1024" loading="lazy" alt="A miniature main street at dusk: six identical plain grey shops, and in the middle one charming shop with ivy, its shutter down, and the owl on its roof.">
+      <img class="street-lit" src="art/street-lit-shop.webp" alt="" aria-hidden="true" loading="lazy" style="left:39.0625%;top:28.3203%;width:22.1354%;height:51.2695%">
+      <div class="shutter-well" style="left:42.5781%;top:61.6211%;width:9.4401%;height:12.3047%" aria-hidden="true">
+        <img src="art/street-window.webp" alt="" loading="lazy">
+        <div class="shutter"></div>
+      </div>
+      <p class="board" style="left:45.9%;top:54.69%;width:8.79%;height:5.08%"><span id="boardName">Your shop</span></p>
+    </div>
+    <div class="stage-box hits" id="streetHits"></div>
+    <div class="bubble" id="streetBubble" role="status" aria-live="polite" hidden><p></p></div>
+    <div class="memory" id="memory" hidden>
+      <p class="mono">The fog rolled back in.</p>
+      <h3 class="memory-q">Which shop was <span class="biz-q">yours</span>?</h3>
+      <div class="cards" id="cards"></div>
+      <p class="memory-result" id="memoryResult" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="wrap street-foot">
+    <button class="btn" id="memoryBtn" type="button" hidden>Take the memory test</button>
+  </div>
+</section>
+
 <!-- MARQUEE -->
 <section class="marquee" aria-label="Industries we build for">
   <div class="marquee-track">
@@ -552,5 +583,7 @@
 <script src="sound.js"></script>
 <script src="main.js"></script>
 <script src="scene.js"></script>
+<script src="fog.js"></script>
+<script src="street.js"></script>
 </body>
 </html>
