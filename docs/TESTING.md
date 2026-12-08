@@ -1,0 +1,3 @@
+# Checking a scene before it ships
+
+Every scene is checked at three sizes: a wide desktop (1440×900), a tall window, and a phone (375×812).
