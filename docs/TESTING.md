@@ -5,3 +5,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Every clickable part lines up with the thing it belongs to.
 - [ ] Nothing makes the page scroll sideways on a phone.
 - [ ] Every part works with a tap as well as a click.
+- [ ] Every part can be reached with the keyboard.
