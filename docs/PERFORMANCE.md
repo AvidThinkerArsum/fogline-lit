@@ -8,3 +8,4 @@
 - Animations use transform and opacity, which the browser can move cheaply.
 - Scene scripts only add buttons once, from a list, when the page loads.
 - Overlays are placed in percent of the picture, so nothing is measured on every frame.
+- The target: the first screen readable in under two seconds on a phone.
