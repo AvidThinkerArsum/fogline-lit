@@ -3,3 +3,4 @@
 Every scene is checked at three sizes: a wide desktop (1440×900), a tall window, and a phone (375×812).
 - [ ] The picture fills its box with no gaps at all three sizes.
 - [ ] Every clickable part lines up with the thing it belongs to.
+- [ ] Nothing makes the page scroll sideways on a phone.
