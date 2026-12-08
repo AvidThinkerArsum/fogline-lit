@@ -7,3 +7,4 @@
 - Sounds are made in the browser, so there are no audio files to download.
 - Animations use transform and opacity, which the browser can move cheaply.
 - Scene scripts only add buttons once, from a list, when the page loads.
+- Overlays are placed in percent of the picture, so nothing is measured on every frame.
