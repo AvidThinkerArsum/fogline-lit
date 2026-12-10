@@ -1,0 +1,177 @@
+/* Fogline sound: every sound is synthesised in the browser, so there are no audio files to load.
+   Off until the visitor turns it on. Each play is nudged a little in pitch and volume so
+   repeats never sound identical, and panned toward where the click happened. */
+(() => {
+  let ctx = null, master = null, amb = null, on = false;
+  try { on = localStorage.getItem('fogline-sound') === 'on'; } catch (e) {}
+
+  const boot = () => {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC({ latencyHint: 'interactive' });
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
+    master = ctx.createGain(); master.gain.value = .9;
+    master.connect(comp).connect(ctx.destination);
+    return ctx;
+  };
+
+  let noiseBuf = null, brownBuf = null;
+  const noise = () => {
+    if (noiseBuf) return noiseBuf;
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return noiseBuf;
+  };
+  const brown = () => {
+    if (brownBuf) return brownBuf;
+    brownBuf = ctx.createBuffer(1, ctx.sampleRate * 6, ctx.sampleRate);
+    const d = brownBuf.getChannelData(0); let last = 0;
+    for (let i = 0; i < d.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.2; }
+    return brownBuf;
+  };
+
+  // small helpers: an output with gain + pan, an envelope, an oscillator, a noise source
+  const out = (gain, pan) => {
+    const g = ctx.createGain(); g.gain.value = 0;
+    let node = g;
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); node = p; }
+    node.connect(master);
+    g.peak = gain;
+    return g;
+  };
+  const env = (g, t, a, hold, rel, peak = g.peak) => {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(.0002, peak), t + a);
+    g.gain.setValueAtTime(Math.max(.0002, peak), t + a + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + hold + rel);
+    return t + a + hold + rel;
+  };
+  const osc = (type, f, dest, t, stop) => {
+    const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t);
+    o.connect(dest); o.start(t); o.stop(stop + .05); return o;
+  };
+  const nsrc = (dest, t, stop, buf = noise()) => {
+    const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;
+    s.connect(dest); s.start(t, Math.random()); s.stop(stop + .05); return s;
+  };
+  const filt = (type, f, q, dest) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(dest); return b; };
+
+  const S = {
+    clunk(t, r, g) {
+      const o = out(.9 * g, S.pan); const end = env(o, t, .004, .02, .18);
+      nsrc(filt('lowpass', 900 * r, .7, o), t, end);
+      const o2 = out(.8 * g, S.pan); const e2 = env(o2, t, .005, .04, .25);
+      const s = osc('sine', 90 * r, o2, t, e2); s.frequency.exponentialRampToValueAtTime(48 * r, t + .25);
+    },
+    hum(t, r, g) {
+      const o = out(.18 * g, S.pan); const end = env(o, t, .5, .5, 1.2);
+      const a = osc('sine', 60 * r, o, t, end); a.frequency.exponentialRampToValueAtTime(110 * r, t + .7);
+      const b = osc('triangle', 120 * r, o, t, end); b.frequency.exponentialRampToValueAtTime(220 * r, t + .7);
+    },
+    whoosh(t, r, g) {
+      const o = out(.45 * g, S.pan); const end = env(o, t, .35, .1, .6);
+      const b = filt('bandpass', 300, 1.2, o); b.frequency.setValueAtTime(300 * r, t);
+      b.frequency.exponentialRampToValueAtTime(1800 * r, t + .4); b.frequency.exponentialRampToValueAtTime(400 * r, t + 1);
+      nsrc(b, t, end);
+    },
+    bell(t, r, g, f0 = 880) {
+      [[1, 2.6, .5], [2.01, 1.8, .22], [2.76, 1.2, .18], [5.4, .6, .1], [8.93, .35, .06]].forEach(([m, d, a]) => {
+        const o = out(a * g, S.pan); const end = env(o, t, .003, 0, d);
+        osc('sine', f0 * m * r, o, t, end);
+      });
+    },
+    chime(t, r, g) { S.bell(t, r, g * .7, 1320); S.bell(t + .14, r, g * .5, 1760); },
+    foghorn(t, r, g) {
+      const o = out(.5 * g, S.pan); const end = env(o, t, .3, 1.1, .8);
+      const lp = filt('lowpass', 380, 1.5, o);
+      [82, 82.7, 41.2].forEach((f) => { const s = osc('sawtooth', f * r, lp, t, end); s.frequency.setValueAtTime(f * r, t + 1.2); s.frequency.linearRampToValueAtTime(f * r * .94, end); });
+    },
+    tick(t, r, g) {
+      for (let i = 0; i < 6; i++) {
+        const o = out(.25 * g, S.pan); const tt = t + i * .07; const end = env(o, tt, .001, .004, .03);
+        nsrc(filt('highpass', 3200 * r, 1, o), tt, end);
+      }
+    },
+    page(t, r, g) {
+      const o = out(.4 * g, S.pan); const end = env(o, t, .02, .12, .2);
+      const b = filt('bandpass', 1600 * r, .6, o); nsrc(b, t, end);
+      const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lg.gain.value = .25;
+      lfo.frequency.value = 38; lfo.connect(lg).connect(o.gain); lfo.start(t); lfo.stop(end);
+    },
+    hoot(t, r, g) {
+      [0, .36].forEach((d, i) => {
+        const o = out((i ? .32 : .38) * g, S.pan); const tt = t + d; const end = env(o, tt, .05, .1, .22);
+        const s = osc('sine', 440 * r, filt('lowpass', 1200, .5, o), tt, end); s.frequency.exponentialRampToValueAtTime(370 * r, end);
+        const v = ctx.createOscillator(); const vg = ctx.createGain(); vg.gain.value = 6; v.frequency.value = 7; v.connect(vg).connect(s.frequency); v.start(tt); v.stop(end);
+      });
+    },
+    water(t, r, g) {
+      const o = out(.3 * g, S.pan); const end = env(o, t, .3, .2, .7);
+      const b = filt('lowpass', 700 * r, .8, o); b.frequency.setValueAtTime(400 * r, t); b.frequency.linearRampToValueAtTime(900 * r, t + .4); b.frequency.linearRampToValueAtTime(300 * r, end);
+      nsrc(b, t, end);
+    },
+    creak(t, r, g) {
+      const o = out(.22 * g, S.pan); const end = env(o, t, .05, .35, .25);
+      const s = osc('sawtooth', 190 * r, filt('bandpass', 900, 9, o), t, end); s.frequency.linearRampToValueAtTime(135 * r, end);
+      const v = ctx.createOscillator(); const vg = ctx.createGain(); vg.gain.value = 14; v.frequency.value = 23; v.connect(vg).connect(s.frequency); v.start(t); v.stop(end);
+    },
+    squeak(t, r, g) {
+      for (let i = 0; i < 3; i++) {
+        const o = out(.12 * g, S.pan); const tt = t + i * .16; const end = env(o, tt, .02, .05, .08);
+        const s = osc('sine', 1300 * r, o, tt, end); s.frequency.exponentialRampToValueAtTime(900 * r, end);
+      }
+    },
+    pop(t, r, g) {
+      const o = out(.3 * g, S.pan); const end = env(o, t, .002, .01, .09);
+      const s = osc('sine', 520 * r, o, t, end); s.frequency.exponentialRampToValueAtTime(180 * r, end);
+    },
+  };
+  S.pan = 0;
+
+  const ambience = () => {
+    if (amb || !ctx) return;
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
+    const lp = filt('lowpass', 520, .6, g);
+    const s = ctx.createBufferSource(); s.buffer = brown(); s.loop = true; s.connect(lp); s.start();
+    // slow swell, like water against rock
+    const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lfo.frequency.value = .11; lg.gain.value = .018;
+    lfo.connect(lg).connect(g.gain); lfo.start();
+    amb = { g, level: 0 };
+  };
+
+  const api = {
+    get on() { return on; },
+    set(v) {
+      on = v;
+      try { localStorage.setItem('fogline-sound', v ? 'on' : 'off'); } catch (e) {}
+      if (v) { boot(); ctx && ctx.resume(); ambience(); api.ambience(api._amb ?? 1); }
+      else if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .3);
+      document.dispatchEvent(new CustomEvent('fogline-sound', { detail: v }));
+    },
+    // level 0..1 for the sea-and-wind bed
+    ambience(level) {
+      api._amb = level;
+      if (!on || !amb) return;
+      amb.g.gain.setTargetAtTime(.05 * level, ctx.currentTime, .6);
+    },
+    play(name, { x = null, delay = 0, gain = 1 } = {}) {
+      if (!on || !S[name]) return;
+      boot(); if (!ctx) return;
+      if (ctx.state !== 'running') ctx.resume();
+      S.pan = x == null ? 0 : Math.max(-1, Math.min(1, (x / innerWidth) * 2 - 1)) * .5;
+      const r = .97 + Math.random() * .06;
+      const g = gain * (.88 + Math.random() * .24);
+      S[name](ctx.currentTime + .01 + delay, r, g);
+    },
+  };
+  window.FogSound = api;
+  // browsers only allow sound after a gesture: if it was left on, resume on the first one
+  if (on) {
+    const wake = () => { api.set(true); removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true); };
+    addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
+  }
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
+})();
