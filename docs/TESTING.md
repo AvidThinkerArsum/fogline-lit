@@ -10,3 +10,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Sound off means silent, including the sea.
 - [ ] The visitor's name shows wherever the scene uses it, and clearing it puts the default back.
 - [ ] No errors in the console.
+- [ ] The live site is checked once it has deployed.
