@@ -36,3 +36,4 @@ What changed in Fogline Lit, oldest first.
 - The ticket machine picture.
 - The ticket machine: turn the crank, read every line.
 - Ticket machine styles: the dial, the paper strip, the ticket.
+- Ticket machine: dial, crank, coin and stamp.
