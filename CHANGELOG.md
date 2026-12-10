@@ -34,3 +34,4 @@ What changed in Fogline Lit, oldest first.
 - The curtain: the page stays clear of the gathered drapes.
 - The curtain: bigger lanterns to tap on phones.
 - The ticket machine picture.
+- The ticket machine: turn the crank, read every line.
