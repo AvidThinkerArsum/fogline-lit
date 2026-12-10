@@ -35,3 +35,4 @@ What changed in Fogline Lit, oldest first.
 - The curtain: bigger lanterns to tap on phones.
 - The ticket machine picture.
 - The ticket machine: turn the crank, read every line.
+- Ticket machine styles: the dial, the paper strip, the ticket.
