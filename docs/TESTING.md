@@ -7,3 +7,4 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Every part works with a tap as well as a click.
 - [ ] Every part can be reached with the keyboard.
 - [ ] The Keeper's notes stay inside the scene and never cover what was clicked.
+- [ ] Sound off means silent, including the sea.
