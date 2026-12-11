@@ -23,3 +23,4 @@ python3 -m http.server 4173
 
 More: [the clickable parts of every scene](docs/SCENES.md) and [the changelog](CHANGELOG.md).
 Also: [sounds](docs/SOUNDS.md), [pictures](docs/ART.md), [design notes](docs/DESIGN.md) and [accessibility](docs/ACCESSIBILITY.md).
+And: [how the prices add up](docs/PRICING.md), [how we write](docs/COPY.md), [keeping it fast](docs/PERFORMANCE.md) and [the testing checklist](docs/TESTING.md).
