@@ -219,6 +219,96 @@ a { color: inherit; }
 .bubble a { pointer-events: auto; color: #a24d22; }
 @keyframes pop { from { opacity: 0; transform: scale(.85); } }
 
+/* Scene 2: Main Street.
+   .stage-box covers its stage like the hero's picture, so signs, shutter and hotspots sit in picture coordinates. */
+.street { background: var(--ink); padding: clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem); }
+.street-head { margin-bottom: 2.4rem; }
+.street-head .display { max-width: 16ch; }
+.street-how { color: var(--mist); margin: 1.2rem 0 0; }
+.stage { position: relative; container-type: size; overflow: hidden; --ax: .5; --ay: .5; }
+.stage-box {
+  position: absolute;
+  width: max(100cqw, 150cqh); height: max(100cqh, 66.667cqw);
+  left: calc((100cqw - max(100cqw, 150cqh)) * var(--ax));
+  top: calc((100cqh - max(100cqh, 66.667cqw)) * var(--ay));
+}
+.stage-img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; filter: saturate(.82) hue-rotate(-10deg) brightness(.94); }
+.stage .fog { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.stage .hits { z-index: 2; pointer-events: none; }
+.stage .bubble { z-index: 4; }
+.street-stage { width: min(100%, 1600px); margin: 0 auto; aspect-ratio: 3 / 2; max-height: 92svh; --ay: .62; }
+.street-stage .stage-box > * { position: absolute; }
+.street-lit { opacity: 0; transition: opacity 1.4s var(--ease); filter: saturate(.85) hue-rotate(-6deg); pointer-events: none; }
+.street.open .street-lit { opacity: 1; }
+.shutter-well { overflow: hidden; }
+.shutter-well img { width: 100%; height: 100%; display: block; opacity: .25; transition: opacity .8s; }
+.street.open .shutter-well img, .shutter-well.moving img { opacity: 1; }
+.shutter {
+  position: absolute; inset: 0; background: url(art/street-shutter.webp) center / 100% 100%;
+  transform: translateY(calc(var(--lift, 0) * -100%)); box-shadow: 0 6px 10px rgba(0, 0, 0, .45);
+}
+.board { margin: 0; display: grid; place-items: center; overflow: hidden; z-index: 1; }
+.board span {
+  font: italic 400 calc(var(--s, 1) * 24px) / 1 var(--serif); color: #f3efe6; white-space: nowrap;
+  text-shadow: 0 0 calc(var(--s, 1) * 3px) rgba(243, 239, 230, .35); opacity: .9; letter-spacing: .01em;
+}
+.sign {
+  margin: 0; display: grid; place-items: center; text-align: center; overflow: hidden;
+  font: 500 calc(var(--s, 1) * 8.6px) / 1.05 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(30, 34, 40, .82);
+}
+.sign.knock { animation: knock .4s; }
+@keyframes knock { 30% { transform: translateX(-2px); } 60% { transform: translateX(2px); } }
+.shop-hit { position: absolute; pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.shop-hit:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: -4px; border-radius: 8px; }
+.shutter-hit { cursor: grab; touch-action: none; }
+.shutter-hit:active { cursor: grabbing; }
+.street.open .shutter-hit { cursor: pointer; }
+.shutter-hint {
+  position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  font: 400 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--fog);
+  padding: .4rem .6rem; border-radius: 99px; animation: hint 2.2s ease-in-out infinite;
+}
+.street.open .shutter-hint { display: none; }
+@keyframes hint { 50% { transform: translate(-50%, -6px); } }
+.street-foot { display: flex; justify-content: center; padding-top: 2rem; min-height: 5.2rem; }
+
+/* the memory test, over the fog */
+.memory {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; text-align: center; gap: .4rem; padding: 1rem;
+  animation: fade-in .6s var(--ease);
+}
+.memory[hidden] { display: none; }
+.memory .mono { color: rgba(23, 32, 29, .7); margin: 0; }
+.memory-q { font: 400 clamp(2rem, 4.4vw, 3.6rem)/1 var(--serif); color: #121a17; margin: .2rem 0 1.6rem; }
+.memory-q span { font-style: italic; color: #a24d22; }
+.cards { display: flex; gap: clamp(.4rem, 1.2vw, 1rem); justify-content: center; flex-wrap: wrap; }
+.card-pick {
+  width: clamp(64px, 9vw, 128px); aspect-ratio: 2 / 3.6; border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, .5); transition: transform .25s var(--ease); background: #333;
+}
+.card-pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-pick { position: relative; }
+.card-name { /* the name, chalked on the little sign */
+  position: absolute; left: 25%; width: 52%; top: 50.5%; height: 9%; display: grid; place-items: center; overflow: hidden;
+  font: italic 400 clamp(.5rem, .9vw, .8rem)/1 var(--serif); color: #f3efe6; white-space: nowrap;
+}
+.street-foot [hidden] { display: none; }
+.card-pick:hover { transform: translateY(-4px); }
+.card-pick.wrong { animation: knock .4s; opacity: .45; }
+.card-pick.right { outline: 3px solid var(--cedar); transform: translateY(-6px) scale(1.04); }
+.memory-result { min-height: 3.2em; margin: 1.4rem auto 0; max-width: 34rem; color: #121a17; font-size: 1.05rem; }
+.memory-result a { color: #a24d22; font-weight: 600; }
+@keyframes fade-in { from { opacity: 0; } }
+
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .street-stage { aspect-ratio: auto; height: 56svh; min-height: 380px; --ay: .72; }
+  .card-pick { width: calc((100vw - 4rem) / 4.6); }
+  .street-stage { transition: height .6s var(--ease); }
+  .street-stage.fogged { height: max(86svh, 620px); }  /* room for the question, the cards and the answer */
+  .memory-q { margin-bottom: 1rem; }
+  .memory-result { font-size: .98rem; }
+}
+
 /* Marquee */
 .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 1.3rem 0; background: var(--ink); }
 .marquee-track { display: flex; gap: 2.2rem; width: max-content; animation: marquee 48s linear infinite; align-items: center; }
