@@ -12,3 +12,7 @@ The words on this site follow a few rules. Client pages follow the same ones.
 - Headlines in two parts: a plain statement, then a turn in italics.
 - The Keeper speaks in one or two short sentences, and is a little dry.
 - No jargon a customer would have to look up.
+
+## The logbook
+
+The answers are written as the Keeper would: short, plain, signed. None runs past about 45 words, so it fits on one page.
