@@ -22,3 +22,7 @@ The tab labels are one word each, so they fit on a paper tab.
 ## The grey shops
 
 Each grey shop says the line half the websites in town open with: "Welcome to our website." They are there to be forgotten.
+
+## Goodnight
+
+The page ends quietly: "Sleep on it. The light stays on." No last push.
