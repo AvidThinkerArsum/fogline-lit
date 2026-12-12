@@ -18,3 +18,7 @@ The words on this site follow a few rules. Client pages follow the same ones.
 The answers are written as the Keeper would: short, plain, signed. None runs past about 45 words, so it fits on one page.
 
 The tab labels are one word each, so they fit on a paper tab.
+
+## The grey shops
+
+Each grey shop says the line half the websites in town open with: "Welcome to our website." They are there to be forgotten.
