@@ -32,3 +32,5 @@ Every scene is checked at desktop, a tall window, and a 375 px phone before it s
 The page starts at blue hour and ends at night: the logbook under a lamp, the street after dark, the Keeper asleep.
 
 The ink in the logbook uses `mix-blend-mode: multiply`, so the paper's grain shows through the writing.
+
+The sign on opening night is the only gold text on the site: the visitor's name, glowing.
