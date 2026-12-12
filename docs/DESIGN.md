@@ -26,3 +26,7 @@ One easing everywhere: `cubic-bezier(.2, .7, .1, 1)`, fast out and a long settle
 At 760 px wide, or any screen taller than 6:5, every scene switches to a stacked layout: words first, then the picture, cropped around what you can click.
 
 Every scene is checked at desktop, a tall window, and a 375 px phone before it ships.
+
+## Ending the page at night
+
+The page starts at blue hour and ends at night: the logbook under a lamp, the street after dark, the Keeper asleep.
