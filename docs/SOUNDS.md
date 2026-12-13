@@ -27,3 +27,7 @@ The last three scenes reuse the same sounds:
 - **Logbook**: `page` three times as the ink goes on, `chime` when a question is sent, `hoot`, `clunk` for the lamp.
 - **Opening night**: `tick` on the grey shops, `chime` on the sign, `hum` upstairs, `foghorn` from the lighthouse, `creak` and `bell` on the door.
 - **Goodnight**: a quiet `hum` for the Keeper, `page` for the blanket, `clunk` when the lantern goes down.
+
+## Always off on load
+
+Sound starts off on every visit and every refresh. Browsers block sound until the first click anyway, so remembering "on" only made the button say on while nothing played.
