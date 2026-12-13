@@ -1,9 +1,11 @@
 /* Fogline sound: every sound is synthesised in the browser, so there are no audio files to load.
-   Off until the visitor turns it on. Each play is nudged a little in pitch and volume so
+   Off on every load, until the visitor turns it on. Each play is nudged a little in pitch and volume so
    repeats never sound identical, and panned toward where the click happened. */
 (() => {
+  // Always starts off on a fresh load: browsers block sound until a click anyway, so a
+  // remembered "on" would only show a button that says on while nothing plays.
   let ctx = null, master = null, amb = null, on = false;
-  try { on = localStorage.getItem('fogline-sound') === 'on'; } catch (e) {}
+  try { localStorage.removeItem('fogline-sound'); } catch (e) {}
 
   const boot = () => {
     if (ctx) return ctx;
@@ -147,7 +149,6 @@
     get state() { return ctx ? ctx.state : 'not started'; },
     set(v) {
       on = v;
-      try { localStorage.setItem('fogline-sound', v ? 'on' : 'off'); } catch (e) {}
       if (v) { boot(); ctx && ctx.resume(); ambience(); api.ambience(api._amb ?? 1); }
       else if (ctx) {
         if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
@@ -173,10 +174,5 @@
     },
   };
   window.FogSound = api;
-  // browsers only allow sound after a gesture: if it was left on, resume on the first one
-  if (on) {
-    const wake = () => { api.set(true); removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true); };
-    addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
-  }
   document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
 })();
