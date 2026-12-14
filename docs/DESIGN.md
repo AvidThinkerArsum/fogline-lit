@@ -36,3 +36,5 @@ The ink in the logbook uses `mix-blend-mode: multiply`, so the paper's grain sho
 The sign on opening night is the only gold text on the site: the visitor's name, glowing.
 
 The walkers are drawn, not photographed: a body, a head and a lantern glow, small enough to read as figures in the diorama.
+
+The goodnight words sit under the picture, centred, as the last lines before the footer.
