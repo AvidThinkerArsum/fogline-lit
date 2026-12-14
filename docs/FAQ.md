@@ -21,3 +21,7 @@ We keep going. Revisions before launch are unlimited, and the balance waits unti
 ## Do I own it?
 
 Yes: your words, your images, your domain, your site.
+
+## What does "any update" in Care cover?
+
+Text, prices, photos, hours, a new offer, a new section. A full redesign is quoted on its own.
