@@ -13,3 +13,7 @@ Often a working first draft the same day we talk. A Landing page can be live in 
 ## What do I need to give you?
 
 A 30-minute call, a short questionnaire, and any photos or logos you already have.
+
+## What if I don't like it?
+
+We keep going. Revisions before launch are unlimited, and the balance waits until you've said yes.
