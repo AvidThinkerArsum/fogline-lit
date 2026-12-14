@@ -17,3 +17,7 @@ A 30-minute call, a short questionnaire, and any photos or logos you already hav
 ## What if I don't like it?
 
 We keep going. Revisions before launch are unlimited, and the balance waits until you've said yes.
+
+## Do I own it?
+
+Yes: your words, your images, your domain, your site.
