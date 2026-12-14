@@ -9,3 +9,7 @@ The opposite. Generic comes from templates. AI lets us make custom things that u
 ## How long does it take?
 
 Often a working first draft the same day we talk. A Landing page can be live in a day or two.
+
+## What do I need to give you?
+
+A 30-minute call, a short questionnaire, and any photos or logos you already have.
