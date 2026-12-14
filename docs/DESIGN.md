@@ -34,3 +34,5 @@ The page starts at blue hour and ends at night: the logbook under a lamp, the st
 The ink in the logbook uses `mix-blend-mode: multiply`, so the paper's grain shows through the writing.
 
 The sign on opening night is the only gold text on the site: the visitor's name, glowing.
+
+The walkers are drawn, not photographed: a body, a head and a lantern glow, small enough to read as figures in the diorama.
