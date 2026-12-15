@@ -123,3 +123,5 @@ The last scene before the footer: the Keeper asleep in its armchair. Z's drift u
 - **Blanket**: tucked in.
 - **Lantern**: turns it down. The room dims and the heading becomes "Goodnight, <name>."
 - **Start your page**: the last link on the page, back up to the form.
+
+Plain-text versions of the logbook's questions are in [FAQ.md](FAQ.md).
