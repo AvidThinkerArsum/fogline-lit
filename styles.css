@@ -118,7 +118,7 @@ a { color: inherit; }
    .scene-box is the picture's own 1536x1024 frame, scaled to cover the screen (like object-fit: cover),
    so every glow, eye and hotspot can be placed in the picture's own coordinates. */
 .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #0e1a24; isolation: isolate; }
-.scene { position: absolute; inset: 0; container-type: size; --ax: .62; --ay: .15; }
+.scene { position: absolute; inset: 0; container-type: size; --ax: .9; --ay: .15; }
 .scene-box {
   position: absolute;
   width: max(100cqw, 150cqh); height: max(100cqh, 66.667cqw);
@@ -540,18 +540,20 @@ a { color: inherit; }
   .step h3 { grid-column: 1; grid-row: 2; }
   .step p { grid-column: 1; grid-row: 3; }
   .field-row { grid-template-columns: 1fr; }
-  /* phones: words first, then the lighthouse below them */
+  .footer-cols { gap: 2.5rem; }
+}
+/* phones, and any screen taller than it is wide: the lighthouse first, then the words */
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
   .hero::before { display: none; }
   .scene { position: relative; order: 1; height: 64svh; min-height: 440px; --ax: 1; --ay: .3; inset: auto; }
-  .scene::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(180deg, transparent, #0e1a24); pointer-events: none; }
-  .hero { background: linear-gradient(180deg, #0e1a24, var(--ink)); }
+  .scene::after { content: ""; position: absolute; inset: auto 0 -1px; height: 26%; background: linear-gradient(180deg, transparent, var(--ink)); pointer-events: none; }
+  .hero { background: var(--ink); }
   .hero-inner { order: 2; height: auto; padding: .4rem 0 1.4rem; margin-top: -2.2rem; }
   .hero-title { font-size: clamp(2.4rem, 11vw, 3.4rem); }
   .hero-foot { position: relative; order: 3; bottom: auto; padding: .4rem 0 2.2rem; }
-  .bubble { position: fixed; left: 1rem !important; right: 1rem; top: auto !important; bottom: 1rem; max-width: none; transform-origin: 50% 100%; }
+  .bubble { position: fixed; left: 1rem !important; right: 1rem; top: auto !important; bottom: 1rem; max-width: 34rem; margin-inline: auto; transform-origin: 50% 100%; }
   .hit::before { display: none; }
-  .footer-cols { gap: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
