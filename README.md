@@ -11,6 +11,8 @@ python3 -m http.server 4173
 - The hero is one still picture (`art/lighthouse.webp`). Everything that moves is code on top of it:
   - fog you can wipe with the cursor (`scene.js`, a 2D canvas);
   - the lamp's turning beam, the owl's eyes and 14 clickable parts, each with a note from the Keeper.
+- Scene 2, Main Street (`street.js`), uses `art/street.webp`. Six grey shops share one forgettable website; yours sits in the middle with the visitor's name chalked on its sign. Dragging its shutter up lights it from inside, and a memory test asks which shop was theirs.
+- `fog.js` is the shared fog: puffs drift in the picture's own coordinates, so the fog stays put however the picture is cropped.
 - Sound is synthesised in the browser (`sound.js`), so there are no audio files. It stays off until the visitor turns it on.
 - The business name typed into the hero is kept in `localStorage` (`fogline-name`), so later scenes can use it.
 - The contact form posts to FormSubmit (formsubmit.co). Prices, the Care fee and the guarantees are drafts.
