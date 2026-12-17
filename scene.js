@@ -63,25 +63,37 @@
   };
 
   /* ---------- the business name, threaded through the page ---------- */
-  const yours = document.getElementById('yours');
   const title = hero.querySelector('.hero-title');
   const input = document.getElementById('bizname');
   const tidy = (v) => v.replace(/\s+/g, ' ').trim().slice(0, 28);
   const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const submitBtn = document.querySelector('#namebox button');
   const showName = (name) => {
-    if (!name) return;
-    yours.textContent = name;
-    yours.classList.add('named');
-    title?.setAttribute('aria-label', `Most websites are lost in the fog. ${name} won't be.`);
-    document.documentElement.dataset.biz = name;
+    const yours = document.getElementById('yours'); // looked up each time: the headline is rebuilt after its intro
+    if (yours) { yours.textContent = name || 'Yours'; yours.classList.toggle('named', !!name); }
+    title?.setAttribute('aria-label', `Most websites are lost in the fog. ${name || 'Yours'} won't be.`);
+    if (name) document.documentElement.dataset.biz = name; else delete document.documentElement.dataset.biz;
     document.dispatchEvent(new CustomEvent('fogline-name', { detail: name }));
   };
+  let current = '';
+  // with the box emptied, the button offers to forget the name
+  const paintBtn = () => { submitBtn.textContent = !tidy(input.value) && current ? 'Clear name' : 'Light it up'; };
+  input.addEventListener('input', paintBtn);
   const saved = tidy(store.get('fogline-name') || '');
-  if (saved) { input.value = saved; showName(saved); }
+  if (saved) { input.value = saved; current = saved; showName(saved); }
   document.getElementById('namebox').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = tidy(input.value);
     const r = input.getBoundingClientRect();
+    if (!name && current) {
+      current = '';
+      try { localStorage.removeItem('fogline-name'); } catch (err) {}
+      showName('');
+      paintBtn();
+      sound.play('pop', { x: r.left });
+      note('Name cleared. Type a new one whenever you like.', [1120, 150], 3200);
+      return;
+    }
     if (!name) {
       input.focus();
       input.animate?.([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 260 });
@@ -89,6 +101,7 @@
       return;
     }
     store.set('fogline-name', name);
+    current = name; input.value = name; paintBtn();
     showName(name);
     if (!lit) setLamp(true, r.right); else sound.play('chime', { x: r.right });
     discover('lever', false);
