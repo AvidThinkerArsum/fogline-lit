@@ -19,6 +19,7 @@
   if (title && !reduced) {
     title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
     title.classList.remove('reveal');
+    const plain = title.innerHTML;
     let line = 0;
     const split = (node) => {
       [...node.childNodes].forEach((n) => {
@@ -46,6 +47,15 @@
       });
     };
     split(title);
+    // Some browsers (Safari especially) can leave a letter half-blurred after the effect.
+    // When it's over, swap the letters back for the plain headline, keeping any business name.
+    setTimeout(() => {
+      const was = document.getElementById('yours');
+      const text = was?.textContent, named = was?.classList.contains('named');
+      title.innerHTML = plain;
+      const now = document.getElementById('yours');
+      if (now && text) { now.textContent = text; now.classList.toggle('named', !!named); }
+    }, 4600);
   }
   // the rest of the hero arrives once the headline has mostly formed
   setTimeout(() => document.querySelector('.hero .eyebrow')?.classList.add('in'), 60);
