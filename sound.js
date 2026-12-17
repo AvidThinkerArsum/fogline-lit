@@ -133,22 +133,27 @@
 
   const ambience = () => {
     if (amb || !ctx) return;
-    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
-    const lp = filt('lowpass', 520, .6, g);
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);      // overall level: 0 when sound is off
+    const swell = ctx.createGain(); swell.gain.value = 1; swell.connect(g); // slow swell, like water against rock
+    const lp = filt('lowpass', 520, .6, swell);
     const s = ctx.createBufferSource(); s.buffer = brown(); s.loop = true; s.connect(lp); s.start();
-    // slow swell, like water against rock
-    const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lfo.frequency.value = .11; lg.gain.value = .018;
-    lfo.connect(lg).connect(g.gain); lfo.start();
+    const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lfo.frequency.value = .11; lg.gain.value = .35;
+    lfo.connect(lg).connect(swell.gain); lfo.start();
     amb = { g, level: 0 };
   };
 
   const api = {
     get on() { return on; },
+    get state() { return ctx ? ctx.state : 'not started'; },
     set(v) {
       on = v;
       try { localStorage.setItem('fogline-sound', v ? 'on' : 'off'); } catch (e) {}
       if (v) { boot(); ctx && ctx.resume(); ambience(); api.ambience(api._amb ?? 1); }
-      else if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .3);
+      else if (ctx) {
+        if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
+        // then stop the audio engine altogether, so nothing at all can play
+        setTimeout(() => { if (!on) ctx.suspend(); }, 700);
+      }
       document.dispatchEvent(new CustomEvent('fogline-sound', { detail: v }));
     },
     // level 0..1 for the sea-and-wind bed
