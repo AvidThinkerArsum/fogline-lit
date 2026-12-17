@@ -43,7 +43,7 @@
     stage.querySelectorAll('.biz-q').forEach((e) => { e.textContent = name || 'yours'; });
     fit();
   };
-  document.addEventListener('fogline-name', (e) => { name = e.detail; paintName(); });
+  document.addEventListener('fogline-name', (e) => { name = e.detail || ''; paintName(); });
 
   // scale for type that lives on the picture (1 = the picture at its own size)
   new ResizeObserver(() => { boxEl.style.setProperty('--s', (boxEl.clientWidth / IW).toFixed(4)); fit(); }).observe(boxEl);
