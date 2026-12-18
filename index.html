@@ -152,6 +152,24 @@
 </section>
 
 <!-- WORK -->
+<!-- SCENE 3: the cabinet. Seven live pages under glass, and one empty dome. -->
+<section class="cabinet" id="cabinet" aria-labelledby="cabinet-title">
+  <div class="cabinet-copy wrap">
+    <p class="eyebrow">The cabinet</p>
+    <h2 class="display" id="cabinet-title">Seven pages we built. <em>One dome left.</em></h2>
+    <p class="cabinet-how mono">Click a dome to step inside a live page. The empty one is yours.</p>
+  </div>
+  <div class="stage cabinet-stage" id="cabStage">
+    <div class="stage-box" id="cabBox">
+      <img class="stage-img" src="art/cabinet.webp" srcset="art/cabinet-1024.webp 1024w, art/cabinet.webp 1536w" sizes="(max-width: 760px) 280vw, 100vw" width="1536" height="1024" loading="lazy" alt="A wooden display cabinet lit by a small brass lamp. Under eight glass domes: a gold pocket watch, a cream vintage car, a lake cabin, a barn strung with lights, a red barn, a stone garden basin, a house in scaffolding, and an empty dome with a blank card. The owl sits on top.">
+      <div class="cab-dark" aria-hidden="true"></div>
+      <div class="cab-lamp" aria-hidden="true"></div>
+      <p class="cab-card" aria-hidden="true"><span id="cabCardName"></span></p>
+    </div>
+    <div class="bubble" id="cabBubble" role="status" aria-live="polite" hidden><p></p></div>
+  </div>
+</section>
+
 <section class="work" id="work">
   <div class="wrap">
     <div class="section-head">
@@ -585,5 +603,6 @@
 <script src="scene.js"></script>
 <script src="fog.js"></script>
 <script src="street.js"></script>
+<script src="cabinet.js"></script>
 </body>
 </html>
