@@ -17,16 +17,25 @@
   // a point in the page: how far through a pinned section you are there
   const at = (el, p) => top(el) + (el.offsetHeight - innerHeight) * p;
 
+  /* back out of the lamp (0 → 1, from the first line up to the lighthouse). The line goes at once, and the camera then draws back at an
+     even pace to the eye: the zoom is steepest near the lamp (scene.js), so an ordinary ease stalls, rushes the whole pull-back and crawls in */
+  const back = (u) => {
+    const A = .27, IN = .312, DIVE = .2; // the share of the time spent getting into the gold light, the first line's place, the end of the dive
+    if (u < A) return (IN - DIVE) / IN * Math.pow(u / A, 1.35);
+    const m = .5 + .5 * Math.cos(Math.PI * (u - A) / (1 - A));
+    return 1 - DIVE / IN * Math.pow(m, 1 / 1.6);
+  };
+
   /* from and to: [section, how far through it]. The numbers are where that scene's own words or camera leave off (index.html, street.js, cabinet.js) */
   const PARTS = [
-    { name: 'lens', from: ['.pass-lens', 0], to: ['.pass-lens', .312], secs: 3.4, up: true },   // up only, going down is the beam's own: into the lamp, up to the beam's first line
+    { name: 'lens', from: ['.pass-lens', 0], to: ['.pass-lens', .312], secs: 3.1, up: true, back },   // up only, going down is the beam's own: into the lamp, up to the beam's first line
     { name: 'fog', from: ['.pass-lens', .855], to: ['.pass-lens', 1], secs: 2.8, up: true },      // up only: the last line, then the fog and Main Street in it
     { name: 'door', from: ['#street', .56], to: ['#cabinet', .12], secs: 4.4 },         // the café door opens, through it, into the cabinet's light
   ];
   const glides = [
-    ...PARTS.map(({ name, from, to, secs, up }) => {
+    ...PARTS.map(({ name, from, to, secs, up, back }) => {
       const a = document.querySelector(from[0]), b = document.querySelector(to[0]);
-      return a && b && { name, el: a, secs, up, wait: 0, live: () => wide.matches, a: () => at(a, from[1]), b: () => at(b, to[1]) };
+      return a && b && { name, el: a, secs, up, back, wait: 0, live: () => wide.matches, a: () => at(a, from[1]), b: () => at(b, to[1]) };
     }).filter(Boolean),
     ...[...document.querySelectorAll('.pass[data-glide]')].map((el) => ({
       name: el.id, el, secs: +el.dataset.glide || 2, wait: (+el.dataset.glideWait || 0) * 1000, chain: true,
@@ -81,7 +90,7 @@
       const dt = Math.min(100, Math.max(0, now - last)); last = now;
       if (move) {
         move.t += dt;
-        const u = Math.min(1, move.t / move.ms);
+        const u = Math.max(0, Math.min(1, move.t / move.ms));
         p = move.from + (move.to - move.from) * ease(u);
         if (u >= 1) move = null;
       } else if (line < LINES.length) {
@@ -144,9 +153,9 @@
     root.style.scrollBehavior = 'auto';
     const step = (now) => {
       // the window went narrow on the way, where nothing glides: land at once
-      const gone = !g.live(), u = gone ? 1 : Math.min(1, (now - t0) / ms);
+      const gone = !g.live(), u = gone ? 1 : Math.max(0, Math.min(1, (now - t0) / ms)); // a frame can be stamped a hair before the glide began
       if (gone && g.chain) (down ? g.el.nextElementSibling : g.el.previousElementSibling)?.scrollIntoView({ behavior: 'instant' });
-      else scrollTo(0, y(ease(u)));
+      else scrollTo(0, y(!down && g.back ? g.back(u) : ease(u)));
       if (u < 1) return requestAnimationFrame(step);
       root.style.scrollBehavior = '';
       root.classList.remove('gliding');
