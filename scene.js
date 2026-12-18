@@ -117,6 +117,7 @@
     "Still here. Owls don't blink much. Well, a bit.",
   ];
   let owlI = 0, gust = 0;
+  const perch = window.KeeperPerch?.('lighthouse', scene.querySelector('.scene-img'));
   const timeHere = () => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }).format(new Date()).toLowerCase().replace(' ', ' ');
   const P = [
     { id: 'lever', label: 'Lamp lever', b: [1172, 262, 96, 104], act: (x) => { setLamp(!lit, x); return lit ? "Lamp's on. In a foggy town, the one lit window is the one people walk toward. That's what a landing page is for." : "Lamp's off. Now it's a nice building that nobody can find. Most websites live here."; } },
@@ -124,7 +125,7 @@
     { id: 'bell', label: 'Bell', b: [1292, 160, 70, 92], act: (x) => { sound.play('bell', { x }); ripple(1328, 205, 46); return "Ding. That's what a new enquiry should sound like."; } },
     { id: 'horn', label: 'Foghorn', b: [1322, 242, 112, 146], act: (x) => { sound.play('foghorn', { x }); blast(); return 'BWOOOH. The horn clears the air for a moment, then the fog rolls back. A clear page keeps it clear.'; } },
     { id: 'vane', label: 'Weathervane', b: [1118, 6, 146, 96], act: (x) => { sound.play('whoosh', { x }); gust = 1; return "Wind's off the Sound tonight. We're local: Seattle, Bellevue, Redmond and Woodinville."; } },
-    { id: 'owl', label: 'The Keeper', b: [962, 206, 106, 186], act: (x) => { sound.play('hoot', { x }); blink(); return owlLines[owlI++ % owlLines.length]; } },
+    { id: 'owl', label: 'The Keeper', b: [962, 206, 106, 186], act: (x) => { sound.play('hoot', { x }); sound.play('ruffle', { x, gain: .4, delay: .1 }); blink(); perch?.ruffle(); return owlLines[owlI++ % owlLines.length]; } },
     { id: 'clock', label: 'Clock', b: [1198, 406, 100, 112], act: (x) => { sound.play('tick', { x }); return `It's ${timeHere()} in Seattle. Write to us now and you'll hear back within a day.`; } },
     { id: 'book', label: 'Logbook', b: [1186, 532, 116, 82], act: (x) => { sound.play('page', { x }); return 'The Keeper’s logbook: seven pages built so far, each for a business that wanted to be found. <a href="#cabinet">Open it →</a>'; }, ms: 8000 },
     { id: 'rope', label: 'Mooring rope', b: [1298, 482, 80, 142], act: (x) => { sound.play('creak', { x }); return 'Visitors tie up here. A good page gives them a reason to stay a while.'; } },

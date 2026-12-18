@@ -263,6 +263,9 @@
   const count = document.getElementById('fixCount');
   const now = document.getElementById('fixNow');
   const flash = (el) => { el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl'); };
+  // the Keeper, up on the roof, turns to watch each thing being fixed
+  const owl = window.KeeperPerch?.('street', stage.querySelector('.stage-img'));
+  const FIXED = [[772, 585], [726, 714], [607, 790], [607, 850], [857, 716]];
   let step = -1;
   const setStep = (n) => {
     if (n === step) return;
@@ -290,6 +293,7 @@
       () => { flash(door); sound.play('bell', { gain: .45 }); },
     ];
     for (let k = prev; k < n; k++) fx[k]?.();
+    if (n) owl?.look(...FIXED[n - 1], 2200);
   };
   // a caption takes you to its step
   items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => {
@@ -309,7 +313,7 @@
     const [x, y, w, h] = p.b;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'shop-hit'; b.style.cssText = pct(x, y, w, h); b.setAttribute('aria-label', p.label);
-    b.addEventListener('click', (e) => { sound.play(p.snd, { x: e.clientX }); note(p.say(), x + w / 2, y + h / 2, p.ms); });
+    b.addEventListener('click', (e) => { sound.play(p.snd, { x: e.clientX }); if (p.label === 'The Keeper') owl?.look(...FIXED[Math.max(0, step - 1)], 1800); note(p.say(), x + w / 2, y + h / 2, p.ms); });
     hits.append(b);
   });
 
