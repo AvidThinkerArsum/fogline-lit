@@ -1,8 +1,9 @@
 /* Glides: the moments between two scenes play themselves.
    The moment you scroll into one going down, the page carries you to where the next scene has landed, its words in
    place; going up, it carries you back to the end of the scene before. While it plays, the wheel, touch and keys are
-   held, so a pause halfway or a hard flick can't leave you between two scenes. The scenes themselves (the beam's
-   lines, Main Street's repairs, the cabinet's domes...) still move only as you scroll.
+   held, so a pause halfway or a hard flick can't leave you between two scenes. The scenes themselves (Main Street's
+   repairs, the cabinet's domes...) still move only as you scroll. The one exception is the beam: going down, its four
+   lines play too (see "the beam" below); going back up, they're scrolled.
    Two kinds:
    - a passage with nothing else in it: a .pass marked data-glide="seconds" plays from end to end;
    - a passage that is only part of a scene: listed in PARTS, from one point to another.
@@ -18,14 +19,14 @@
 
   /* from and to: [section, how far through it]. The numbers are where that scene's own words or camera leave off (index.html, street.js, cabinet.js) */
   const PARTS = [
-    { name: 'lens', from: ['.pass-lens', 0], to: ['.pass-lens', .312], secs: 3.4 },   // into the lamp, up to the beam's first line
-    { name: 'fog', from: ['.pass-lens', .855], to: ['.pass-lens', 1], secs: 2.8 },      // the last line, then the fog and Main Street in it
+    { name: 'lens', from: ['.pass-lens', 0], to: ['.pass-lens', .312], secs: 3.4, up: true },   // up only, going down is the beam's own: into the lamp, up to the beam's first line
+    { name: 'fog', from: ['.pass-lens', .855], to: ['.pass-lens', 1], secs: 2.8, up: true },      // up only: the last line, then the fog and Main Street in it
     { name: 'door', from: ['#street', .56], to: ['#cabinet', .12], secs: 4.4 },         // the café door opens, through it, into the cabinet's light
   ];
   const glides = [
-    ...PARTS.map(({ name, from, to, secs }) => {
+    ...PARTS.map(({ name, from, to, secs, up }) => {
       const a = document.querySelector(from[0]), b = document.querySelector(to[0]);
-      return a && b && { name, el: a, secs, wait: 0, live: () => wide.matches, a: () => at(a, from[1]), b: () => at(b, to[1]) };
+      return a && b && { name, el: a, secs, up, wait: 0, live: () => wide.matches, a: () => at(a, from[1]), b: () => at(b, to[1]) };
     }).filter(Boolean),
     ...[...document.querySelectorAll('.pass[data-glide]')].map((el) => ({
       name: el.id, el, secs: +el.dataset.glide || 2, wait: (+el.dataset.glideWait || 0) * 1000, chain: true,
@@ -45,19 +46,77 @@
     play(g, true);
     return true;
   };
+
+  /* the beam, going down: one push plays the whole scene. Into the lamp, then each line writes itself, stays a second
+     once it's written, and gives way to the next; after the last one, the fog and Main Street. While a line is up the
+     camera keeps drifting a little, so the light never stops. Scrolling up (or following a link) stops it and hands the scroll back. */
+  const beam = document.querySelector('.pass-lens');
+  const LINES = [ // where each line is on screen (index.html): from, to, seconds to drift across, seconds it stays once written
+    [.312, .39, 3.2, 1], [.47, .56, 3, 1.4], [.63, .715, 2.6, 1], [.78, .855, 2.6, 1.2],
+  ];
+  const words = beam ? [...beam.querySelectorAll('.pw')] : [];
+  const written = (i) => !words[i]?.querySelector('.pw-word > span:not(.on)');
+  let show = 0; // the next frame of the beam's show, 0 when it isn't playing
+  const stopShow = () => {
+    if (!show) return;
+    cancelAnimationFrame(show); show = 0; busy = false; lastY = scrollY;
+    root.style.scrollBehavior = ''; root.classList.remove('gliding');
+  };
+  const playBeam = () => {
+    let p = Math.max(0, (scrollY - at(beam, 0)) / (at(beam, 1) - at(beam, 0))), last = performance.now(), move = null, since = 0, up = 0;
+    let line = LINES.findIndex(([, to]) => p < to - .001);
+    if (line < 0) line = LINES.length;
+    const go = (to, secs) => { move = { from: p, to, ms: secs * 1000, t: 0 }; };
+    const next = () => { // on to the line's place, or out to Main Street
+      since = up = 0;
+      if (line >= LINES.length) go(1, Math.max(.35, 2.8 * Math.min(1, (1 - p) / .145)));
+      else if (p < LINES[line][0]) go(LINES[line][0], line ? .9 : Math.max(.35, 3.4 * (1 - p / .312)));
+    };
+    busy = true;
+    root.classList.add('gliding');
+    root.style.scrollBehavior = 'auto';
+    next();
+    const step = (now) => {
+      if (!wide.matches || off()) return stopShow(); // the window went narrow: the scroll is yours again, right there
+      const dt = Math.min(100, Math.max(0, now - last)); last = now;
+      if (move) {
+        move.t += dt;
+        const u = Math.min(1, move.t / move.ms);
+        p = move.from + (move.to - move.from) * ease(u);
+        if (u >= 1) move = null;
+      } else if (line < LINES.length) {
+        const [from, to, secs, stay] = LINES[line];
+        p = Math.min(to, p + (to - from) * dt / 1000 / secs);
+        up += dt; if (written(line)) since += dt;
+        if (since >= stay * 1000 || up > 8000) { line++; next(); }
+      }
+      scrollTo(0, at(beam, p) + (p >= 1 ? 2 : 0));
+      if (p < 1) { show = requestAnimationFrame(step); return; }
+      show = 0;
+      root.style.scrollBehavior = '';
+      root.classList.remove('gliding');
+      document.dispatchEvent(new CustomEvent('glided', { detail: { el: beam, name: 'fog', down: true } }));
+      setTimeout(() => { busy = false; lastY = scrollY; }, 1200);
+    };
+    show = requestAnimationFrame(step);
+  };
+
   const mine = () => { input = performance.now(); };
   const KEYS = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
-  addEventListener('wheel', (e) => { mine(); if (busy || (e.deltaY > 2 && pushDown())) e.preventDefault(); }, { passive: false });
-  addEventListener('touchmove', (e) => { mine(); if (busy) e.preventDefault(); }, { passive: false });
+  addEventListener('wheel', (e) => { mine(); if (show && e.deltaY < -4) stopShow(); if (busy || (e.deltaY > 2 && pushDown())) e.preventDefault(); }, { passive: false });
+  let finger = 0;
+  addEventListener('touchstart', (e) => { finger = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => { mine(); if (show && e.touches[0].clientY - finger > 24) stopShow(); if (busy) e.preventDefault(); }, { passive: false });
   addEventListener('keydown', (e) => {
     if (!KEYS.has(e.key) || e.target.closest?.('input, textarea, select')) return;
+    if (show && ['PageUp', 'ArrowUp', 'Home', 'End'].includes(e.key)) stopShow();
     if (busy) { e.preventDefault(); return; }
     if (e.key === 'Home' || e.key === 'End') { input = -1e4; return; } // a jump, like a link
     if (e.key === ' ' && e.target.closest?.('button, a, [role="button"]')) return;
     mine();
     if ((e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey)) && pushDown()) e.preventDefault();
   });
-  addEventListener('click', () => { input = -1e4; }, true); // whatever a click scrolls to, it isn't a passage
+  addEventListener('click', (e) => { input = -1e4; if (e.target.closest?.('a[href]')) stopShow(); }, true); // whatever a click scrolls to, it isn't a passage
 
   // data-glide-wait: going down, the scene before it first lets its words fade (.leaving, for that many seconds),
   // held exactly where it is, and only then does the passage play
@@ -103,8 +162,9 @@
     const y = scrollY, dy = y - lastY; lastY = y;
     if (off()) return;
     const yours = performance.now() - input < 700;
+    if (yours && dy > 0 && beam && wide.matches && y >= at(beam, 0) + edge() && y <= at(beam, 1) - edge()) { playBeam(); return; }
     for (const g of glides) {
-      if (!g.live()) continue;
+      if (!g.live() || (g.up && dy > 0)) continue;
       const a = g.a();
       if (g.chain && y <= a) g.el.previousElementSibling?.classList.remove('leaving');
       // anywhere inside it, the way you're scrolling is the way it goes
@@ -117,7 +177,7 @@
   window.FogGlide = (name) => {
     const g = glides.find((q) => q.name === name);
     if (!g || busy || off() || !g.live()) return false;
-    play(g, true);
+    if (g.el === beam) playBeam(); else play(g, true);
     return true;
   };
 })();
