@@ -1,6 +1,7 @@
 /* Fogline sound: every sound is synthesised in the browser, so there are no audio files to load.
-   Four beds play under the scenes: the sea and wind (everywhere, quieter after the lighthouse),
-   rain on Main Street, a music box with a ticking clock at the workbench (and the stage), and a slow waltz at the box office.
+   Five beds play under the scenes: the sea and wind (everywhere, quieter after the lighthouse),
+   rain on Main Street, a music box with a ticking clock at the workbench (and the stage), a slow waltz at the box office,
+   and a breeze in the trees with birdsong on opening day. The sleeping owl snores in time with its breathing.
    Off on every load, until the visitor turns it on. Each play is nudged a little in pitch and volume so
    repeats never sound identical, and panned toward where the click happened. */
 (() => {
@@ -133,6 +134,21 @@
       }
       const o = out(.07 * g, S.pan), tt = t + 1.05, end = env(o, tt, .25, .1, .7), b = filt('bandpass', 700 * r, .7, o);
       b.frequency.setValueAtTime(800 * r, tt); b.frequency.linearRampToValueAtTime(380 * r, end); nsrc(b, tt, end);
+    },
+    // the Keeper asleep: a long soft breath out through the beak with a small whistle in it, then a purring snore in.
+    // Timed to owl.js, which starts a breath out every 4.6 seconds and the next breath in 2.85 seconds later.
+    snore(t, r, g) {
+      const o = out(.13 * g, S.pan), end = env(o, t + .08, .5, .25, 1.3), b = filt('bandpass', 900, .9, o);
+      b.frequency.setValueAtTime(980 * r, t); b.frequency.exponentialRampToValueAtTime(420 * r, end); nsrc(b, t, end);
+      const w = out(.028 * g, S.pan), we = env(w, t + .25, .35, .1, .8);
+      const wh = osc('sine', 720 * r, w, t + .25, we); wh.frequency.exponentialRampToValueAtTime(500 * r, we);
+      const at = t + 2.9, i = out(.34 * g, S.pan), ie = env(i, at, .75, .3, .4);
+      const purr = ctx.createGain(); purr.gain.value = .5; purr.connect(i); // the flutter that makes it a snore
+      const v = ctx.createOscillator(), vg = ctx.createGain(); v.type = 'triangle'; vg.gain.value = .5;
+      v.frequency.setValueAtTime(19 * r, at); v.frequency.linearRampToValueAtTime(27 * r, ie); v.connect(vg).connect(purr.gain); v.start(at); v.stop(ie);
+      nsrc(filt('bandpass', 430 * r, 1.6, purr), at, ie);
+      const throat = ctx.createGain(); throat.gain.value = .32; throat.connect(purr);
+      const s = osc('sawtooth', 92 * r, filt('lowpass', 420, 1, throat), at, ie); s.frequency.linearRampToValueAtTime(118 * r, ie);
     },
     hoot(t, r, g) {
       [0, .36].forEach((d, i) => {
@@ -344,18 +360,77 @@
     }
   };
 
+  // opening day: a breeze moving through the blossom, and small birds answering each other from either side.
+  // The breeze is baked into a 14-second loop: a low wind and a leafy rustle that rise and fall on the same gusts.
+  let garden = null, breeze = null;
+  const bakeBreeze = () => {
+    if (breeze || !ctx) return;
+    const sr = ctx.sampleRate, L = 14, len = sr * L, TAU = Math.PI * 2;
+    breeze = ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = breeze.getChannelData(c); let low = 0, low2 = 0, soft = 0, flut = 0, to = 0;
+      for (let i = 0; i < len; i++) {
+        const u = i / len * TAU, w = Math.random() * 2 - 1;
+        // whole numbers of swells per loop, so the end meets the beginning; the right ear hears each gust a moment later
+        const gust = .5 + .28 * Math.sin(u * 2 - c * .35) + .16 * Math.sin(u * 5 + 1 - c * .5) + .06 * Math.sin(u * 11 + 2);
+        low += (w - low) * .045; low2 += (low - low2) * .045;            // wind: a soft, low rush
+        soft += (w - soft) * .5;                                          // leaves: the airy top of the same noise
+        if (i % 700 === 0) to = Math.random(); flut += (to - flut) * .0016; // each leaf-flutter a little different
+        d[i] = low2 * 2.4 * (.35 + gust) + (soft - low) * .2 * Math.max(0, gust - .18) * (.45 + flut * 1.1);
+      }
+      const f = 4000; for (let i = 0; i < f; i++) { const w = i / f; d[i] = d[i] * w + d[len - f + i] * (1 - w); } // seam
+    }
+  };
+  const gardenBed = () => {
+    if (garden || !ctx) return garden;
+    bakeBreeze();
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
+    const s = ctx.createBufferSource(); s.buffer = breeze; s.loop = true; s.loopEnd = 14 - 4000 / ctx.sampleRate;
+    const air = ctx.createGain(); air.gain.value = .2; air.connect(g); // well under the birds
+    s.connect(filt('highpass', 170, .5, filt('lowpass', 6000, .4, air))); s.start();
+    // the birds sit further off: rounded, with a faint answer from the far side of the street
+    const birds = filt('lowpass', 6500, .4, g), echo = ctx.createDelay(1), back = ctx.createGain(), wet = ctx.createGain();
+    echo.delayTime.value = .19; back.gain.value = .3; wet.gain.value = .22;
+    birds.connect(echo); echo.connect(back).connect(echo); echo.connect(wet).connect(g);
+    garden = { g, birds, next: 0, timer: 0, last: 0 };
+    return garden;
+  };
+  // one note: a pure whistle that slides from one pitch to another
+  const peep = (t, f0, f1, len, gain, dest) => {
+    const o = ctx.createOscillator(), e = ctx.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len);
+    e.gain.setValueAtTime(.0001, t); e.gain.exponentialRampToValueAtTime(gain, t + Math.min(.03, len * .3)); e.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(e).connect(dest); o.start(t); o.stop(t + len + .02);
+  };
+  const R = (a, b) => a + Math.random() * (b - a);
+  const SONGS = [
+    (t, k, v, d) => { peep(t, 3650 * k, 3560 * k, .34, v, d); peep(t + .42, 3080 * k, 3020 * k, .4, v * .85, d); },                       // two long whistles, high then low
+    (t, k, v, d) => { for (let i = 0, n = 5 + Math.random() * 4 | 0, at = t; i < n; i++) { const f = R(2100, 3300) * k, l = R(.08, .17); peep(at, f, f * R(.82, 1.24), l, v * R(.6, 1), d); at += l + R(.03, .09); } }, // a robin, rambling
+    (t, k, v, d) => { for (let i = 0, n = 2 + Math.random() * 3 | 0; i < n; i++) peep(t + i * .17, 4700 * k, 3300 * k, .07, v * .8, d); },   // chirp, chirp
+    (t, k, v, d) => { for (let i = 0; i < 11; i++) peep(t + i * .062, 4050 * k, 3550 * k, .045, v * .55 * Math.sin(Math.PI * (i + 1) / 12), d); }, // a soft trill
+  ];
+  const sing = () => {
+    if (ctx.currentTime + .3 < garden.next) return;
+    const t = Math.max(garden.next, ctx.currentTime + .05), side = R(-.85, .85), song = SONGS[garden.last = (garden.last + 1 + (Math.random() * (SONGS.length - 1) | 0)) % SONGS.length], k = R(.92, 1.08);
+    const perch = (p) => { if (!ctx.createStereoPanner) return garden.birds; const n = ctx.createStereoPanner(); n.pan.value = p; n.connect(garden.birds); setTimeout(() => n.disconnect(), 6000); return n; };
+    song(t, k, R(.05, .15), perch(side));
+    if (Math.random() < .35) song(t + R(1, 1.5), k * R(.96, 1.05), R(.03, .07), perch(-side)); // another one answers
+    garden.next = t + R(1.5, 4.2);
+  };
+
   const shopWant = {};
   const api = {
     get on() { return on; },
     get state() { return ctx ? ctx.state : 'not started'; },
     set(v) {
       on = v;
-      if (v) { boot(); ctx && ctx.resume(); ambience(); rain(); api.ambience(api._amb ?? 1); api.rain(api._rain ?? 0); api.workshop(shopWant.bench ?? 0, 'bench'); api.booth(api._booth ?? 0); }
+      if (v) { boot(); ctx && ctx.resume(); ambience(); rain(); api.ambience(api._amb ?? 1); api.rain(api._rain ?? 0); api.workshop(shopWant.bench ?? 0, 'bench'); api.booth(api._booth ?? 0); setTimeout(() => { if (on) { bakeBreeze(); api.spring(api._spring ?? 0); } }, 400); }
       else if (ctx) {
         if (amb) amb.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
         if (rainBed) rainBed.g.gain.setTargetAtTime(0, ctx.currentTime, .15);
         if (shop) { shop.g.gain.setTargetAtTime(0, ctx.currentTime, .15); clearInterval(shop.timer); shop.timer = 0; }
         if (booth) { booth.g.gain.setTargetAtTime(0, ctx.currentTime, .15); clearInterval(booth.timer); booth.timer = 0; }
+        if (garden) { garden.g.gain.setTargetAtTime(0, ctx.currentTime, .15); clearInterval(garden.timer); garden.timer = 0; }
         // then stop the audio engine altogether, so nothing at all can play
         setTimeout(() => { if (!on) ctx.suspend(); }, 700);
       }
@@ -393,6 +468,15 @@
       b.g.gain.setTargetAtTime(.085 * level, ctx.currentTime, .9);
       if (level > 0 && !b.timer) { b.next = Math.max(b.next, ctx.currentTime + .1); b.timer = setInterval(waltz, 100); }
       if (level <= 0 && b.timer) { const tm = b.timer; b.timer = 0; setTimeout(() => clearInterval(tm), 2500); }
+    },
+    // level 0..1 for opening day's breeze and birdsong
+    spring(level) {
+      api._spring = level;
+      if (!on || !ctx || (!level && !garden)) return;
+      const b = gardenBed();
+      b.g.gain.setTargetAtTime(.5 * level, ctx.currentTime, .8);
+      clearInterval(b.timer); b.timer = 0;
+      if (level > 0) { b.next = ctx.currentTime + .9; b.timer = setInterval(sing, 120); }
     },
     play(name, { x = null, delay = 0, gain = 1, dur } = {}) {
       if (!on || !S[name]) return;
