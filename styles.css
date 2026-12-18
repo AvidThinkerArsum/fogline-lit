@@ -309,6 +309,66 @@ a { color: inherit; }
   .memory-result { font-size: .98rem; }
 }
 
+/* Scene 3: the cabinet. One picture; the domes are buttons laid over it. */
+.cabinet { position: relative; background: #0f1512; }
+.cabinet-stage { width: 100%; aspect-ratio: 3 / 2; max-height: 100svh; min-height: 560px; --ax: .5; --ay: .2; background: #101511; }
+.cabinet-stage .stage-box { transition: transform 1s var(--ease); }
+.cabinet-stage .stage-box > * { position: absolute; }
+.cabinet.zoomed .stage-box { transform: scale(2.4); }
+.cabinet-copy { position: absolute; z-index: 3; left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; transition: opacity .5s; }
+.cabinet-copy > * { max-width: min(30vw, 26rem); }
+.cabinet-copy .display { font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
+.cabinet-how { color: var(--mist); margin: 1.2rem 0 0; }
+.cabinet.zoomed .cabinet-copy { opacity: 0; }
+.cab-dark { left: 38.5%; top: 27.5%; width: 55.5%; height: 61%; background: rgba(4, 7, 6, .82); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.cabinet.lights-out .cab-dark { opacity: 1; }
+.cab-lamp {
+  left: 52%; top: 22%; width: 30%; height: 40%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 200, 130, .32), rgba(255, 170, 90, .08) 60%, transparent);
+  animation: lamp 5s ease-in-out infinite;
+}
+.cabinet.lights-out .cab-lamp { opacity: 0; animation: none; }
+@keyframes lamp { 50% { opacity: .75; } }
+.dome {
+  position: absolute; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  border-radius: 48% 48% 10% 10% / 42% 42% 8% 8%; overflow: hidden;
+}
+.dome::before { /* warm light rising in the glass */
+  content: ""; position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(60% 55% at 50% 62%, rgba(255, 196, 120, .38), transparent 70%);
+}
+.dome::after { /* a glint that runs across the glass */
+  content: ""; position: absolute; top: -10%; bottom: -10%; width: 30%; left: -40%; transform: skewX(-18deg); mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 228, .45), transparent);
+}
+.dome:hover::before, .dome:focus-visible::before { opacity: 1; }
+.dome:hover::after, .dome:focus-visible::after { animation: glint-run .9s var(--ease); }
+@keyframes glint-run { to { left: 120%; } }
+.dome:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 2px; }
+.dome.seen::before { opacity: .45; }
+.plaque i { font-style: normal; }
+.plaque {
+  position: absolute; left: 50%; bottom: -1.9rem; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font: 400 .66rem/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: #2a1b0e;
+  background: linear-gradient(#e7c98e, #b8904f); padding: .38rem .6rem; border-radius: 4px; box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+  opacity: 0; transition: opacity .2s, transform .2s;
+}
+.dome-wrap { position: absolute; }
+.dome-wrap:hover .plaque, .dome-wrap:focus-within .plaque { opacity: 1; transform: translate(-50%, -3px); }
+.cab-card { margin: 0; left: 83.2%; top: 76.3%; width: 5.9%; height: 6.6%; display: grid; place-items: center; transform: rotate(-3deg); overflow: hidden; pointer-events: none; }
+.cab-card span { font: italic 400 calc(var(--s, 1) * 13px)/1.05 var(--serif); color: #3b2a1c; text-align: center; opacity: 0; transition: opacity .8s; }
+.cab-card.on span { opacity: 1; }
+.cab-hit { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cab-hit:focus-visible { outline: 2px solid var(--cedar-soft); outline-offset: 2px; border-radius: 8px; }
+
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
+  .cabinet-stage { aspect-ratio: auto; height: calc(100vw * 1.08); min-height: 0; max-height: none; --ax: .93; --ay: .5; }
+  .cabinet-copy { position: relative; transform: none; top: auto; padding: 5rem 0 1rem; }
+  .cabinet-copy > * { max-width: none; }
+  .plaque { opacity: 1; font-size: .5rem; padding: .24rem .34rem; bottom: -1.2rem; }
+  .plaque i { display: none; }
+}
+
 /* Marquee */
 .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 1.3rem 0; background: var(--ink); }
 .marquee-track { display: flex; gap: 2.2rem; width: max-content; animation: marquee 48s linear infinite; align-items: center; }
