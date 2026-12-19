@@ -111,7 +111,10 @@
     sound.play('chime', { x: e.clientX, gain: .35 });
     note('The lanterns are our clock: one lights for every fourteen-odd hours we work. All five lit, and your first screen is ready.', 910, 790);
   });
+  // the Keeper lifts its lantern: when the curtain opens, when the page is shown, and when you ask
+  const owl = window.KeeperPerch?.('curtain', stage.querySelector('.stage-img'), { light: stage.querySelector('.cur-owl-light') });
   hit('The Keeper', [1205, 495, 245, 420]).addEventListener('click', (e) => {
+    owl?.lift();
     sound.play('hoot', { x: e.clientX });
     note(!flags.open ? 'The cord, on the right. Give it a pull.' : !flags.sent ? 'Just the address. No logins, no forms, no call needed yet.'
       : !flags.back ? 'Three nights in the workshop. I keep my lantern lit.' : 'Seen it first, and paid nothing. That’s how it should work.', 1290, 600);
@@ -168,11 +171,11 @@
     if (Math.abs(part - lastPart) > .002) { lastPart = part; section.style.setProperty('--part', part.toFixed(3)); section.classList.toggle('parting', part > .002); }
     section.classList.toggle('pulled', pulled);
     if (byScroll >= .999) pulled = false; // the scroll has caught up with the tassel
-    flag('open', n >= 1 || pulled, () => { sound.play('whoosh', { gain: .7 }); sound.play('creak', { delay: .15, gain: .4 }); });
+    flag('open', n >= 1 || pulled, () => { sound.play('whoosh', { gain: .7 }); sound.play('creak', { delay: .15, gain: .4 }); setTimeout(() => owl?.lift(19, 2000), 500); });
     flag('sent', p >= SENT, () => { sound.play('pop', { gain: .8 }); sound.play('whoosh', { delay: .35, gain: .5 }); });
     flag('back', p >= H1, () => sound.play('whoosh', { gain: .55 }));
     flag('opened', p >= OPEN, () => { sound.play('page'); sound.play('page', { delay: .3, gain: .6 }); });
-    flag('shown', p >= SHOWN, () => sound.play('bell', { gain: .4 }));
+    flag('shown', p >= SHOWN, () => { sound.play('bell', { gain: .4 }); owl?.lift(19, 2000); });
     // the hours, and the lanterns that count them
     const h = Math.round(clamp((p - H0) / (H1 - H0)) * 72);
     if (h !== hoursShown) {

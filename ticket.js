@@ -170,6 +170,8 @@
     if (on && loud) { sound.play('clink', { delay: .62, gain: .55 }); sound.play('clink', { delay: .74, gain: .3 }); sound.play('bell', { delay: .95, gain: .18 }); }
     render();
   };
+  // the Keeper nods it through
+  const owl = window.KeeperPerch?.('ticket', section.querySelector('.stage-img'));
   const setStamp = (on, loud) => {
     if (stamped === on) return;
     stamped = on;
@@ -177,6 +179,7 @@
     ink.classList.toggle('on', on);
     section.classList.toggle('stamped', on);
     if (on && loud) sound.play('clunk', { gain: .8 });
+    if (on) setTimeout(() => owl?.nod(), 450);
     render();
   };
 
@@ -420,7 +423,7 @@
     note('Different budget? Slip us your number. We’d rather scope something smart together than lose a good business over a figure. <a href="#start">Tell us →</a>', cx, cy);
   });
   add('', 'Bulb', [820, 280, 92, 136], (e, cx, cy) => { sound.play('hum', { x: e.clientX, gain: .5 }); note('It lights up while it prints. No hidden lines, no surprise fees.', cx, cy); });
-  add('', 'The Keeper', [955, 80, 165, 300], (e, cx, cy) => { sound.play('hoot', { x: e.clientX }); note('A traditional agency would charge well into five figures for this and take months. We show our sums.', cx, cy); });
+  add('', 'The Keeper', [955, 80, 165, 300], (e, cx, cy) => { sound.play('hoot', { x: e.clientX }); owl?.nod(); note('A traditional agency would charge well into five figures for this and take months. We show our sums.', cx, cy); });
   add('', 'Bell', [495, 700, 118, 130], (e, cx, cy) => {
     sound.play('bell', { x: e.clientX, gain: .5, });
     note('Ding. A question about a line? The logbook is next door, and every question we get is in it.', cx, cy);
