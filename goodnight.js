@@ -43,11 +43,17 @@
   const owl = window.KeeperOwl?.(boxEl, stage.querySelector('.stage-img'), { reduced });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; owl?.show(visible); }).observe(stage);
   if (owl) new IntersectionObserver(([e], me) => { if (e.isIntersecting) { owl.near(); me.disconnect(); } }, { rootMargin: '100% 0px' }).observe(stage);
-  if (!reduced) {
-    let breaths = 0;
-    if (owl) owl.onBreath = () => { if (!owl.peeking) { z(); if (breaths++ % 2) z(700); } };
-    else setInterval(() => { if (visible) { z(); z(700); } }, 4200);
-  }
+  // it snores while it sleeps, one snore to a breath; bothered, it's quiet for a breath or two before it drops off again
+  let hush = 0;
+  const snore = () => {
+    const r = stage.getBoundingClientRect(), mid = innerHeight / 2;
+    if (!visible || document.hidden || r.top > mid || r.bottom < mid || performance.now() < hush) return;
+    const b = boxEl.getBoundingClientRect();
+    sound.play('snore', { x: b.left + b.width * .45, gain: .75 });
+  };
+  let breaths = 0;
+  if (owl && !reduced) owl.onBreath = () => { if (!owl.peeking) { z(); if (breaths++ % 2) z(700); snore(); } };
+  else setInterval(() => { if (!visible) return; if (!reduced) { z(); z(700); } snore(); }, 4600);
 
   /* ---------- a loose feather or two ---------- */
   let plume = null;
@@ -103,7 +109,7 @@
   const says = [900, 170]; // beside its head, never over its face
   const bother = (e, move) => {
     if (owl?.peeking) return;
-    pokes++;
+    pokes++; hush = performance.now() + 5000;
     if (owl && pokes % 4 === 0) {
       owl.peek(); sound.play('hoot', { x: e.clientX, gain: .3 });
       note(pokes === 4 ? 'I’m asleep. This is me, asleep.' : 'Still asleep.', ...says);
