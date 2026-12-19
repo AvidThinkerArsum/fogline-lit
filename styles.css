@@ -403,6 +403,8 @@ a { color: inherit; }
 .cabinet.zoomed .stage-box { transform: scale(2.4); }
 /* the tour: the cabinet holds still for three screens of scroll while the camera looks closer */
 .cabinet { height: 330svh; }
+/* a link here lands where the café's light has cleared (12% of the way in, as in glide.js), not inside the light */
+html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
 .cab-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 /* the room is alive: sun shafts from the top left, leaf shadows moving on the wall, dust in the beam */
 .cab-sun { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
