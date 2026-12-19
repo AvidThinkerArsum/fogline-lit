@@ -168,6 +168,7 @@
   };
 
   /* ---------- the ribbon, the door, the line moving in ---------- */
+  const owl = window.KeeperPerch?.('opening', section.querySelector('.stage-img')); // hops when the ribbon goes
   let cutAt = 0, visitors = 0, nextStep = 0, stepping = null;
   const ribbon = { knot: [873, 708], l: 806, r: 941 };
   const setCount = () => {
@@ -178,6 +179,7 @@
     if (cutAt) return;
     cutAt = performance.now();
     section.classList.add('open');
+    setTimeout(() => owl?.hop(), 280);
     if (loud) { sound.play('tear', { gain: .4 }); sound.play('bell', { delay: .35, gain: .45 }); sound.play('chime', { delay: .7, gain: .3 }); }
     for (let i = 0; i < 34; i++) drop(TREES[i % 2], DOOR[0] + (Math.random() - .5) * 160, 640 + Math.random() * 60, true);
     nextStep = cutAt + 2400;
@@ -354,6 +356,7 @@
   });
   add('The Keeper', [935, 690, 90, 140], (e, cx, cy) => {
     sound.play('hoot', { x: e.clientX });
+    if (cutAt) owl?.hop(); else owl?.look(...ribbon.knot, 1800);
     note(cutAt ? `${visitors ? `${visitors} in so far. ` : ''}I just hold the lantern. The page does the rest.` : 'Go on. Cut the ribbon.', cx, cy);
   });
   add('The lighthouse', [1240, 70, 90, 90], (e, cx, cy) => {

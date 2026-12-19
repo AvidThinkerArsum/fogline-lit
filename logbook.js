@@ -106,6 +106,10 @@
     return el;
   };
 
+  // the Keeper leans over to read what's being written
+  const owl = window.KeeperPerch?.('logbook', boxEl.querySelector('.stage-img'));
+  const read = (ms) => { owl?.lean(-.075, ms); owl?.look(1000, 560, ms); };
+
   /* ---------- the tabs ---------- */
   const labels = [];
   Q.forEach((item, i) => {
@@ -115,6 +119,7 @@
     boxEl.append(lab); labels.push(lab);
     add(`Question ${i + 1}: ${item.q}`, [x - 6, y - 4, 84, 56], () => {
       labels.forEach((l, j) => l.classList.toggle('on', j === i));
+      read(3400);
       write(`<p class="no write">No. 0${i + 1}</p><p class="q write d2">${esc(item.q)}</p>`,
         `<p class="a write d3">${esc(item.a)}</p><p class="sig write d3">— the Keeper</p>`);
     });
@@ -123,6 +128,7 @@
   /* ---------- the quill: write your own ---------- */
   add('Quill · ask your own', [1120, 196, 236, 380], () => {
     labels.forEach((l) => l.classList.remove('on'));
+    read(5000);
     sound.play('softtype', { delay: .4, dur: .9 });
     left.innerHTML = '<p class="no write">No. 07</p><p class="q write d2">Your question.</p>';
     typeOut(left, .15, .035, .28);
@@ -140,7 +146,7 @@
 
   /* ---------- the rest of the desk ---------- */
   add('The Keeper', [1252, 322, 214, 352], (e, cx, cy) => {
-    sound.play('hoot', { x: e.clientX });
+    sound.play('hoot', { x: e.clientX }); read(1600);
     note('Do we only work around Seattle? We’re based here and love meeting in person in Seattle, Bellevue, Redmond and Woodinville. But we work with businesses anywhere.', cx, cy);
   });
   add('Lamp', [96, 20, 470, 340], (e, cx, cy) => {
