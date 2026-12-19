@@ -206,8 +206,12 @@
     figs.forEach((f) => { f.from = f.slot; });
   };
 
+  // the shadow under each pair of feet: blurred once here, not for everyone on every frame
+  const shadow = document.createElement('canvas'); shadow.width = 136; shadow.height = 64;
+  { const g = shadow.getContext('2d'); g.scale(2, 2); g.filter = 'blur(6px)'; g.fillStyle = '#1c140c'; g.beginPath(); g.ellipse(34, 16, 22, 4.5, 0, 0, Math.PI * 2); g.fill(); }
+
   /* ---------- drawing ---------- */
-  let last = performance.now(), visible = false, seenFor = 0, landed = false;
+  let last = performance.now(), visible = false, seenFor = 0, landed = false, holding = false;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .35 }).observe(stage);
   // the ribbon waits for you: its clock only starts once you've arrived (the passage has finished, or the street fills the screen)
   document.addEventListener('glided', (e) => { if (e.detail.el.id === 'logExit') landed = e.detail.down; });
@@ -220,7 +224,30 @@
     nudged = true; e.preventDefault();
     note('Not yet. Cut the ribbon first.', 900, 700, 2600);
   }, { passive: false });
-  new IntersectionObserver(([e]) => { if (e.intersectionRatio > .85) landed = true; else if (e.intersectionRatio < .3) { landed = false; seenFor = 0; } }, { threshold: [0, .3, .85] }).observe(stage);
+  new IntersectionObserver(([e]) => { if (e.intersectionRatio > .85) landed = !holding; else if (e.intersectionRatio < .3) { landed = false; seenFor = 0; } }, { threshold: [0, .3, .85] }).observe(stage);
+  /* ---------- arriving: the live street is already there, moving, under the light that opens the passage ----------
+     It's held to the screen from before the light covers the logbook until it has landed, so it never starts as a picture. */
+  const entry = document.getElementById('logExit');
+  const inside = () => { const r = entry.getBoundingClientRect(); return r.top < 0 && r.bottom > innerHeight; };
+  let through = 0;
+  const hold = (v) => {
+    if (v === holding) return;
+    holding = v; stage.classList.toggle('held', v);
+    section.style.minHeight = v ? '100svh' : ''; section.style.zIndex = v ? 2 : ''; // keeps its place on the page; over the logbook, under the passage
+    if (!v && through >= 1) landed = true;
+    music();
+  };
+  // the birds and the breeze come up with the light, and stop when you leave for the armchair
+  let springOn = false;
+  const music = () => {
+    const r = section.getBoundingClientRect();
+    const v = holding ? through > .5 : r.top < innerHeight * .5 && r.bottom > innerHeight * .5;
+    if (v !== springOn) { springOn = v; sound.spring?.(v ? 1 : 0); }
+  };
+  entry?.addEventListener('pass', (e) => { through = e.detail; hold(through > .3 && through < 1 && inside()); music(); });
+  addEventListener('scroll', () => { if (holding && !inside()) { through = entry.getBoundingClientRect().top < 0 ? 1 : 0; hold(false); } music(); }, { passive: true });
+  document.addEventListener('fogline-sound', () => { springOn = false; music(); });
+  music();
   function draw(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (!W) return;
@@ -266,8 +293,7 @@
         if (f.slot > N) { ctx.beginPath(); ctx.rect(OPENING.x, OPENING.y, OPENING.w, OPENING.h); ctx.clip(); }
         ctx.globalAlpha = f.a;
         if (f.slot <= N) {   // a soft shadow where they stand, so they're on the cobbles, not floating over them
-          ctx.save(); ctx.globalAlpha = f.a * .32; ctx.fillStyle = '#1c140c'; ctx.filter = 'blur(3px)';
-          ctx.beginPath(); ctx.ellipse(px + 2, py + 1, 22 * sc, 4.5 * sc, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          ctx.save(); ctx.globalAlpha = f.a * .32; ctx.drawImage(shadow, px + 2 - 34 * sc, py + 1 - 16 * sc, 68 * sc, 32 * sc); ctx.restore();
         }
         ctx.translate(px, py + bob); ctx.rotate(sway); ctx.scale(sc, sc); ctx.translate(-hx, -hy);
         ctx.drawImage(f.c, Q.x, Q.y);
