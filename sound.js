@@ -125,6 +125,15 @@
       const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lg.gain.value = .25;
       lfo.frequency.value = 38; lfo.connect(lg).connect(o.gain); lfo.start(t); lfo.stop(end);
     },
+    // feathers shaken out: a run of soft, quick brushes, then a small breath out
+    ruffle(t, r, g) {
+      for (let i = 0; i < 13; i++) {
+        const tt = t + i * .062 + Math.random() * .02, o = out((.13 + Math.random() * .08) * Math.sin(Math.PI * (i + 1) / 14) * g, S.pan);
+        nsrc(filt('bandpass', (1500 + Math.random() * 1500) * r, .8, o), tt, env(o, tt, .014, .012, .06));
+      }
+      const o = out(.07 * g, S.pan), tt = t + 1.05, end = env(o, tt, .25, .1, .7), b = filt('bandpass', 700 * r, .7, o);
+      b.frequency.setValueAtTime(800 * r, tt); b.frequency.linearRampToValueAtTime(380 * r, end); nsrc(b, tt, end);
+    },
     hoot(t, r, g) {
       [0, .36].forEach((d, i) => {
         const o = out((i ? .32 : .38) * g, S.pan); const tt = t + d; const end = env(o, tt, .05, .1, .22);
