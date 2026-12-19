@@ -828,10 +828,15 @@ a { color: inherit; }
 .gn-glow { left: 61%; top: 34%; width: 22%; height: 34%; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 196, 110, .55), rgba(255, 160, 70, .15) 55%, transparent); animation: lamp 4.5s ease-in-out infinite; transition: opacity .8s; }
 .gn-dark { inset: 0; }
+/* the owl, redrawn over its own picture (owl.js); .stage-img gives it the same tone and the same dimming */
+.gn-owl { pointer-events: none; }
+.gn-plume { left: 0; top: 0; height: auto; pointer-events: none; will-change: transform; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.goodnight.out .gn-plume { filter: brightness(.5); }
+.gn-stage .sc-hit { touch-action: pan-y; }
 .goodnight.out .gn-glow { opacity: 0; animation: none; }
 .goodnight .stage-img { transition: filter 1.2s; }
 .goodnight.out .stage-img { filter: saturate(.6) hue-rotate(-10deg) brightness(.42); }
-.gn-zs { left: 52%; top: 12%; width: 10%; height: 20%; pointer-events: none; }
+.gn-zs { left: 57%; top: 8%; width: 10%; height: 20%; pointer-events: none; }
 .gn-zs i { position: absolute; left: 0; bottom: 0; font: italic 400 calc(var(--s, 1) * 46px)/1 var(--serif); color: rgba(233, 235, 230, .8); font-style: italic; animation: zz 3.2s ease-out forwards; }
 @keyframes zz { from { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } to { opacity: 0; transform: translate(calc(var(--s, 1) * 90px), calc(var(--s, 1) * -170px)) scale(1.2); } }
 .gn-copy { position: relative; z-index: 3; text-align: center; max-width: 40rem; margin: 0 auto; padding: 1rem 1.5rem clamp(4rem, 8vw, 6rem); }
