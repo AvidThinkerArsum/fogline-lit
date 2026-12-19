@@ -422,6 +422,9 @@
     bubble.style.top = Math.max(12, Math.min(stage.clientHeight - bubble.offsetHeight - 12, py - bubble.offsetHeight / 2)) + 'px';
     clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, 3000);
   };
+  // the Keeper is balanced on a spool of thread, more or less
+  const owl = window.KeeperPerch?.('bench', boxEl.querySelector('.stage-img'));
+  if (owl?.canvas) new IntersectionObserver(([e], me) => { if (e.isIntersecting) { me.disconnect(); setTimeout(owl.wobble, 1200); } }, { threshold: 1 }).observe(owl.canvas);
   const extras = [
     { label: 'Round window', b: [905, 20, 440, 440], act: (x) => { sound.play('glass', { x, gain: .8 }); return 'That’s the lighthouse from the top of the page. Its beam still comes round every few seconds. We work where we can see it.'; } },
     { label: 'Lamp', b: [694, 0, 284, 306], act: (x) => {
@@ -430,7 +433,7 @@
       if (shopOn) sound.workshop?.(off ? .45 : 1); // the music box plays softer in the dark
       return off ? 'Lamp off. Good thing the windows have their own light, if you’ve launched.' : 'Lamp on. Back to work.';
     } },
-    { label: 'The Keeper', b: [1140, 340, 165, 280], act: (x) => { sound.play('hoot', { x }); return 'I sit on the thread. Every page is stitched by hand, even the parts AI helps with.'; } },
+    { label: 'The Keeper', b: [1140, 340, 165, 280], act: (x) => { sound.play('hoot', { x }); sound.play('creak', { x, gain: .25, delay: .15 }); owl?.wobble(); return 'I sit on the thread. Every page is stitched by hand, even the parts AI helps with.'; } },
     { label: 'Set square', b: [446, 752, 208, 106], act: (x) => { sound.play('tick', { x }); return 'Every page sits on a grid. You won’t see it. You’d notice if it were missing.'; } },
     { label: 'Brushes', b: [500, 268, 164, 180], act: (x) => { sound.play('page', { x }); return 'The paint pots on the bench are the ones that work. Try them.'; } },
     { label: 'Ruler', b: [1318, 652, 218, 110], act: (x) => { sound.play('tick', { x }); return 'Measured twice: loads in under two seconds on a phone, or we keep going.'; } },

@@ -59,6 +59,9 @@
     { name: null, what: 'Yours, next', b: [1234, 645, 186, 247] },
   ];
   let zoomed = false;
+  // the Keeper, on top, looks down at whichever page you're on
+  const owl = window.KeeperPerch?.('cabinet', boxEl.querySelector('.stage-img'));
+  const lookAt = ([x, y, w, h], ms) => owl?.look(x + w / 2, y + h / 2, ms);
   const zoomTo = (ix, iy) => {
     boxEl.style.transformOrigin = `${ix / IW * 100}% ${iy / IH * 100}%`;
     section.classList.add('zoomed'); zoomed = true;
@@ -78,7 +81,8 @@
     const plaque = document.createElement('span');
     plaque.className = 'plaque'; plaque.setAttribute('aria-hidden', 'true');
     plaque.innerHTML = d.name ? `${d.name}<i> · ${d.what}</i>` : 'Yours, next';
-    b.addEventListener('pointerenter', () => sound.play('chime', { gain: .12 }));
+    b.addEventListener('pointerenter', () => { sound.play('chime', { gain: .12 }); lookAt(d.b, 2400); });
+    b.addEventListener('focus', () => lookAt(d.b, 2400));
     b.addEventListener('click', (e) => {
       if (zoomed) return;
       if (!d.name) {
@@ -135,7 +139,7 @@
     if (lit !== litCount) {
       if (lit > litCount && litCount >= 0) {
         // the one that just lit: its glass shines and it rings (the empty one with the bell)
-        shine(wraps[lit - 1]);
+        shine(wraps[lit - 1]); lookAt(domes[lit - 1].b, 1800);
         sound.play(lit === 8 ? 'bell' : 'chime', { gain: lit === 8 ? .35 : .16 });
       }
       litCount = lit;
@@ -216,7 +220,7 @@
       sound.play('clunk', { x, gain: .6 });
       return lights ? 'Lights on. Good work deserves to be seen.' : 'Lights off. Same seven pages, and nobody can see a thing. That’s most websites.';
     } },
-    { label: 'The Keeper', b: [722, 26, 132, 196], act: (x) => { sound.play('hoot', { x }); return 'Seven pages, each for a business that doesn’t exist. Yet. Every one of them is real and clickable.'; } },
+    { label: 'The Keeper', b: [722, 26, 132, 196], act: (x) => { sound.play('hoot', { x }); lookAt(domes[0].b, 1500); setTimeout(() => lookAt(domes[3].b, 1500), 650); return 'Seven pages, each for a business that doesn’t exist. Yet. Every one of them is real and clickable.'; } },
     { label: 'Cabinet door', b: [1438, 546, 48, 128], act: (x) => { sound.play('creak', { x }); return 'Unlocked. Nothing in here is a mock-up. Lift any dome and you’re inside a working page.'; } },
     { label: 'Window', b: [965, 0, 370, 205], act: (x) => { sound.play('whoosh', { x, gain: .4 }); return 'Blue hour. Our favourite time to ship something.'; } },
   ];
