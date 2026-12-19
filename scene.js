@@ -53,12 +53,13 @@
   };
 
   /* ---------- lamp ---------- */
-  let lit = false;
+  let lit = false, glow = 0, glowAt = 0; // glow follows the lever: the beam comes up once the arm has landed
   const setLamp = (on, x) => {
-    lit = on;
+    lit = on; glowAt = performance.now() + 240;
     scene.classList.toggle('lit', on);
-    sound.play('clunk', { x });
-    if (on) { sound.play('hum', { x, delay: .08 }); sound.play('chime', { x, delay: .35, gain: .5 }); }
+    sound.play('creak', { x, gain: .22 });
+    sound.play('clunk', { x, delay: .24 }); // the arm reaches the end of its travel
+    if (on) { sound.play('hum', { x, delay: .3 }); sound.play('chime', { x, delay: .55, gain: .5 }); }
     store.set('fogline-lamp', on ? 'on' : 'off');
   };
 
@@ -118,7 +119,19 @@
   ];
   let owlI = 0, gust = 0;
   const perch = window.KeeperPerch?.('lighthouse', scene.querySelector('.scene-img'));
-  const timeHere = () => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }).format(new Date()).toLowerCase().replace(' ', ' ');
+  // the clock on the wall keeps the visitor's own time
+  const timeNow = () => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date()).toLowerCase().replace(/\s/g, ' ');
+  const [handH, handM, handS] = ['clockH', 'clockM', 'clockS'].map((id) => document.getElementById(id));
+  const setClock = () => {
+    const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = d.getHours() % 12 + m / 60;
+    handH.setAttribute('transform', `rotate(${(h * 30).toFixed(1)})`); handM.setAttribute('transform', `rotate(${(m * 6).toFixed(1)})`);
+    if (reduced) handS.style.display = 'none'; else handS.setAttribute('transform', `rotate(${s * 6})`);
+  };
+  if (handH && handM && handS) {
+    setClock();
+    // on the second, while the lighthouse is on screen and the camera isn't moving
+    (function tock() { setTimeout(() => { if (!document.hidden && visible && !hero.classList.contains('diving')) setClock(); tock(); }, 1005 - Date.now() % 1000); })();
+  }
   const P = [
     { id: 'lever', label: 'Lamp lever', b: [1172, 262, 96, 104], act: (x) => { setLamp(!lit, x); return lit ? "Lamp's on. In a foggy town, the one lit window is the one people walk toward. That's what a landing page is for." : "Lamp's off. Now it's a nice building that nobody can find. Most websites live here."; } },
     { id: 'lens', label: 'The lens', b: [1108, 160, 180, 100], act: (x) => { sound.play(lit ? 'chime' : 'tick', { x }); return lit ? 'One small flame, seen twenty miles out. A small business can be seen that far too.' : 'A glass lens with nothing lit behind it. Pull the lever and see what it can do.'; } },
@@ -126,7 +139,7 @@
     { id: 'horn', label: 'Foghorn', b: [1322, 242, 112, 146], act: (x) => { sound.play('foghorn', { x }); blast(); return 'BWOOOH. The horn clears the air for a moment, then the fog rolls back. A clear page keeps it clear.'; } },
     { id: 'vane', label: 'Weathervane', b: [1118, 6, 146, 96], act: (x) => { sound.play('whoosh', { x }); gust = 1; return "Wind's off the Sound tonight. We're local: Seattle, Bellevue, Redmond and Woodinville."; } },
     { id: 'owl', label: 'The Keeper', b: [962, 206, 106, 186], act: (x) => { sound.play('hoot', { x }); sound.play('ruffle', { x, gain: .4, delay: .1 }); blink(); perch?.ruffle(); return owlLines[owlI++ % owlLines.length]; } },
-    { id: 'clock', label: 'Clock', b: [1198, 406, 100, 112], act: (x) => { sound.play('tick', { x }); return `It's ${timeHere()} in Seattle. Write to us now and you'll hear back within a day.`; } },
+    { id: 'clock', label: 'Clock', b: [1198, 406, 100, 112], act: (x) => { sound.play('tick', { x }); return `It’s ${timeNow()} where you are. Write to us now and you’ll hear back within a day.`; } },
     { id: 'book', label: 'Logbook', b: [1186, 532, 116, 82], act: (x) => { sound.play('page', { x }); return 'The Keeper’s logbook: seven pages built so far, each for a business that wanted to be found. <a href="#cabinet">Open it →</a>'; }, ms: 8000 },
     { id: 'rope', label: 'Mooring rope', b: [1298, 482, 80, 142], act: (x) => { sound.play('creak', { x }); return 'Visitors tie up here. A good page gives them a reason to stay a while.'; } },
     { id: 'door', label: 'Door', b: [1038, 482, 104, 210], act: (x) => { sound.play('creak', { x, gain: .8 }); setTimeout(() => { if (!window.FogGlide?.('lens')) hero.nextElementSibling?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }, 900); return 'Come on in.'; }, ms: 1600 },
@@ -289,7 +302,9 @@
     mctx.globalCompositeOperation = 'source-over';
     ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(mask, 0, 0); ctx.globalCompositeOperation = 'source-over';
     // the beam: a lighthouse turning, seen from the side
-    if (lit) {
+    if (reduced) glow = lit ? 1 : 0; else if (now >= glowAt) glow += ((lit ? 1 : 0) - glow) * Math.min(1, dt * 5);
+    if (glow > .01) {
+      ctx.globalAlpha = glow;
       const th = reduced ? 3.6 : now / 1000 * (Math.PI * 2 / 9);
       const cx = ox + 1197 * s, cy = oy + 262 * s;
       const dir = Math.cos(th), face = Math.max(0, Math.sin(th));
@@ -305,7 +320,7 @@
       const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, fr);
       fg.addColorStop(0, `rgba(255,230,190,${.35 + .5 * Math.pow(face, 6)})`); fg.addColorStop(1, 'rgba(255,200,140,0)');
       ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cy, fr, 0, 7); ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     }
     // eyes: ease toward where you are
     lookNow.x += (look.x - lookNow.x) * Math.min(1, dt * 6); lookNow.y += (look.y - lookNow.y) * Math.min(1, dt * 6);
@@ -338,7 +353,10 @@
     sound.ambience(visible ? 1 : .15);
     if (visible) start();
   }).observe(hero);
-  if (store.get('fogline-lamp') === 'on' || saved) { lit = true; scene.classList.add('lit'); }
+  if (store.get('fogline-lamp') === 'on' || saved) {
+    // still lit from last time: the lever is already over
+    lit = true; glow = 1; scene.classList.add('still-lever', 'lit'); setTimeout(() => scene.classList.remove('still-lever'), 100);
+  }
   if (reduced) { draw(0, 0); scene.querySelector('.scene-img').addEventListener('load', () => { size(); draw(0, 0); }); }
   else start();
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !reduced) start(); });
@@ -349,20 +367,26 @@
   const lens = document.querySelector('.pass-lens');
   const inner = hero.querySelector('.hero-inner'), foot = hero.querySelector('.hero-foot'), fogEl = document.getElementById('fog');
   const vig = document.createElement('div'); vig.className = 'dive-vig'; vig.setAttribute('aria-hidden', 'true'); hero.append(vig);
+  // the lamp's glow while the camera moves: a layer of its own, so the painting underneath isn't redrawn on every frame
+  const ember = document.createElement('div'); ember.className = 'dive-glow'; ember.setAttribute('aria-hidden', 'true'); scene.querySelector('.scene-img').parentElement.append(ember);
   const wideQ = matchMedia('(min-width: 761px) and (min-aspect-ratio: 6/5)');
   const LX = 1197, LY = 262; // the lamp, in picture pixels
   if (lens && !reduced) lens.addEventListener('pass', (e) => {
     const q = wideQ.matches ? Math.min(1, e.detail / .2) : 0;
     const on = q > .002;
-    const cover = e.detail > .2;
+    const cover = e.detail > .213; // the night behind the beam is solid from .21 on (index.html)
     if (cover !== covered) {
       covered = cover;
-      hero.style.visibility = cover ? 'hidden' : '';
       visible = !cover && hero.getBoundingClientRect().bottom > 0;
       sound.ambience(visible ? 1 : .15);
       if (visible) start();
     }
+    // Under the light it isn't drawn, but it's made ready again, at its normal size, before the camera comes back out: drawn for the
+    // first time at seven times its size, it would stutter
+    const warm = cover && e.detail < .4;
+    hero.style.visibility = cover && !warm ? 'hidden' : '';
     hero.classList.toggle('diving', on);
+    if (cover && on) { scene.style.transform = 'translate3d(0,0,0) scale(1)'; fogEl.style.transform = 'scale(1)'; inner.style.opacity = foot.style.opacity = 0; vig.style.opacity = 1; bubble.hidden = true; return; }
     if (!on) {
       scene.style.transform = fogEl.style.transform = inner.style.opacity = inner.style.transform = foot.style.opacity = '';
       vig.style.opacity = 0;
@@ -380,6 +404,8 @@
     inner.style.opacity = foot.style.opacity = (1 - t).toFixed(3);
     inner.style.transform = `translateY(${(-70 * t).toFixed(1)}px) scale(${(1 + .06 * t).toFixed(4)})`;
     vig.style.opacity = Math.min(1, q * 1.4).toFixed(3);
-    hero.style.setProperty('--q', q.toFixed(3));
+    // the lamp warms as the camera nears it, and cools the same way going back, so nothing changes once you've landed
+    ember.style.opacity = (lit ? .95 : Math.min(1, q * 2.2)).toFixed(3);
+    ember.style.transform = `scale(${(1 + q * 1.6).toFixed(3)})`;
   });
 })();
