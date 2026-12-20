@@ -118,3 +118,8 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Between passages the scroll is yours: the five repairs, the domes, the bench steps.
 - [ ] Page Down and Page Up start them too. The menu's links go straight to their scene, and Work lands on the cabinet, not in the gold light.
 - [ ] On a phone and with reduced motion, nothing plays by itself.
+
+## Opening day and goodnight, arriving and listening
+- [ ] Logbook to opening day: the petals are already falling as the light clears, and nothing jumps or swaps when it lands. Scrolling up goes back the same way.
+- [ ] Sound on: breeze and birds start with the light, and stop at the logbook and at the armchair.
+- [ ] Sound on: the owl snores in time with its breathing, and stops for a moment when it's clicked.

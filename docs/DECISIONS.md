@@ -124,6 +124,9 @@ The box office now prints both tickets in full, so the pricing cards right after
 ## The box office is a scene you scroll, not a panel you click
 Every other scene runs on scroll; the box office was the one place you had to find the crank. Now scrolling picks the plan, prints, adds Care and stamps, and the crank turns with it. You can still click and drag everything.
 
+## Opening day arrives live
+The passage out of the logbook used to end on a picture of the street, swapped for the real one as it landed, so it looked like a photo coming to life. Now opening.js holds the live street to the screen from before the light covers the logbook, and the light clears onto petals already falling. The people's shadows are drawn once, not blurred on every frame.
+
 ## Glides: a passage that plays itself
 Every passage between two scenes now does this, except opening day → goodnight, which stays a plain scroll. Three of them are only part of a scene (into the lamp, the fog before Main Street, through the café door), so they are listed by start and end point in `PARTS` in glide.js. The repairs, the domes and the bench steps still follow the visitor's own scroll: that's the story, and they set its pace. The beam's four lines don't: there is nothing to do there but read, so going down one push plays them all, each staying about a second once it's written, and carries on to Main Street (`LINES` in glide.js). Scrolling up stops it at any point, and going back up the lines are scrolled by hand. Links and numbered steps never start a glide.
 

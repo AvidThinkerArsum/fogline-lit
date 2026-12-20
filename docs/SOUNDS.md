@@ -53,3 +53,8 @@ The last three scenes reuse the same sounds:
 ## Always off on load
 
 Sound starts off on every visit and every refresh. Browsers block sound until the first click anyway, so remembering "on" only made the button say on while nothing played.
+
+## Opening day and goodnight
+- **Breeze and birds** (`spring`): a 14-second loop of low wind and leaf rustle rising and falling on the same gusts, kept well under the birds. Four bird calls (two long whistles, a robin's ramble, chirps, a trill) come every few seconds from either side, never the same one twice in a row, and sometimes another bird answers. It fades in with the light as the passage opens, and out when you leave.
+- **Snore** (`snore`): a soft breath out with a small whistle, then a purring breath in, timed to the owl's breathing in owl.js (a breath out every 4.6 seconds). It goes quiet for about 5 seconds when you bother the owl, and while its eye is open.
+- Both average about as loud as the workshop's and the box office's music (around -40 dB at the output).
