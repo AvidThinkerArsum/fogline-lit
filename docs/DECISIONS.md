@@ -133,7 +133,7 @@ Pacing: after a glide lands, the wheel is held a little over a second, so the sc
 Every scene is so many windows tall, while the browser only remembers a number of pixels, so resizing used to land you in another scene. keep.js notes which scene you're in and how far through it, and puts you back there after a resize. If the new layout has no passages (narrow windows, phones), you land on the nearer scene. Glides measure themselves in passage lengths, not pixels, so one resized halfway still lands right.
 
 ## The owl moves without video
-owl.js redraws the owl's part of the still picture in WebGL, bent a little each frame, so it can answer the hand that touches it, which a video can't. It stays in its place and does only what a perched owl does. It draws only while on screen; with reduced motion nothing moves, and without WebGL the still picture shows.
+owl.js redraws the owl's part of the still picture in WebGL, bent a little each frame, so it can answer the hand that touches it, which a video can't. It stays in its place and does only what a perched owl does. The smaller owls work the same way (perch.js), one canvas drawing for all of them, and each does a single thing that belongs to its scene, so they add life without competing with it. It draws only while on screen; with reduced motion nothing moves, and without WebGL the still picture shows.
 
 ## Signing up happens at the box office
 The stage shows what happens, the box office what it costs, so that's where people decide: the plan comparison is step 1 there, and stamping the ticket is the order form. The logbook comes after, for people still deciding, and links back. Opening night becomes a payoff with nothing to fill in.

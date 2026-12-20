@@ -105,3 +105,9 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The fourth click opens one eye, and it follows the cursor.
 - [ ] On a phone, a swipe up or down on the owl still scrolls the page.
 - [ ] With reduced motion on, nothing moves.
+
+## The Keeper in every scene
+- [ ] At rest, no halo or blur around the owl; mid-movement, no copy of its edge left behind.
+- [ ] Each does its own thing on its cue as well as on a click: a repair, a dome, the curtain, the stamp, a tab, the ribbon.
+- [ ] Blinking, the lids look like feathers with a dark lash, and nothing else on the face changes.
+- [ ] With reduced motion on, none of them move and the pictures are untouched.
