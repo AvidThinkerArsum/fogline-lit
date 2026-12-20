@@ -135,7 +135,11 @@ a { color: inherit; }
   filter: saturate(.82) hue-rotate(-10deg) brightness(.94); }
 .scene-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .scene-fx ellipse, .fx-town circle { mix-blend-mode: screen; }
-.fx-lens { opacity: 0; transition: opacity .5s; }
+.fx-lens { opacity: 0; transition: opacity .5s .24s; } /* it catches as the lever lands */
+/* the lever: leaning right with the lamp off, thrown over to the left to light it, with a small knock at the end of its travel */
+.lever-arm { transform-box: view-box; transform-origin: 1220.9px 329.9px; transition: transform .42s cubic-bezier(.5, 0, .35, 1.28); }
+.lit .lever-arm { transform: rotate(-66.8deg); }
+.hero.diving .lever-arm, .still-lever .lever-arm { transition: none; }
 .lit .fx-lens { opacity: .95; animation: lens-breathe 3.6s ease-in-out infinite; }
 @keyframes lens-breathe { 50% { opacity: .75; } }
 .fx-wall, .fx-window { opacity: .0; transition: opacity .4s; }
@@ -887,7 +891,6 @@ html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
   .chap-hero > .hero { position: sticky; top: 0; }
   .chap-hero > .pass { margin-top: -100svh; background: transparent; }
 }
-.chap-hero > .hero .hero-inner, .chap-hero > .hero .hero-foot { transition: opacity .4s; }
 /* reduced motion: each pass is a short still card with its words */
 .pass.still { height: auto; background: #0b1218; }
 .pass.still .pass-pin { position: relative; height: auto; display: grid; gap: 3rem; padding: 6rem 0; }
@@ -1474,7 +1477,12 @@ html[data-motion="off"] .card::after { display: none; }
 /* blending is costly on a scene this large: plain glows while the camera moves */
 .hero.diving .scene-fx ellipse, .hero.diving .fx-town circle { mix-blend-mode: normal; }
 .hero.diving .hits, .hero.diving .bubble { display: none; }
-.hero.diving .fx-lens { opacity: 1; animation: none; transform-box: fill-box; transform-origin: center; transform: scale(calc(1 + var(--q, 0) * 1.6)); }
+.hero.diving .hero-inner, .hero.diving .hero-foot { transition: none; }
+.dive-glow { position: absolute; left: 68.164%; top: 13.867%; width: 19.531%; height: 23.438%; opacity: 0; display: none; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 217, 160, .95), rgba(242, 168, 95, .45) 35%, rgba(208, 112, 63, 0)); }
+.hero.diving .dive-glow { display: block; will-change: transform, opacity; }
+.hero.diving .fx-lens { opacity: 0; animation: none; transition: none; }
+.hero.diving .hero-inner, .hero.diving .hero-foot, .hero.diving .dive-vig { will-change: transform, opacity; }
 .pt-words .pw-answer { color: inherit; }
 .pw-answer .pw-word > span.on { color: #fff1d2; text-shadow: 0 0 30px rgba(255, 206, 130, .5); }
 @media (min-width: 761px) and (min-aspect-ratio: 6/5) { .pass-lens .pl-narrow { display: none; } }
