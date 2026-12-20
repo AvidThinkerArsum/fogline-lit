@@ -98,3 +98,10 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 
 - [ ] Zoomed in on the Keeper, the drawn eyes sit inside the real ones with no dark rim around them.
 - [ ] Each grey shop sign fits on two lines inside its board, at every size.
+
+## Goodnight · the sleeping owl
+- [ ] No seam where the moving owl meets the picture, with the lantern up and down.
+- [ ] Stroking lifts feathers and leaves the eyes, beak, blanket and chair alone; a drag doesn't count as a click.
+- [ ] The fourth click opens one eye, and it follows the cursor.
+- [ ] On a phone, a swipe up or down on the owl still scrolls the page.
+- [ ] With reduced motion on, nothing moves.
