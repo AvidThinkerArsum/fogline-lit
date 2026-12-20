@@ -114,6 +114,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 
 ## Passages that play themselves
 - [ ] Desktop, down and then up: lighthouse → beam, beam → Main Street, Main Street → cabinet, cabinet → workbench, workbench → stage. One scroll starts each, it ends on the next scene with its words in, and the wheel does nothing meanwhile.
-- [ ] Between them the scroll is yours: the beam's four lines, the five repairs, the domes, the bench steps.
+- [ ] From the lighthouse, one scroll plays the whole beam: four lines, each staying about a second once written, then Main Street (about 19 s). Scrolling up stops it; scrolling down carries on from there. Going back up, the lines are scrolled by hand.
+- [ ] Between passages the scroll is yours: the five repairs, the domes, the bench steps.
 - [ ] Page Down and Page Up start them too. The menu's links go straight to their scene, and Work lands on the cabinet, not in the gold light.
 - [ ] On a phone and with reduced motion, nothing plays by itself.
