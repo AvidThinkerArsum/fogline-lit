@@ -144,3 +144,15 @@ The last scene before the footer: the Keeper asleep in its armchair. It breathes
 Plain-text versions of the logbook's questions are in [FAQ.md](FAQ.md).
 
 In the first scene the Keeper's whole head turns a little toward the cursor, as well as its eyes.
+
+## The Keeper, scene by scene
+
+Every owl breathes and blinks, stays where it's perched, and does one thing (perch.js):
+- **Lighthouse**: ruffles its feathers when clicked; its head already follows the cursor.
+- **Main Street**: turns to watch each thing being fixed.
+- **Cabinet**: looks down at the dome that lights up, or the one you're pointing at.
+- **Workbench**: wobbles on its spool of thread once when you arrive, and whenever you click it.
+- **Stage**: lifts its lantern when the curtain opens, when the page is shown, and when clicked.
+- **Box office**: nods when the ticket is stamped, and when clicked.
+- **Logbook**: leans over to read the answer being written, and stays longer when you take the quill.
+- **Opening day**: hops when the ribbon is cut; before that, clicking it makes it look at the ribbon.
