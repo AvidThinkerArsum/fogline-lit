@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20270101h">
+<link rel="stylesheet" href="styles.css?v=20270102b">
 <script>try{if(localStorage.getItem("fogline-motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>
 </head>
 <body>
@@ -197,7 +197,7 @@
 <!-- 4 → 5: the blank card lifts out of the empty dome and the camera follows it to the workbench.
      The cabinet scene itself slides away (cabinet.js) and the live workbench slides in (bench.js); these two
      pictures are never shown, they only give the card where it starts and where it lands -->
-<section class="pass pass-chain" id="cabExit" style="--len:2.6" aria-hidden="true">
+<section class="pass pass-chain" id="cabExit" style="--len:2.6" data-glide="3" aria-hidden="true">
   <div class="pass-pin">
     <div class="pl" data-img="art/cabinet.webp" data-small="art/cabinet-1024.webp" data-ay=".2"
          data-k="0 1 0 0, .3 1 0 0 0 0, .78 1 0 0 -1 0, .8 1 0 0 -1 0"></div>
@@ -213,7 +213,7 @@
 
 <!-- SCENE 5: the workbench. Five tools, five steps of how we build. The tea is yours (one 30-minute call);
      scrolling puts the other four to work on the drawing, one at a time (bench.js). -->
-<section class="bench film-next" id="bench" aria-labelledby="bench-title">
+<section class="bench film-next" id="bench" data-arrive=".8" aria-labelledby="bench-title">
  <div class="bench-pin">
   <div class="bench-head wrap arrive">
     <p class="eyebrow">The workbench</p>
@@ -295,7 +295,7 @@
      The workbench itself slides away (bench.js) and the live stage slides in (curtain.js); these two pictures are
      never shown, they only give the drawing where it starts and where it lands. The flying drawing is a copy of
      the live one, in the colours the visitor picked (bench.js fills it in). -->
-<section class="pass pass-chain" id="benchExit" style="--len:2.6" aria-hidden="true">
+<section class="pass pass-chain" id="benchExit" style="--len:2.6" data-glide="3.2" aria-hidden="true">
   <div class="pass-pin">
     <div class="pl" data-img="art/workbench.webp" data-small="art/workbench-1024.webp" data-ay=".55"
          data-k="0 1 0 0, .3 1 0 0 0 0, .78 1 0 0 -1 0, .8 1 0 0 -1 0"></div>
@@ -311,7 +311,7 @@
 <!-- SCENE 6: the stage. The curtain opens on the offer itself: your web address goes out in an envelope,
      72 hours pass in the workshop (the lanterns are the clock), and your new first screen comes back, free.
      The scroll runs it, like the workbench; the tassel opens the curtain (curtain.js). -->
-<section class="curtain-scene film-next" id="curtain" aria-labelledby="curtain-title">
+<section class="curtain-scene film-next" id="curtain" data-arrive=".8" aria-labelledby="curtain-title">
  <div class="cur-pin">
   <div class="curtain-copy arrive">
     <p class="eyebrow">The stage</p>
@@ -643,22 +643,22 @@
   <iframe id="modalFrame" title="Live preview" loading="lazy"></iframe>
 </dialog>
 
-<script src="sound.js?v=20270101h"></script>
-<script src="main.js?v=20270101h"></script>
-<script src="perch.js?v=20270101h"></script>
-<script src="scene.js?v=20270101h"></script>
-<script src="fog.js?v=20270101h"></script>
-<script src="street.js?v=20270101h"></script>
-<script src="cabinet.js?v=20270101h"></script>
-<script src="bench.js?v=20270101h"></script>
-<script src="curtain.js?v=20270101h"></script>
-<script src="ticket.js?v=20270101h"></script>
-<script src="logbook.js?v=20270101h"></script>
-<script src="opening.js?v=20270101h"></script>
-<script src="owl.js?v=20270101h"></script>
-<script src="goodnight.js?v=20270101h"></script>
-<script src="pass.js?v=20270101h"></script>
-<script src="keep.js?v=20270101h"></script>
-<script src="glide.js?v=20270101h"></script>
+<script src="sound.js?v=20270102b"></script>
+<script src="main.js?v=20270102b"></script>
+<script src="perch.js?v=20270102b"></script>
+<script src="scene.js?v=20270102b"></script>
+<script src="fog.js?v=20270102b"></script>
+<script src="street.js?v=20270102b"></script>
+<script src="cabinet.js?v=20270102b"></script>
+<script src="bench.js?v=20270102b"></script>
+<script src="curtain.js?v=20270102b"></script>
+<script src="ticket.js?v=20270102b"></script>
+<script src="logbook.js?v=20270102b"></script>
+<script src="opening.js?v=20270102b"></script>
+<script src="owl.js?v=20270102b"></script>
+<script src="goodnight.js?v=20270102b"></script>
+<script src="pass.js?v=20270102b"></script>
+<script src="keep.js?v=20270102b"></script>
+<script src="glide.js?v=20270102b"></script>
 </body>
 </html>
