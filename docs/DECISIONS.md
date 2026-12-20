@@ -124,7 +124,9 @@ The box office now prints both tickets in full, so the pricing cards right after
 ## The box office is a scene you scroll, not a panel you click
 Every other scene runs on scroll; the box office was the one place you had to find the crank. Now scrolling picks the plan, prints, adds Care and stamps, and the crank turns with it. You can still click and drag everything.
 
-## Glides: a passage that plays itself (trying it on one)
+## Glides: a passage that plays itself
+Every passage between two scenes now does this, except opening day → goodnight, which stays a plain scroll. Three of them are only part of a scene (into the lamp, the fog before Main Street, through the café door), so they are listed by start and end point in `PARTS` in glide.js. The beam's lines, the repairs, the domes and the bench steps still follow the visitor's own scroll: that's the story, and they set its pace. Links and numbered steps never start a glide.
+
 Pausing halfway through a passage left the visitor between two scenes, with the next headline not yet in. A passage marked `data-glide` now plays itself once you scroll into it: down to where the next scene has landed, or back up to the end of the one before, holding the wheel while it runs (glide.js). It's on stage → box office (2.6s) and box office → logbook (3s), which stops once the logbook's headline is in; if it works, the other passages get it too, each with its own length. Remove the attribute to undo.
 
 Pacing: after a glide lands, the wheel is held a little over a second, so the scene has a moment before the next scroll moves anything. Logbook → opening day also has `data-glide-wait`: the first push down is caught before the page moves, the logbook's words fade over about a second, and then the passage plays. The logbook's words come in at 80% of the slide in (`data-arrive`) rather than after it. Opening day → goodnight has no passage at all, just a scroll.

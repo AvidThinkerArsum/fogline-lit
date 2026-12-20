@@ -25,4 +25,4 @@ Words used across the code and docs.
 - **Cinzel**: the carved-capitals typeface on the grey shops' signs.
 - **Held**: a scene's pin taken out of the page (`position: fixed`) while a passage slides it, so the live scene moves with the passage instead of a picture of it.
 - **Waltz**: the box office's music (`booth`).
-- **Glide**: a passage that plays itself through once you scroll into it (`data-glide="seconds"`).
+- **Glide**: a passage that plays itself through once you scroll into it (`data-glide="seconds"`, or a line in `PARTS` in glide.js when it is only part of a scene).
