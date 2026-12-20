@@ -19,6 +19,8 @@ The pictures are toned down slightly in CSS (`saturate(.82) hue-rotate(-10deg) b
 - `opening-day-people.webp`: a matte of the queue, the people on flat green, made by the image model from a close-up crop (picture x 330–870, y 640–1000, cropped again to the people). Only its outline is used.
 - `opening-night.webp`: the old night version, no longer used.
 - `goodnight.webp`: Scene 9. The owl asleep in a green armchair under a knitted blanket, a lantern on the side table.
+- `goodnight-eye.webp`: the same face with the eye open (picture x 605.3, y 220.2, 154.4 × 115.8), made by the image model from a close-up of the head, its colours matched back to the original.
+- `goodnight-mask.webp`: which parts move (picture x 430, y 80, 520 × 740). Red: feathers that may lift, leaving out the eyes and beak. Green: everything that breathes, blanket included.
 
 The logbook's writing sits on the pages through a CSS `matrix()` skew per page, measured from the page corners in the picture, so the ink follows the paper's perspective.
 - `owl-head.png`: the Keeper's head cut from `lighthouse.webp` (972, 208, 94 × 82), fading out at the neck.

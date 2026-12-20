@@ -13,6 +13,7 @@ Every sound is made in the browser with the Web Audio API in `sound.js`. There a
 - **drip**: a drop of paint landing, a tiny rising tap.
 - **tick**: six tiny highpassed clicks, a clock or a ruler.
 - **page**: bandpassed noise with a 38 Hz flutter, paper or a pencil.
+- **ruffle**: a run of quick, soft brushes of noise, then a small breath out; the sleeping Keeper's feathers.
 - **hoot**: two falling sine notes with a little vibrato, the Keeper.
 - **water**: soft lowpassed noise that swells and settles.
 - **creak**: a sawtooth through a narrow bandpass with a 23 Hz wobble, a door or rope.

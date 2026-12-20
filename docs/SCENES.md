@@ -134,8 +134,9 @@ No form here: signing up is at the box office. Goodnight follows as a plain scro
 
 ## Scene 9 · Goodnight
 
-The last scene before the footer: the Keeper asleep in its armchair. Z's drift up every few seconds while the scene is on screen.
-- **The Keeper**: a few more Z's and a sleepy line; the lines change with each click.
+The last scene before the footer: the Keeper asleep in its armchair. It breathes while the scene is on screen, and a Z drifts up as each breath goes out.
+- **The Keeper**: stroke it and the feathers lift under your hand, then settle. Click it and the whole coat ruffles, a couple of feathers float down, and it mumbles a line. Every fourth bother, one eye opens instead, looks at your cursor, and closes again.
+- **Ears**: each one flicks.
 - **Blanket**: tucked in.
 - **Lantern**: turns it down. The room dims and the heading becomes "Goodnight, <name>."
 - **Start your page**: the last link on the page, back up to the form.
