@@ -114,11 +114,12 @@
   const now = document.getElementById('cabNow');
   const shine = (wr) => { wr.classList.remove('shine'); void wr.offsetWidth; wr.classList.add('shine'); };
   let phase = -1, litCount = -1;
+  const tap = matchMedia('(hover: none)').matches ? 'tap' : 'click';
   const setPhase = (n) => {
     if (n === phase) return; phase = n;
     section.dataset.tour = n;
-    now.innerHTML = n === 0 ? 'Scroll to meet them, or click a dome.'
-      : n === 1 ? 'Seven pages, each for a different trade. Click any of them. They all work.'
+    now.innerHTML = n === 0 ? `Scroll to meet them, or ${tap} a dome.`
+      : n === 1 ? `Seven pages, each for a different trade. ${tap === 'tap' ? 'Tap' : 'Click'} any of them. They all work.`
       : name ? `The eighth dome already has <b>${esc(name)}</b> on its card. <a href="#start">Claim it →</a>` : 'The eighth dome is empty. It’s for you. <a href="#start">Claim it →</a>';
   };
   setPhase(0);
