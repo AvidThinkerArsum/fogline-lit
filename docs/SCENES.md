@@ -6,13 +6,13 @@ To add a part: give it a box `[x, y, w, h]` in picture pixels, a label, and what
 
 ## Scene 1 · The lighthouse
 
-- **Lamp lever**: Pulls the lamp on or off. The beam, the window glows and the lens all follow it, and the choice is remembered.
+- **Lamp lever**: Swings over to the left to light the lamp, and back to the right to put it out; the light catches as the arm lands. The beam, the window glows and the lens all follow it, and the choice is remembered.
 - **The lens**: Spins the beam once round with a flash.
 - **Bell**: Rings the bell. The Keeper reminds you that a bell is how people remember a place.
 - **Foghorn**: Sounds the horn and pushes the fog back for a moment.
 - **Weathervane**: Turns the wind and sends a gust through the fog.
 - **The Keeper**: The owl. Its eyes follow the cursor and blink; click it for a hint about what's left to find.
-- **Clock**: Tells the visitor how long they have been looking around.
+- **Clock**: Shows the visitor’s own local time, with a second hand; clicking it says the time.
 - **Logbook**: Lists what the visitor has found so far.
 - **Mooring rope**: A small creak and a note about staying tied to one idea.
 - **Door**: Opens onto the contact form.

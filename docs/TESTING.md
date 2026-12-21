@@ -123,3 +123,8 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Logbook to opening day: the petals are already falling as the light clears, and nothing jumps or swaps when it lands. Scrolling up goes back the same way.
 - [ ] Sound on: breeze and birds start with the light, and stop at the logbook and at the armchair.
 - [ ] Sound on: the owl snores in time with its breathing, and stops for a moment when it's clicked.
+
+## The lighthouse
+- [ ] The clock shows the computer's local time and its second hand moves; with reduced motion there is no second hand.
+- [ ] The lever swings left to light the lamp and right to put it out; after a reload with the lamp left on, it's already on the left.
+- [ ] Scrolling up from the beam's first line: gold light, then one smooth pull-back to the lighthouse, no freeze, nothing changing after it lands, with the lamp on and off.

@@ -142,3 +142,6 @@ owl.js redraws the owl's part of the still picture in WebGL, bent a little each 
 
 ## Signing up happens at the box office
 The stage shows what happens, the box office what it costs, so that's where people decide: the plan comparison is step 1 there, and stamping the ticket is the order form. The logbook comes after, for people still deciding, and links back. Opening night becomes a payoff with nothing to fill in.
+
+## Coming back out of the lamp
+Going back up to the lighthouse used to stall on the first line, rush the whole pull-back, and crawl in, with a freeze as the scene was drawn for the first time at seven times its size. Now the pull-back has its own pacing (`back` in glide.js), the scene is made ready at its normal size while the gold light still covers it, and the lamp's glow is a layer of its own, so the painting isn't redrawn on every frame.

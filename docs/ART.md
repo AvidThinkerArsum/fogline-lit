@@ -30,3 +30,9 @@ The head was cut by colour: anything not sky blue, joined to the face, inside th
 - `lamp-front`: Scene 2. A piece of `street.webp` clipped to the lantern, laid over the third sign so the lamp stays in front.
 - `velvet.svg`: the box office curtain. Seventeen folds of uneven widths, gently bent by a displacement filter, each ending in a scalloped hem. The pelmet swags and the gold fringe are CSS on top.
 - `keeper-*.webp`: one for each small owl that turns, leans or hops. Left half: the background filled in behind it, from the colours around it. Right half: its outline (red), and the outline plus a few pixels (green). Traced by hand and tightened by colour. If a scene's picture changes, its file has to be made again.
+
+## The lighthouse's moving parts
+- `lighthouse-clock.webp`: the clock's face with its painted hands cleared; the hands are drawn in index.html and turned in scene.js.
+- `lighthouse-lever.webp`: the lever's arm, cut from the picture. It turns about the hub at 1220.9, 329.9.
+- `lighthouse-behind.webp`: what is behind the arm, drawn by the image model from a close-up and matched in colour.
+If the lighthouse picture changes, all three have to be made again.
