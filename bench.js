@@ -64,7 +64,7 @@
       boxEl.querySelectorAll('.tool[data-paint]').forEach((o) => o.setAttribute('aria-pressed', o.dataset.paint === k));
       if (at >= 3) { sound.play('pop', { x }); sound.play('water', { x, delay: .05, gain: .35 }); }
     } })),
-    { i: 3, label: 'Bulb · click to switch it', b: [922, 766, 122, 86], stay: true, act: (x) => {
+    { i: 3, label: `Bulb · ${matchMedia('(hover: none)').matches ? 'tap' : 'click'} to switch it`, b: [922, 766, 122, 86], stay: true, act: (x) => {
       // the bulb works whenever you like: lights on, lights off
       const on = section.classList.toggle('lit');
       sound.play(on ? 'hum' : 'clunk', { x, gain: .6 });
@@ -340,7 +340,7 @@
     ['We listen. This part is yours.', 'One 30-minute call: what you sell, who buys it, what they always ask. Send us the photos on your phone. That’s all we need from you.'],
     ['We write it.', 'Real words for your customers, on a working draft at a private link. Not a mood board.'],
     ['We design it.', 'Colour, type, and your own photos made to shine. Change anything, as many rounds as it takes. Try the other pots.'],
-    ['We launch it.', 'Your domain, fast on every phone, set up to be found, and a form that lands in your inbox. Click the bulb.'],
+    ['We launch it.', `Your domain, fast on every phone, set up to be found, and a form that lands in your inbox. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Click'} the bulb.`],
     ['We keep it sharp.', 'New hours, a new menu, a fresh photo: text us and it’s done. Snip again.'],
   ];
   const doneLine = () => ['That’s the whole job.', `Your part was the tea. ${name ? `<b>${esc(name)}</b> got` : 'You got'} a sign, colour, the lights on, and someone keeping it sharp. <a href="#start">Start with a call →</a>`];
