@@ -125,6 +125,7 @@
     const recolour = (c, k) => {
       const out = document.createElement('canvas'); out.width = c.width; out.height = c.height;
       const g = out.getContext('2d'); g.filter = `hue-rotate(${[16, -14, 24, -20, 10, -26, 18][k % 7]}deg) saturate(${[.95, .85, 1, .9, .8, .95, .9][k % 7]}) brightness(${[1.03, .96, 1, .94, 1.05, .98, 1][k % 7]})`; g.drawImage(c, 0, 0);
+      if (!('filter' in g)) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `hsla(${[28, 350, 48, 330, 200, 10, 90][k % 7]}, 55%, 45%, .2)`; g.fillRect(0, 0, c.width, c.height); } // Safari has no canvas filters: a wash of colour instead
       return out;
     };
     figs = FEET.map((f, j) => {
@@ -208,7 +209,7 @@
 
   // the shadow under each pair of feet: blurred once here, not for everyone on every frame
   const shadow = document.createElement('canvas'); shadow.width = 136; shadow.height = 64;
-  { const g = shadow.getContext('2d'); g.scale(2, 2); g.filter = 'blur(6px)'; g.fillStyle = '#1c140c'; g.beginPath(); g.ellipse(34, 16, 22, 4.5, 0, 0, Math.PI * 2); g.fill(); }
+  { const g = shadow.getContext('2d'); g.scale(2, 2); g.translate(34, 16); g.scale(1, .32); const soft = g.createRadialGradient(0, 0, 4, 0, 0, 32); soft.addColorStop(0, 'rgba(28, 20, 12, .85)'); soft.addColorStop(.5, 'rgba(28, 20, 12, .5)'); soft.addColorStop(1, 'rgba(28, 20, 12, 0)'); g.fillStyle = soft; g.fillRect(-34, -40, 68, 80); /* a gradient, since Safari has no canvas blur */ }
 
   /* ---------- drawing ---------- */
   let last = performance.now(), visible = false, seenFor = 0, landed = false, holding = false;
