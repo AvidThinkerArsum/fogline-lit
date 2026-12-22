@@ -85,7 +85,7 @@
           if (weather !== 'returning') { weather = 'returning'; stopLift(); veil.classList.add('back'); peak = Math.min(peak, .995); }
           const o = clamp01((peak - p) / .06);
           setVeil(o);
-          if (o >= 1) { thicken(); veil.classList.remove('back'); }
+          if (o >= 1) { thicken(); veil.classList.remove('back'); ask(); } // and look again: a jump straight to the top sends no more scrolls to clear the fog with
           else if (o <= 0) { weather = 'clear'; peak = p; veil.classList.remove('back'); }
         }
       }
