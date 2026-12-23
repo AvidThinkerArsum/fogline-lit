@@ -1925,3 +1925,26 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .log-stage .sc-hit[data-tab] { pointer-events: none; }
 }
 
+/* a phone held sideways: wide, but barely taller than a headline. Smaller words, and only the ones that matter */
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) and (max-height: 500px) {
+  .hero { min-height: 0; }
+  .nav { padding-top: .6rem; }
+  .nav-links { display: none; }
+  .hero .eyebrow, .hero-how, .hero-foot, .hero-inner .lede, .bench-how, .log-how, .log-ready, .on-how, .cabinet-how:not(.mono), .curtain-how, .tm-how, .curtain-founding { display: none; }
+  .hero-title { font-size: clamp(1.7rem, 9.5vh, 2.6rem); }
+  .hero-sub { display: none; }
+  .bench-panel .fix-eyebrow { font-size: .62rem; margin: 0 0 .4rem; white-space: nowrap; }
+  .bench-head .display, .on-head .display, .curtain-copy .display, .tm-head .display, .cabinet-copy .display { font-size: clamp(1.35rem, 7.4vh, 2rem); }
+  .log-head .display { font-size: 1.15rem; }
+  .log-head { top: .9rem; left: 50%; width: auto; }
+  .log-head .eyebrow { display: none; }
+  .bench-head, .on-head, .tm-col { top: 4rem; }
+  .bench-panel, .fix { top: 3.7rem; width: 15rem; padding-block: .5rem; }
+  .bench-panel .fix-now span, .bench-time { display: none; }
+  .bench-panel .fix-now { min-height: 0; }
+  .fix .arrive { padding: .55rem .8rem; }
+  .fix-now { min-height: 0; }
+  .fix-now span { font-size: .74rem; }
+  .cur-steps span { display: none; }
+  .cur-field .mono { display: none; }
+}
