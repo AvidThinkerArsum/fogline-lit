@@ -128,3 +128,13 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] The clock shows the computer's local time and its second hand moves; with reduced motion there is no second hand.
 - [ ] The lever swings left to light the lamp and right to put it out; after a reload with the lamp left on, it's already on the left.
 - [ ] Scrolling up from the beam's first line: gold light, then one smooth pull-back to the lighthouse, no freeze, nothing changing after it lands, with the lamp on and off.
+
+## Phones
+- [ ] In Safari on an iPhone, scroll until the address bar slides away: every pinned scene still reaches the bottom of the screen, with no dark strip.
+- [ ] Tap a field: the page doesn't zoom in.
+- [ ] The lighthouse and the whole headline are on the first screen.
+- [ ] All eight domes are in view, and each lights up in turn.
+- [ ] The stage's step circle counts 1, 2, 3.
+- [ ] Every logbook question opens under the book and can be read without zooming.
+- [ ] From the bottom of the page, the logo goes to the lighthouse and the fog clears.
+- [ ] Held sideways, no words sit on other words.
