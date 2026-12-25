@@ -145,3 +145,6 @@ The stage shows what happens, the box office what it costs, so that's where peop
 
 ## Coming back out of the lamp
 Going back up to the lighthouse used to stall on the first line, rush the whole pull-back, and crawl in, with a freeze as the scene was drawn for the first time at seven times its size. Now the pull-back has its own pacing (`back` in glide.js), the scene is made ready at its normal size while the gold light still covers it, and the lamp's glow is a layer of its own, so the painting isn't redrawn on every frame.
+
+## Pinned scenes are as tall as the tallest phone screen
+Safari's address bar slides away as you scroll, and the screen grows by about 80 pixels. Scenes sized for the smaller screen (`100svh`) left a strip of bare page under them. On phones they are now `100lvh`, and `--bar` is the part the address bar can cover, so nothing that matters is put there. `dvh` was not used: it changes while you scroll, and the scene would shift under your thumb.
