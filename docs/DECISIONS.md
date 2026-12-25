@@ -148,3 +148,6 @@ Going back up to the lighthouse used to stall on the first line, rush the whole 
 
 ## Pinned scenes are as tall as the tallest phone screen
 Safari's address bar slides away as you scroll, and the screen grows by about 80 pixels. Scenes sized for the smaller screen (`100svh`) left a strip of bare page under them. On phones they are now `100lvh`, and `--bar` is the part the address bar can cover, so nothing that matters is put there. `dvh` was not used: it changes while you scroll, and the scene would shift under your thumb.
+
+## The logbook is a list on phones
+At phone size the book's tabs are about 29 by 19 pixels and its writing about 7. The book stays as the picture, and still writes the answer, but the questions are listed under it at a size you can tap and read.
