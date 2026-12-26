@@ -26,3 +26,4 @@ Words used across the code and docs.
 - **Held**: a scene's pin taken out of the page (`position: fixed`) while a passage slides it, so the live scene moves with the passage instead of a picture of it.
 - **Waltz**: the box office's music (`booth`).
 - **Glide**: a passage that plays itself through once you scroll into it (`data-glide="seconds"`, or a line in `PARTS` in glide.js when it is only part of a scene).
+- **--bar**: on phones, the bottom part of a pinned scene that the address bar can cover (`100lvh - 100svh`).
