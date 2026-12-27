@@ -19,6 +19,17 @@ The ticket machine and the pricing section print the same lines. This is what ea
 - **Integrations & conversion setup, $540**: booking, payments or a CRM, wired in and tested.
 - **Launch, search & analytics, $500**: launch across five pages, search basics and analytics.
 
+## Signature ($15,400)
+
+- **Discovery & full brand story, $1,760**: everything in Flagship's discovery, and the story of the place written out in full.
+- **Long-form copy, 10 pages, $2,840**: up to ten pages of copy, with two headline versions to test.
+- **Full identity & brand guide, $2,480**: wordmark, palette and type, and a guide so everyone uses them the same way.
+- **Illustrated world or short videos, $3,620**: a drawn world for the whole site, or short videos made from the client's own photos.
+- **Scene-by-scene journey & build, $3,340**: the whole page as one journey, like this site.
+- **Bookings, events & launch, $1,360**: membership, event or tee-time systems wired in and tested, then the launch.
+
+One Signature at a time.
+
 ## Care ($54 a month)
 
 Hosting, security and speed upkeep, and any update you ask for, usually within a business day. Cancel any time.
