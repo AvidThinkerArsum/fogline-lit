@@ -30,9 +30,11 @@ The ticket machine and the pricing section print the same lines. This is what ea
 
 One Signature at a time.
 
-## Care ($54 a month)
+## Care ($95 a month)
 
 Hosting, security and speed upkeep, and any update you ask for, usually within a business day. Cancel any time.
+
+Flagship includes the first three months, Signature the first year. A yes within 7 days of seeing the first screen adds three months free. Our first five clients get a year free.
 
 ## A different budget
 
