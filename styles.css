@@ -761,6 +761,7 @@ html:not(.film-still) .cabinet { scroll-margin-top: -28svh; }
   .tm-compare { padding: .6rem .8rem .65rem; line-height: 1.15; }
   .tm-cmp-row { padding: .14rem 0; }
 }
+@media (min-width: 761px) and (max-height: 680px) { .tm-head .eyebrow { display: none; } }
 /* reduced motion: no pinning; the ticket is printed, Care is in, it's stamped */
 .film-still .tm { height: auto; }
 .film-still .tm-pin { position: relative; }
