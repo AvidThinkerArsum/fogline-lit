@@ -80,9 +80,9 @@ The scroll runs the show, in three steps; the numbered steps on the left jump to
 
 ## Scene 6 · The ticket machine
 
-Scrolling runs it in four steps: pick a plan, watch it print (the crank turns once for every line), add Care (a coin drops in the slot), stamp it. The two tabs on the ticket switch plans at any time.
+Scrolling runs it in four steps: pick a plan, watch it print (the crank turns once for every line), add Care (a coin drops in the slot), stamp it. The three tabs on the ticket switch plans at any time.
 
-- **Pick a plan**: the paper shows the two plans side by side (pages, words, pictures, motion, brand, hook-ups); the picked one is in dark ink. Clicking a column's name picks it.
+- **Pick a plan**: the paper shows the three plans side by side (pages, words, pictures, motion, brand, hook-ups, Care); the picked one is in dark ink. Clicking a column's name picks it.
 - **Stamp it**: the column becomes the order form (this is the site's only contact form now), with the plan on the ticket already chosen. Sending it brings the stamp down: Reserved. Every "Start your page" link on the site comes here.
 
 - **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
