@@ -65,6 +65,10 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] "Start your page" (top bar, stage, logbook) lands on the open form, from anywhere on the page.
 - [ ] On a phone: comparison, ticket, then the form, one under the other.
 
+## The promises
+
+- [ ] The stage, the box office, the order form and the logbook agree: a reply the same day, the first screen in 72 hours, finished within 10 days, 25% then the rest, Care at $95.
+
 ## Scene 7 · The logbook
 
 - [ ] All six tabs write their question and answer, and the answer fits the page.
