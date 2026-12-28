@@ -8,7 +8,7 @@ The opposite. Generic comes from templates. AI lets us make custom things that u
 
 ## How long does it take?
 
-Often a working first draft the same day we talk. A Landing page can be live in a day or two.
+The first screen takes 72 hours. After a yes, the finished page is ready within 10 days, on any plan, counted from when we have the 25% and the photos. If we're late, Care is free for a year.
 
 ## What do I need to give you?
 
