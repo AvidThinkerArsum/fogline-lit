@@ -92,7 +92,7 @@ Scrolling runs it in four steps: pick a plan, watch it print (the crank turns on
 - **Leaving**: the stamped ticket rises out of the column and stays in front of the machine; the box office slides away with it, and the logbook comes in.
 - **Ticket**: the readable copy beside the machine, line for line the same as the pricing section.
 - **Bulb**: glows while the machine prints.
-- **Coin slot**: adds or removes Care, $54 a month; the coin drops in.
+- **Coin slot**: adds or removes Care, $95 a month; the coin drops in. With Flagship and Signature the ticket says how much of it is included.
 - **Stamp**: once the ticket is printed, opens the order form.
 
 On phones and with reduced motion the scene isn't pinned: it prints by itself once it's in view (with reduced motion it simply shows the finished ticket).
