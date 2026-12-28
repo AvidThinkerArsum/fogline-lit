@@ -36,6 +36,10 @@ Hosting, security and speed upkeep, and any update you ask for, usually within a
 
 Flagship includes the first three months, Signature the first year. A yes within 7 days of seeing the first screen adds three months free. Our first five clients get a year free.
 
+## Paying
+
+The first screen is free. 25% once they love it, and the other 75% when the finished page is approved, before it goes live. If the finished page isn't right and they walk away, we keep the 25% and they never owe the rest.
+
 ## A different budget
 
 Tell us your number. We would rather scope something smart together than lose a good business over a figure.
