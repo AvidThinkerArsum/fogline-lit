@@ -1,6 +1,6 @@
 # How the prices add up
 
-The ticket machine and the pricing section print the same lines. This is what each line pays for.
+The ticket machine prints these lines. This is what each line pays for.
 
 ## Landing ($3,370)
 
