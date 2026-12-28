@@ -138,6 +138,7 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 ## Phones
 - [ ] In Safari on an iPhone, scroll until the address bar slides away: every pinned scene still reaches the bottom of the screen, with no dark strip.
 - [ ] Tap a field: the page doesn't zoom in.
+- [ ] The three plans fit side by side without sideways scrolling, each label above its row.
 - [ ] The lighthouse and the whole headline are on the first screen.
 - [ ] All eight domes are in view, and each lights up in turn.
 - [ ] The stage's step circle counts 1, 2, 3.
