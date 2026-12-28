@@ -16,7 +16,7 @@ A 30-minute call, a short questionnaire, and any photos or logos you already hav
 
 ## What if I don't like it?
 
-We keep going. Revisions before launch are unlimited, and the balance waits until you've said yes.
+Not the first screen? You owe nothing. After that, changes are unlimited until you love it. If the finished page still isn't right, you can walk away: we keep the 25%, and you never owe the rest.
 
 ## Do I own it?
 
