@@ -29,6 +29,10 @@ Each step is a verb and what it gets you ("We write it." then one plain sentence
 
 The eyebrow names the place: "The stage". The headline is the promise, word for word: "See your page before you pay." The three steps are said from the visitor's side (you send, we build, you see), and the last one ends on the only condition there is: no card, no catch. The two tags on the stage say both outcomes, so nobody has to ask what happens if they say no.
 
+## The box office
+
+Prices are said in full, and so is when each part is paid. Promises are numbers we can keep: 72 hours, 10 days, 25%. No "today only": the 7 days for free Care are real, and they start when the first screen is seen.
+
 ## The grey shops
 
 Each grey shop says the line half the websites in town open with: "Welcome to our website." They are there to be forgotten.
