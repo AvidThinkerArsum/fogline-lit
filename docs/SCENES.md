@@ -85,7 +85,7 @@ Scrolling runs it in four steps: pick a plan, watch it print (the crank turns on
 - **Pick a plan**: the paper shows the three plans side by side (pages, words, pictures, motion, brand, hook-ups, Care); the picked one is in dark ink. Clicking a column's name picks it.
 - **Stamp it**: the column becomes the order form (this is the site's only contact form now), with the plan on the ticket already chosen. Sending it brings the stamp down: Reserved. Every "Start your page" link on the site comes here.
 
-- **Dial**: click to switch between Landing and Flagship. The needle swings and the price under it changes; a new plan starts a new ticket.
+- **Dial**: click to step through Landing, Flagship and Signature. The needle swings, and the name and price under it change; a new plan starts a new ticket.
 - **Crank**: drag it round to move through the printing (one turn, one line). A click goes to the next step.
 - **Bell**: a note linking to the logbook, for questions before buying.
 - **Paper strip**: the picture's own curl of paper, carried on as the ticket prints: along the counter, over its edge and down its front, in shadow there, with faint lines of type and the stamp near its end.
