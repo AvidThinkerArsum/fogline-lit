@@ -16,7 +16,7 @@ Words used across the code and docs.
 - **The set**: the painted backdrop inside the theatre's opening, behind the velvet (`.cur-set`): sky, sun, moon, hills, and the envelope.
 - **The envelope**: what carries the visitor's address out and their first screen back (`.letter`).
 - **Landing**: the one-page plan.
-- **Flagship**: the bigger plan with more sections and a custom illustration.
+- **Flagship**: the middle plan: up to five pages and an interactive centerpiece.
 - **Care**: the monthly plan that keeps a page up to date.
 - **`--s`**: the scale of the stage box: its width divided by 1536.
 - **`--ax` / `--ay`**: which part of a picture stays in view when it is cropped.
