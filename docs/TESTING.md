@@ -53,7 +53,9 @@ Every scene is checked at three sizes: a wide desktop (1440×900), a tall window
 - [ ] Arriving, the velvet lifts off the live box office; nothing behind it moves or jumps.
 - [ ] Scrolling: plan, printing (the crank turns once per line), Care (a coin drops in), stamp. Scrolling back runs it backwards.
 - [ ] The crank looks right all the way round: no thin spikes at the hub.
-- [ ] Both plan tabs work at any step; the ticket and the column fit a 900px-tall screen with Flagship.
+- [ ] All three plan tabs work at any step; the ticket and the column fit a 900px-tall screen with Signature.
+- [ ] The dial steps Landing, Flagship, Signature and back, with the needle left, up and right.
+- [ ] The lines on each ticket add up to its total.
 - [ ] The paper strip lies along the counter, then folds over its edge and hangs in shadow; nothing rectangular shows around it.
 - [ ] Leaving, the strip is torn off, the ticket rises in front of the machine and slides away with the box office (it doesn't move against it), and the logbook comes in on its own.
 - [ ] Waiting above the stage, the velvet casts no dark line; when it falls, its hem is solid red, with nothing showing between the folds.
