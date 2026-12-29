@@ -151,3 +151,6 @@ Safari's address bar slides away as you scroll, and the screen grows by about 80
 
 ## The logbook is a list on phones
 At phone size the book's tabs are about 29 by 19 pixels and its writing about 7. The book stays as the picture, and still writes the answer, but the questions are listed under it at a size you can tap and read.
+
+## Three plans on one paper
+A third plan, Signature, stands beside Landing and Flagship. The comparison stayed one sheet of paper, with a column each, so the difference can still be read in one look. On phones the labels moved above their rows, because a fourth column left about nine letters a line.
