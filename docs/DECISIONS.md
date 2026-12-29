@@ -154,3 +154,6 @@ At phone size the book's tabs are about 29 by 19 pixels and its writing about 7.
 
 ## Three plans on one paper
 A third plan, Signature, stands beside Landing and Flagship. The comparison stayed one sheet of paper, with a column each, so the difference can still be read in one look. On phones the labels moved above their rows, because a fourth column left about nine letters a line.
+
+## The dial names only the plan it points at
+Two names fitted under the needle; three would have been too small to read on a phone. The needle has three places, and the name and price under it change with it.
