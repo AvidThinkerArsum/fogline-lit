@@ -157,3 +157,6 @@ A third plan, Signature, stands beside Landing and Flagship. The comparison stay
 
 ## The dial names only the plan it points at
 Two names fitted under the needle; three would have been too small to read on a phone. The needle has three places, and the name and price under it change with it.
+
+## The ticket says when it is paid
+The price is the moment people ask "all of it, now?", so the answer is printed right under the total: 25% once you love the first screen, the rest when it's finished.
