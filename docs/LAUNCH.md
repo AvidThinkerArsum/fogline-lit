@@ -6,7 +6,8 @@ What has to be true before Fogline Lit replaces the current site.
 
 - [x] Care pricing settled: $95 a month.
 - [ ] The contact form's email service activated, and a test message received.
-- [ ] Payments set up for the deposit.
+- [ ] Payments set up for the 25% and the 75%.
+- [ ] A short agreement to sign, with the limits on changes and what happens to the 25%.
 - [ ] A booking link for the 30-minute call.
 - [ ] Every placeholder promise and number checked or replaced.
 - [ ] The Fogline name checked for trademarks.
